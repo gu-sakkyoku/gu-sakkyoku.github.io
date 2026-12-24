@@ -1,0 +1,685 @@
+/*
+ * 「クリスマスアルバム 2026」の世界です（トップと特設ページ）。
+ * 基準は部のクロスフェード動画：街灯と雪の写真、大きな白いロゴ、白いふちのジャケット、回るレコード、
+ * 白い棒のスペクトラム、下を横切る1本の再生バー。色は夜の黒・雪の白・街灯の白熱色と、もみの緑・リボンの赤だけです。
+ * 枝と電球は component/christmas/Garland.tsx、雪は Snow.tsx、リボンは GiftRibbon.tsx が描きます。
+ */
+.site-world--christmas {
+  --night: #07080c;
+  --snow: #f6f3ee;
+  --ash: #b9b4ae;
+  --lamp: #ffd9a3;
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-world--christmas .site-main {
+  padding-top: 0;
+}
+
+/* ガーランドがヘッダーの下から垂れて見えるよう、境目の線をなくして夜空に溶かします。 */
+.site-world--christmas .site-header {
+  background: rgb(7 8 12 / 88%);
+  border-color: transparent;
+  backdrop-filter: blur(0.75rem);
+}
+
+.site-world--christmas .site-header > nav {
+  background: transparent;
+}
+
+.site-world--christmas .xm-garland {
+  position: absolute;
+  z-index: 2;
+  inset: var(--site-header-height) 0 auto;
+  height: 9.5rem;
+  pointer-events: none;
+}
+
+.site-world--christmas .xm-garland canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.site-world--christmas .xm-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ===== トップ：動画の冒頭 ===== */
+.site-world--christmas .xm-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: min(92svh, 56rem);
+  padding: calc(var(--site-header-height) + 6.5rem) var(--site-gutter) 4rem;
+  text-align: center;
+  color: var(--snow);
+}
+
+.site-world--christmas .xm-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  scale: 1.06;
+  translate: 0 var(--depth-art, 0);
+}
+
+/* 動画と同じく、四辺を黒へ落として題字を読みやすくします。 */
+.site-world--christmas .xm-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--night), transparent 34%),
+    radial-gradient(ellipse 62% 78% at 50% 48%, rgb(7 8 12 / 38%), rgb(7 8 12 / 66%) 62%, rgb(7 8 12 / 92%));
+}
+
+.site-world--christmas .xm-hero > .xm-snow {
+  z-index: -1;
+}
+
+.site-world--christmas .xm-hero-logo {
+  width: min(74vw, 33rem);
+  height: auto;
+}
+
+.site-world--christmas .xm-hero-title {
+  margin-top: 1.75rem;
+  font-size: clamp(1.625rem, 7.3vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.site-world--christmas .xm-hero-sub {
+  margin-top: 0.625rem;
+  font-size: clamp(0.75rem, 1.5vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.site-world--christmas .xm-hero-link {
+  margin-top: 2.25rem;
+}
+
+.site-world--christmas .home-albums {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.site-world--christmas .catalogue-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.site-world--christmas .catalogue-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.site-world--christmas .catalogue-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--snow);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgb(246 243 238 / 45%);
+}
+
+/* 炭酸予報の紹介だけは、夏空のままの明るい窓として見せます。 */
+.site-world--christmas .home-main .site-world--tansan {
+  overflow: clip;
+  background: var(--color-background-body);
+}
+
+.site-world--christmas .home-motto {
+  font: 700 clamp(1.75rem, 4vw, 3.25rem) / 1.4 var(--font-album-mincho), serif;
+  letter-spacing: 0.06em;
+}
+
+/* ===== 特設：動画の再生画面 ===== */
+.site-world--christmas .xm-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.site-world--christmas .xm-backdrop {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
+}
+
+.site-world--christmas .xm-page > .xm-snow {
+  position: fixed;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.site-world--christmas .xm-stage {
+  display: grid;
+  gap: 2rem;
+  width: min(100% - 2 * var(--site-gutter), 82rem);
+  margin-inline: auto;
+  padding-top: calc(var(--site-header-height) + 7.5rem);
+}
+
+/* --- ジャケット・レコード・リボン。まとめて1つの物として動きます --- */
+.site-world--christmas .xm-sleeve {
+  position: relative;
+  isolation: isolate;
+  width: 64%;
+  aspect-ratio: 1;
+  translate: 28% 0;
+  transition: translate 1100ms var(--glide);
+}
+
+.site-world--christmas .xm-opened .xm-sleeve {
+  translate: 0 0;
+}
+
+.site-world--christmas .xm-jacket {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  padding: 2.2%;
+  background: #fdfcfa;
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 55%);
+}
+
+.site-world--christmas .xm-jacket img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 盤：溝は細い同心円、光は右上からの反射。回るのはラベルだけで、反射は動きません。 */
+.site-world--christmas .xm-record {
+  position: absolute;
+  top: 2.5%;
+  left: 2.5%;
+  width: 95%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 20deg, transparent 0 4%, rgb(160 176 210 / 20%) 9%, transparent 15% 50%, rgb(160 176 210 / 12%) 58%, transparent 65%),
+    radial-gradient(circle closest-side, transparent 36%, #05070c 36.5% 40%, transparent 40.5% 96%, #05070c 97%),
+    repeating-radial-gradient(circle closest-side, #0b101c 0 1.1%, #111827 1.3% 1.7%, #0b101c 1.9% 2.2%);
+  box-shadow: inset 0 0 0 1px rgb(200 210 230 / 32%), 0 1.25rem 3rem rgb(0 0 0 / 50%);
+  transition: translate 1100ms var(--glide) 120ms;
+}
+
+.site-world--christmas .xm-opened .xm-record {
+  translate: 58.5% 0;
+}
+
+.site-world--christmas .xm-label {
+  position: absolute;
+  inset: 33.5%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, #07080c 12.5%, transparent 13.5% 89%, rgb(20 24 34 / 28%) 89.5% 91%, transparent 91.5%),
+    linear-gradient(125deg, #cfd3da, #f7f7f6 45%, #e3e5ea);
+  container-type: inline-size;
+  color: #14161d;
+}
+
+.site-world--christmas .xm-label > * {
+  position: absolute;
+}
+
+.site-world--christmas .xm-label img {
+  top: 15%;
+  width: 46%;
+  height: auto;
+  filter: invert(1);
+}
+
+.site-world--christmas .xm-label b {
+  top: 61%;
+  font-size: 9cqi;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+.site-world--christmas .xm-label small {
+  top: 73.5%;
+  font-size: 8.5cqi;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+}
+
+/* リボン：帯はジャケットの面で切り抜き、結び目は面の外まで出します。 */
+.site-world--christmas .xm-gift {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.site-world--christmas .xm-bands {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.site-world--christmas .xm-band {
+  position: absolute;
+  background: linear-gradient(90deg, #5e0815, #a5152a 14%, #d4384c 38%, #bb1f36 56%, #8c1024 84%, #5e0815);
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 45%);
+  transition: translate 620ms cubic-bezier(0.7, 0, 0.84, 0) 160ms;
+}
+
+.site-world--christmas .xm-band--down {
+  inset: 0 auto 0 74%;
+  width: 8%;
+}
+
+.site-world--christmas .xm-band--across {
+  inset: 22% 0 auto;
+  height: 8%;
+  background: linear-gradient(180deg, #7c0c1d, #b81d33 16%, #d4384c 36%, #a5152a 66%, #5e0815);
+}
+
+.site-world--christmas .xm-bow {
+  position: absolute;
+  top: 26%;
+  left: 78%;
+  width: 46%;
+  overflow: visible;
+  translate: -50.5% -44%;
+  filter: drop-shadow(0 0.4rem 0.5rem rgb(0 0 0 / 45%));
+  transition: opacity 200ms ease-in 340ms;
+}
+
+.site-world--christmas .xm-bow g {
+  transform-origin: 111px 84px;
+  transition: transform 420ms cubic-bezier(0.6, 0, 0.8, 0.2);
+}
+
+.site-world--christmas .xm-opened .xm-band--down { translate: 0 101%; }
+.site-world--christmas .xm-opened .xm-band--across { translate: -101% 0; }
+.site-world--christmas .xm-opened .xm-bow { opacity: 0; }
+.site-world--christmas .xm-opened .xm-loop--left { transform: scale(0.12, 0.3) rotate(-16deg); }
+.site-world--christmas .xm-opened .xm-loop--right { transform: scale(0.12, 0.3) rotate(16deg); }
+.site-world--christmas .xm-opened .xm-tails { transform: translateY(18px) scale(0.8, 1.3); }
+
+.site-world--christmas .xm-open {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  cursor: pointer;
+}
+
+/* --- 右の列：いまの曲、白い棒、曲目 --- */
+.site-world--christmas .xm-desk {
+  min-width: 0;
+}
+
+.site-world--christmas .xm-status {
+  min-height: 2.5rem;
+}
+
+.site-world--christmas .xm-logo {
+  width: 4.25rem;
+  height: auto;
+}
+
+.site-world--christmas .xm-album {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.site-world--christmas :is(.xm-count, .xm-time) {
+  flex: none;
+  color: var(--ash);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.site-world--christmas .xm-now {
+  justify-content: flex-end;
+  min-height: 6.25rem;
+  margin-top: 0.5rem;
+}
+
+.site-world--christmas .xm-title {
+  font-size: clamp(1.625rem, 3.3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.site-world--christmas .xm-title small {
+  font-size: 0.5em;
+  font-weight: 500;
+}
+
+.site-world--christmas .xm-artist {
+  margin-top: 0.5rem;
+  color: #d9d4cd;
+  font-size: clamp(0.8125rem, 1.4vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.site-world--christmas .xm-meter {
+  width: 100%;
+  height: 4rem;
+  margin-top: 1rem;
+  border-bottom: 1px solid rgb(246 243 238 / 22%);
+  padding-bottom: 0.3rem;
+}
+
+.site-world--christmas .xm-start {
+  align-self: flex-start;
+  margin-top: 1.5rem;
+}
+
+.site-world--christmas .xm-wait {
+  margin-top: 1.25rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.site-world--christmas .xm-tracks {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-world--christmas .xm-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+  color: var(--ash);
+  text-align: start;
+  scroll-margin-block: calc(var(--site-header-height) + 1rem) 9rem;
+}
+
+.site-world--christmas button.xm-row {
+  cursor: pointer;
+}
+
+.site-world--christmas .xm-row > * {
+  color: inherit;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.site-world--christmas .xm-row-no {
+  font-variant-numeric: tabular-nums;
+}
+
+.site-world--christmas .xm-row-name {
+  overflow-wrap: anywhere;
+}
+
+.site-world--christmas .xm-row-mark {
+  position: absolute;
+  top: 0.95rem;
+  left: 0;
+  opacity: 0;
+}
+
+.site-world--christmas .xm-row .xm-time {
+  padding-inline-start: 1rem;
+}
+
+.site-world--christmas .xm-row[aria-current="true"] {
+  color: var(--snow);
+}
+
+.site-world--christmas .xm-row[aria-current="true"] > * { font-weight: 700; }
+.site-world--christmas .xm-row[aria-current="true"] .xm-row-no { opacity: 0; }
+.site-world--christmas .xm-row[aria-current="true"] .xm-row-mark { opacity: 1; }
+
+.site-world--christmas .xm-members {
+  margin-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.site-world--christmas .xm-members h2 {
+  font-size: 1rem;
+}
+
+.site-world--christmas .xm-members ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #d9d4cd;
+  line-height: 1.9;
+}
+
+.site-world--christmas .xm-members li:not(:last-child)::after {
+  content: "/" / "";
+  margin-inline: 0.75em;
+  color: var(--color-border-emphasized);
+}
+
+/* --- 下を横切る再生バー。曲目の端は、動画と同じく黒へ溶けます --- */
+.site-world--christmas .xm-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.5rem;
+  margin-inline: calc(-1 * var(--site-gutter));
+  padding: 2.5rem var(--site-gutter) max(0.75rem, env(safe-area-inset-bottom));
+  background: linear-gradient(0deg, var(--night) 66%, transparent);
+}
+
+.site-world--christmas .xm-timeline {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.site-world--christmas .xm-transport {
+  grid-column: 2;
+  justify-content: center;
+}
+
+.site-world--christmas .xm-options {
+  grid-column: 3;
+}
+
+.site-world--christmas .xm-dock > [role="alert"] {
+  grid-column: 1 / -1;
+  color: var(--lamp);
+  font-weight: 500;
+}
+
+.site-world--christmas .xm-dock button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 50%;
+}
+
+.site-world--christmas .xm-dock .xm-play {
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+}
+
+.site-world--christmas .xm-dock .xm-on {
+  background: rgb(255 217 163 / 16%);
+  color: var(--lamp);
+}
+
+.site-world--christmas .xm-seek {
+  position: relative;
+  flex: 1;
+  align-items: center;
+  height: 2.75rem;
+}
+
+.site-world--christmas .xm-seek progress {
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border: 0;
+  background: rgb(246 243 238 / 28%);
+  color: var(--snow);
+}
+
+.site-world--christmas .xm-seek progress::-webkit-progress-bar { background: transparent; }
+.site-world--christmas .xm-seek progress::-webkit-progress-value { background: var(--snow); }
+.site-world--christmas .xm-seek progress::-moz-progress-bar { background: var(--snow); }
+
+.site-world--christmas .xm-seek input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.site-world--christmas .xm-seek input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--snow);
+}
+
+.site-world--christmas .xm-seek input::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--snow);
+}
+
+.site-world--christmas :is(.xm-stage, .xm-hero, .catalogue-heading) :is(a, button, input):focus-visible {
+  outline: 2px solid var(--lamp);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .site-world--christmas button.xm-row:hover { color: var(--snow); }
+  .site-world--christmas button.xm-row:not([aria-current]):hover .xm-row-no { opacity: 0; }
+  .site-world--christmas button.xm-row:hover .xm-row-mark { opacity: 1; }
+}
+
+.site-world--christmas .xm-page + .site-footer {
+  position: relative;
+  margin-top: 0;
+}
+
+/* --- PC：動画と同じ比率の2列。左は画面の中央に留め、右の曲目だけが流れます --- */
+@media (min-width: 60rem) {
+  .site-world--christmas .xm-stage {
+    grid-template-columns: minmax(0, 43fr) minmax(0, 46fr);
+    gap: 0 5%;
+    align-items: start;
+  }
+
+  .site-world--christmas .xm-sleeve {
+    position: sticky;
+    top: calc(var(--site-header-height) + 7.5rem);
+  }
+
+  .site-world--christmas .xm-dock {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .site-world--christmas .xm-timeline { grid-column: 2; }
+  .site-world--christmas .xm-transport { grid-column: 1; grid-row: 1; }
+  .site-world--christmas .xm-options { grid-column: 3; grid-row: 1; }
+  .site-world--christmas .xm-dock > [role="alert"] { grid-row: 2; }
+}
+
+@media (max-width: 39.99rem) {
+  .site-world--christmas .xm-garland { height: 7rem; }
+  .site-world--christmas .xm-stage { padding-top: calc(var(--site-header-height) + 6rem); gap: 1.5rem; }
+  .site-world--christmas .xm-now { min-height: 5.25rem; }
+  .site-world--christmas .xm-hero { padding-top: calc(var(--site-header-height) + 5.5rem); }
+  .site-world--christmas h1.xm-title { font-size: min(7.6vw, 2.25rem); white-space: nowrap; }
+}
+
+/* 横向きのスマホや拡大表示では、再生バーが曲目を覆わないように固定を外します。 */
+@media (max-height: 30rem) {
+  .site-world--christmas .xm-dock { position: static; }
+}
+
+/* 動きを減らす設定：リボンは消えるだけ、レコードは最初から外に出し、位置の移動はしません。 */
+@media (prefers-reduced-motion: reduce) {
+  .site-world--christmas .xm-photo { translate: none; }
+
+  .site-world--christmas :is(.xm-sleeve, .xm-record, .xm-band, .xm-bow g) {
+    transition: none;
+  }
+
+  .site-world--christmas .xm-gift { transition: opacity 200ms ease; }
+  .site-world--christmas .xm-opened .xm-gift { opacity: 0; }
+}
+
+@media (forced-colors: active) {
+  .site-world--christmas :is(.xm-garland, .xm-snow, .xm-backdrop, .xm-gift, .xm-record, .xm-meter, .xm-photo, .xm-seek progress) {
+    display: none;
+  }
+
+  .site-world--christmas .xm-seek input { appearance: auto; }
+  .site-world--christmas .xm-row[aria-current="true"] { outline: 1px solid Highlight; }
+}
+
+/* ===== 404 ===== */
+.site-world--christmas .missing-page {
+  display: grid;
+  align-items: center;
+  padding-block: calc(var(--site-header-height) + 3rem) 3rem;
+  text-align: center;
+}
+
+.site-world--christmas .missing-number {
+  font-size: clamp(5rem, 14vw, 9rem);
+  font-weight: 700;
+  line-height: 1;
+}

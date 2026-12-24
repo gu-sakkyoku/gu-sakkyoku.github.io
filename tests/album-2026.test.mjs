@@ -137,7 +137,11 @@ test("作品ごとの世界（テーマ）を年度で決め、明るさをOS設
   assert.match(world, /horoscope: "dark"/);
   assert.match(world, /nijiiro: "light"/);
   assert.match(world, /mode=\{worldMode\[name\]\}/);
-  for (const page of ["src/component/HomeContent.tsx", "src/app/TansanYohou/page.tsx", "src/app/TansanYohou/[song]/page.tsx", "src/app/download/page.tsx"]) {
+  assert.match(world, /christmas: "light"/);
+  for (const page of ["src/component/HomeContent.tsx", "src/app/christmas/page.tsx"]) {
+    assert.match(await source(page), /world="christmas"/, page);
+  }
+  for (const page of ["src/app/TansanYohou/page.tsx", "src/app/TansanYohou/[song]/page.tsx", "src/app/download/page.tsx"]) {
     assert.match(await source(page), /world="tansan"/, page);
   }
   for (const page of ["src/app/Horoscope/page.tsx", "src/app/Nijiiro/page.tsx", "src/component/ArchiveLyricWrapper.tsx"]) {

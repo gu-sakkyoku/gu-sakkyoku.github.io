@@ -10,7 +10,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { MobileNav } from "@astryxdesign/core/MobileNav";
 import { SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
 import { TopNav, TopNavItem } from "@astryxdesign/core/TopNav";
-import { Disc3, Download, House, PartyPopper } from "lucide-react";
+import { Disc3, Download, House, Snowflake } from "lucide-react";
 import { albumNavigation, downloadNavigation, eventNavigation, homeNavigation, isCurrentPath } from "../data/navigation";
 import { site } from "../data/site";
 import type { WorldName } from "./World";
@@ -36,8 +36,8 @@ export default function Cheader({ world }: { world: WorldName }) {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  // 暗い世界（Horoscope）では、支給された白色版のロゴを使います。
-  const onDark = world === "horoscope";
+  // 暗い世界（Horoscope・クリスマスアルバム）では、支給された白色版のロゴを使います。
+  const onDark = world === "horoscope" || world === "christmas";
   const logo = onDark ? site.headerLogoOnDark : site.headerLogo;
   const logoSize = site.headerLogoSize;
 
@@ -104,7 +104,7 @@ export default function Cheader({ world }: { world: WorldName }) {
             key={item.href}
             label={item.label}
             href={item.href}
-            icon={PartyPopper}
+            icon={Snowflake}
             isSelected={isCurrentPath(pathname, item.href)}
             onClick={() => setMenuOpen(false)}
           />

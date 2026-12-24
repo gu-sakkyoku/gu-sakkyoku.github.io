@@ -46,6 +46,8 @@ yarn-error.log*
 *.flac
 *.aiff
 *.mp3
+# 例外：誰でも聴けるクリスマスアルバムの試聴用MP3だけは、サイトと一緒に公開します。
+!/public/audio/christmas/*.mp3
 
 # vercel
 .vercel
