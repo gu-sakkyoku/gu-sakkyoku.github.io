@@ -1,16 +1,13 @@
-import { ClickableCard } from "@astryxdesign/core/ClickableCard";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
 import { albums } from "../../data/albums";
-import { worldOfYear } from "../../data/worlds";
-import World from "../World";
 import AppIcon from "./AppIcon";
 import Artwork from "./Artwork";
 import JacketHandoff from "./JacketHandoff";
 
 /**
- * 作品の一覧です。各カードは、その作品自身のテーマ（色・書体）で表示します。
+ * 作品の一覧です。リンク全体に作品名を付け、ジャケットと文字のどちらを押しても移動できます。
  * 年度データ（albums.ts）から作るので、新しい年度を追加すれば自動で並びます。
  * exceptYearを指定すると、いま見ている作品を除いた「ほかの作品」になります。
  */
@@ -25,34 +22,29 @@ export default function AlbumShelf({ exceptYear }: { exceptYear?: number }) {
         const tracks = album.discs.reduce((total, disc) => total + disc.tracks.length, 0);
         return (
           <li key={album.year}>
-            <World name={worldOfYear(album.year)}>
-              <ClickableCard
-                label={`${album.title}の作品・歌詞を見る`}
-                href={album.detailPath}
-                padding={4}
-                elevation="med"
-              >
-                <div className={`album-shelf-card album-shelf-card--${worldOfYear(album.year)}`}>
-                  {album.artwork && (
-                    <Artwork
-                      src={album.artwork}
-                      alt={`${album.title}のアルバムジャケット`}
-                      sizes="(max-width: 640px) 40vw, 240px"
-                      className="album-shelf-art"
-                      jacketHref={album.detailPath}
-                    />
-                  )}
-                  <VStack gap={2}>
-                    <Text type="supporting">{album.year}年・{album.discs.length}枚組・全{tracks}曲</Text>
-                    <Heading level={3}>{album.title}</Heading>
-                    <span className="album-shelf-link">
-                      作品・歌詞を見る
-                      <AppIcon name="arrowRight" size="sm" color="inherit" />
-                    </span>
-                  </VStack>
-                </div>
-              </ClickableCard>
-            </World>
+            <a
+              className="album-shelf-card"
+              href={album.detailPath}
+              aria-label={`${album.title}の作品・歌詞を見る`}
+            >
+              {album.artwork && (
+                <Artwork
+                  src={album.artwork}
+                  alt={`${album.title}のアルバムジャケット`}
+                  sizes="(max-width: 639px) 34vw, (max-width: 1200px) 33vw, 380px"
+                  className="album-shelf-art"
+                  jacketHref={album.detailPath}
+                />
+              )}
+              <VStack gap={2} hAlign="start">
+                <Text type="supporting">{album.year}年 ・ {album.discs.length}枚組 ・ 全{tracks}曲</Text>
+                <Heading level={3}>{album.title}</Heading>
+                <Text className="album-shelf-link">
+                  作品・歌詞を見る
+                  <AppIcon name="arrowRight" size="sm" color="inherit" />
+                </Text>
+              </VStack>
+            </a>
           </li>
         );
       })}

@@ -14,7 +14,7 @@ const worldMode: Record<WorldName, "light" | "dark"> = {
   tansan: "light",
   horoscope: "dark",
   nijiiro: "light",
-  aramaki: "light",
+  christmas: "dark",
 };
 
 /**

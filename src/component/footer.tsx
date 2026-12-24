@@ -2,7 +2,7 @@ import { Divider } from "@astryxdesign/core/Divider";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Link } from "@astryxdesign/core/Link";
 import { Text } from "@astryxdesign/core/Text";
-import { albumNavigation, contactNavigation, downloadNavigation } from "../data/navigation";
+import { albumNavigation, contactNavigation, downloadNavigation, eventNavigation } from "../data/navigation";
 
 /**
  * 全ページ共通のフッターです。メニューを開かなくても、作品・ダウンロード・連絡先へ移動できます。
@@ -15,6 +15,11 @@ export default function Cfooter() {
         <div>
           <Heading level={2} type="display-3" className="site-footer-heading">作品一覧</Heading>
           <ul>
+            {eventNavigation.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} isStandalone color="primary">{item.label}</Link>
+              </li>
+            ))}
             {albumNavigation.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} isStandalone color="primary">{item.year} {item.label}</Link>

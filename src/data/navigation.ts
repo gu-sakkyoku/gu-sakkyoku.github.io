@@ -1,5 +1,5 @@
 import { albums } from "./albums.ts";
-import { aramaki2026 } from "./aramaki2026.ts";
+import { christmas } from "./christmas.ts";
 
 /**
  * ヘッダー・スマホのメニュー・フッターで共通に使う行き先です。
@@ -16,10 +16,8 @@ export const albumNavigation = [...albums]
       : [],
   );
 
-/** 学園祭など期間限定の特設ページ。表示中だけメニューの先頭に並べます。 */
-export const eventNavigation = aramaki2026.showOnHome
-  ? [{ href: aramaki2026.path, label: aramaki2026.name }]
-  : [];
+/** 期間限定の特設ページ。年度別アルバムとは別に扱います。 */
+export const eventNavigation = [{ href: christmas.path, label: christmas.title }];
 
 /** 部が公開している連絡先はこの3つだけです。追加・変更するときはここを直します。 */
 export const contactNavigation = [

@@ -7,7 +7,7 @@ export const site = {
   name: "群馬大学作曲部",
   title: "群馬大学作曲部 | 公式サイト",
   url: "https://gu-sakkyoku.github.io/",
-  description: "群馬大学作曲部の公式サイト。オリジナルアルバム「炭酸予報」「Horoscope」「虹色memory」の作品情報・歌詞、ダウンロードカードの案内を掲載しています。",
+  description: "群馬大学作曲部の公式サイト。「クリスマスアルバム 2026」の特設ページ、オリジナルアルバム「炭酸予報」「Horoscope」「虹色memory」の作品情報・歌詞、ダウンロードカードの案内を掲載しています。",
   // 2026-10-21からの正式ロゴ。白いヘッダーには支給された青色の透過版を使います。
   // 画像を差し替える際はlogoSizeも確認し、検索用アイコンを再生成してください。
   logo: "/site-logo-blue.png",
@@ -20,6 +20,8 @@ export const site = {
   headerLogo: "/art/site-logo-blue-320.webp",
   headerLogoOnDark: "/art/site-logo-white-320.webp",
   headerLogoSize: 320,
+  // 余白を切り落とした大きな白いロゴ。クリスマスアルバムの題字とレコードのラベルに使います。
+  logoOnDarkLarge: "/art/site-logo-white-trim.webp",
   icon: "/site-icon.png",
   appleIcon: "/apple-touch-icon.png",
 };

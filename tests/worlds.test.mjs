@@ -5,7 +5,7 @@ import postcss from "postcss";
 import { albums } from "../src/data/albums.ts";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
-const worlds = ["tansan", "horoscope", "nijiiro", "aramaki"];
+const worlds = ["tansan", "horoscope", "nijiiro", "christmas"];
 
 test("作品ごとの飾りCSSはその作品の中に限定し、ほかの作品の見た目へ波及させない", async () => {
   for (const world of worlds) {
@@ -117,7 +117,7 @@ test("作品ページの面・枠・題字は、3作品のテーマに同じ名�
 test("見出しや段落ごとに現れる演出は付けず、動きは各ページの見せ場の一度きりにする", async () => {
   const files = [
     "src/app/TansanYohou/page.tsx",
-    "src/app/aramakisai2026/page.tsx",
+    "src/app/christmas/page.tsx",
     "src/component/ArchiveAlbumPage.tsx",
     "src/component/Mainpage.tsx",
     "src/component/ui/TrackList.tsx",
@@ -160,8 +160,6 @@ test("光のにじみ（同じ位置の色付きの影）と、行の左端の�
   const horoscopeCss = await source("src/app/worlds/horoscope.css");
   assert.doesNotMatch(horoscopeCss, /box-shadow: inset 2px 0 0/);
   assert.doesNotMatch(horoscopeCss, /box-shadow: 0 0 \d+px/);
-  // 白地に白い文字になっていた、トップの荒牧祭のまとめの題字の上のラベルは置かない。
-  assert.doesNotMatch(await source("src/component/aramaki/FestivalNotice.tsx"), /type="eyebrow"/);
 });
 
 test("トップの新作紹介はアニメーション用のライブラリを読み込まず、クロスフェードの枠は列の幅いっぱいに広がる", async () => {
