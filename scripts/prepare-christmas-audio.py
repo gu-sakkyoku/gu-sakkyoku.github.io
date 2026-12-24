@@ -8,10 +8,10 @@
   uv run scripts/prepare-christmas-audio.py ~/Downloads/クリスマス音源        サイトで聴く音源を作る
   uv run scripts/prepare-christmas-audio.py ~/Downloads/クリスマス音源 --zip  無料ダウンロード用のZIPも作る
 
-フォルダの中（入れ子でもよい）から音源を探し、ファイル名に含まれる曲名で曲番号を決めます。
-「03 曲名.wav」のように番号で始まるファイルは、番号を優先します。曲ごとに
-  public/audio/christmas/01.mp3 … 試聴用のMP3（256kbps、曲名と作者入り）
-  public/audio/christmas/01.bin … 灯りを音に反応させるための音の大きさ（32本×毎秒20コマ）
+フォルダの中（入れ子でもよい）から音源を探し、ファイル名に含まれる曲名か、src/data/christmas.ts の id で
+どの曲かを決めます。ファイル名の番号は見ないので、曲順が変わっても取り違えません。曲ごとに
+  public/audio/christmas/neon-christmas.mp3 … 試聴用のMP3（256kbps、曲名と作者入り）
+  public/audio/christmas/neon-christmas.bin … 灯りを音に反応させるための音の大きさ（32本×毎秒20コマ）
 を作り、src/data/christmas-audio.generated.ts に長さを登録します。
 届いた曲だけでも実行でき、前に作った曲はそのまま残ります。元のファイルは変更しません。
 
@@ -100,16 +100,14 @@ def key(text: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if c.isalnum())
 
 
-def number_of(file: Path, titles: dict[int, str]) -> int | None:
-    if match := re.match(r"(\d{1,2})(?!\d)", file.name):
-        return int(match[1])
-    # 「Christmas」は「neon christmas」にも含まれるので、いちばん長く一致した曲名を選びます。
-    hits = [(len(title), number) for number, title in titles.items() if title and title in key(file.stem)]
+def song_of(file: Path, tracks: list[dict]) -> str | None:
+    """ファイル名に曲名か id が含まれる曲を選びます。「Christmas」は「neon christmas」にも含まれるので、長く一致したほうです。"""
+    hits = [(len(name), track["id"]) for track in tracks for name in (key(track["title"]), key(track["id"])) if name in key(file.stem)]
     return max(hits)[1] if hits else None
 
 
 def prepare(number: int, file: Path, album: dict) -> dict:
-    """音量と無音を調べ、サイト用にも配布用にも同じ仕上げをするための設定をまとめます。"""
+    """音量と無音を調べ、サイト用にも配布用にも同じ仕上げをするための設定をまとめます。number は曲順です。"""
     track = album["tracks"][number - 1]
     report = ffmpeg("-i", str(file), "-map", "0:a:0", "-af", "ebur128=framelog=quiet", "-f", "null", "-").stderr.decode(errors="replace")
     loudness = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
@@ -119,34 +117,35 @@ def prepare(number: int, file: Path, album: dict) -> dict:
     # 48kHz・96kHz・192kHzの音源は48kHzへ、44.1kHzの音源はそのまま。割り切れる変換だけにします。
     rate = 48000 if source_rate % 48000 == 0 else 44100
     return {
-        "number": number, "file": file, "title": " ".join(filter(None, [track["title"], track.get("note")])),
+        "number": number, "id": track["id"], "file": file, "title": " ".join(filter(None, [track["title"], track.get("note")])),
         "artist": track["artist"], "start": start, "gain": gain,
         "filter": f"atrim={start:.3f}:{end:.3f},asetpts=PTS-STARTPTS,volume={gain:.2f}dB,"
                   f"afade=t=out:st={end - start - 0.4:.3f}:d=0.4,aresample={rate}:filter_size=64:cutoff=0.98",
-        "tags": {"album": album["title"], "album_artist": "群馬大学作曲部", "track": f"{number}/{len(album['tracks'])}", "date": "2026"},
+        "place": f"{number}/{len(album['tracks'])}",
+        "tags": {"album": album["title"], "album_artist": "群馬大学作曲部", "date": "2026"},
     }
 
 
 def encode(song: dict, target: Path, bitrate: str, cover: Path | None = None) -> None:
-    """元のファイルの情報（制作ソフトやメモ）は引き継がず、曲名と作者だけを書き込みます。"""
-    tags = {"title": song["title"], "artist": song["artist"], **song["tags"]}
+    """元のファイルの情報（制作ソフトやメモ）は引き継がず、曲名と作者だけを書き込みます。
+    曲番号とジャケットを入れるのは配布用だけです。サイト用は、曲順が変わっても作り直さずに済みます。"""
+    tags = {"title": song["title"], "artist": song["artist"], **song["tags"], **({"track": song["place"]} if cover else {})}
     picture = ["-map", "1:v:0", "-c:v", "copy", "-disposition:v", "attached_pic", "-metadata:s:v", "comment=Cover (front)"]
     ffmpeg("-i", str(song["file"]), *(["-i", str(cover)] if cover else []), "-map", "0:a:0", *(picture if cover else []),
            "-map_metadata", "-1", "-map_chapters", "-1", "-af", song["filter"], "-c:a", "libmp3lame", "-b:a", bitrate, "-id3v2_version", "3",
            *(part for name, value in tags.items() for part in ("-metadata", f"{name}={value}")), str(target))
 
 
-def convert(song: dict) -> tuple[int, float, str]:
-    number = song["number"]
-    target = OUT / f"{number:02}.mp3"
+def convert(song: dict) -> tuple[str, float, str]:
+    target = OUT / f"{song['id']}.mp3"
     encode(song, target, "256k")
     # 灯りの動きは、実際に配信するMP3から作ります。切った無音のぶんだけずれるのを防ぐためです。
     samples = decode(target, 1)[:, 0]
     target.with_suffix(".bin").write_bytes(spectrum(samples))
     seconds = round(len(samples) / RATE, 1)
-    line = (f"{number:02} {song['title']} / {song['artist']}  {int(seconds // 60)}:{int(seconds % 60):02}"
+    line = (f"{song['number']:02} {song['title']} / {song['artist']}  {int(seconds // 60)}:{int(seconds % 60):02}"
             f"  音量{song['gain']:+.1f}dB  頭の無音{song['start']:.1f}秒を省略  ← {unicodedata.normalize('NFC', song['file'].name)}")
-    return number, seconds, line
+    return song["id"], seconds, line
 
 
 def file_name(song: dict) -> str:
@@ -181,39 +180,40 @@ def main() -> None:
          "import {christmas} from './src/data/christmas.ts'; console.log(JSON.stringify(christmas))"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout
     album = json.loads(listing)
-    lengths = {int(n): float(s) for n, s in re.findall(r"^\s*(\d+): ([\d.]+),", MANIFEST.read_text(), re.M)}
-    titles = {number: key(track["title"]) for number, track in enumerate(album["tracks"], 1)}
+    tracks = album["tracks"]
+    lengths = {name: float(s) for name, s in re.findall(r'^\s*"([a-z0-9-]+)": ([\d.]+),', MANIFEST.read_text(encoding="utf-8"), re.M)}
 
-    found: dict[int, Path] = {}
+    found: dict[str, Path] = {}
     for file in sorted(folders[0].rglob("*")):
         if file.suffix.lower() not in {".wav", ".aif", ".aiff", ".flac", ".mp3", ".m4a"}:
             continue
-        number = number_of(file, titles)
-        if number is None or not 1 <= number <= len(titles):
-            sys.exit(f"どの曲か分かりません: {file.name}\n曲名を含めるか、「03 」のように曲番号で始めてください。")
-        if number in found:
-            sys.exit(f"{number}曲目が2つあります: {found[number].name} / {file.name}")
-        found[number] = file
+        song = song_of(file, tracks)
+        if song is None:
+            sys.exit(f"どの曲か分かりません: {file.name}\nファイル名に、曲名か src/data/christmas.ts の id を入れてください。")
+        if song in found:
+            sys.exit(f"同じ曲が2つあります: {found[song].name} / {file.name}")
+        found[song] = file
     if not found:
         sys.exit("音源が見つかりません。")
 
     OUT.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(6) as pool:
-        songs = list(pool.map(lambda item: prepare(*item, album), sorted(found.items())))
-        for number, seconds, line in pool.map(convert, songs):
-            lengths[number] = seconds
+        places = [(number, found[track["id"]]) for number, track in enumerate(tracks, 1) if track["id"] in found]
+        songs = list(pool.map(lambda place: prepare(*place, album), places))
+        for song, seconds, line in pool.map(convert, songs):
+            lengths[song] = seconds
             print(line)
         if wants_zip:
             pack(songs, album, pool)
-            if absent := [str(n) for n in titles if n not in found]:
+            if absent := [track["title"] for track in tracks if track["id"] not in found]:
                 print(f"ZIPに入っていない曲: {', '.join(absent)}")
 
-    rows = "".join(f"  {number}: {seconds},\n" for number, seconds in sorted(lengths.items()))
+    rows = "".join(f'  "{track["id"]}": {lengths[track["id"]]},\n' for track in tracks if track["id"] in lengths)
     MANIFEST.write_text(
-        "// scripts/prepare-christmas-audio.py が書き出すファイルです。手で編集しません。曲番号 → 長さ（秒）。\n"
-        f"export const christmasAudio: Record<number, number> = {{\n{rows}}};\n", encoding="utf-8")
-    missing = [n for n in titles if n not in lengths]
-    print(f"登録済み {len(lengths)}/{len(titles)}曲" + (f"  まだの曲: {', '.join(map(str, missing))}" if missing else ""))
+        "// scripts/prepare-christmas-audio.py が書き出すファイルです。手で編集しません。曲の名前（id） → 長さ（秒）。\n"
+        f"export const christmasAudio: Record<string, number> = {{\n{rows}}};\n", encoding="utf-8")
+    missing = [track["title"] for track in tracks if track["id"] not in lengths]
+    print(f"登録済み {len(tracks) - len(missing)}/{len(tracks)}曲" + (f"  まだの曲: {', '.join(missing)}" if missing else ""))
 
 
 main()

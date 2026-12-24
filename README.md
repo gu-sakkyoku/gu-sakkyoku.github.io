@@ -83,7 +83,7 @@ Search Consoleの「サイトマップ」画面に`sitemap-diagnostic.xml`を送
 
 ### 音源を入れる・差し替える手順
 
-1. 音源（WAV・MP3など）を1つのフォルダに集めます。曲ごとのサブフォルダに分かれていてもかまいません。ファイル名に曲名が入っていれば自動で照合します。先頭に曲番号を付けると確実です（例：`05 neon christmas.wav`）。
+1. 音源（WAV・MP3など）を1つのフォルダに集めます。曲ごとのサブフォルダに分かれていてもかまいません。ファイル名に、曲名か [`src/data/christmas.ts`](src/data/christmas.ts) の `id`（例：`neon-christmas`）が入っていれば自動で照合します。番号は付いていてもいなくてもかまいません。
 2. 次を実行します。届いた曲だけでも実行でき、後から足せます。元のファイルは変わりません。
 
 ```bash
@@ -96,13 +96,13 @@ uv run scripts/prepare-christmas-audio.py ~/Downloads/クリスマス音源
 音源のない曲は曲名だけを表示し、再生は次の曲へ飛ばします。
 
 **`public/audio/christmas/` のMP3は、誰でも聴けて保存もできます。** 部内で公開の許可を得た音源だけを入れてください。カード購入者用のZIPや非公開R2の音源とは別のものです。
-既存の曲を編曲した作品（10曲目「あわてんぼうのサンタクロース」など）は、サイトでの配信に著作権の手続きが必要かを確認してください。再生を止めるときは、`src/data/christmas-audio.generated.ts` のその番号の行と、`public/audio/christmas/` の同じ番号のファイルを消し、下の無料ダウンロードのZIPもその曲を抜いて作り直します。
+既存の曲を編曲した作品（「あわてんぼうのサンタクロース」など）は、サイトでの配信に著作権の手続きが必要かを確認してください。再生を止めるときは、`src/data/christmas-audio.generated.ts` のその曲の行と、`public/audio/christmas/` の同じ名前のファイルを消し、下の無料ダウンロードのZIPもその曲を抜いて作り直します。
 
 ### 無料ダウンロードのZIPを差し替える
 
 トップとアルバム画面の「無料ダウンロード」は、GitHubの[Releases](https://github.com/gu-sakkyoku/gu-sakkyoku.github.io/releases/tag/christmas-2026)に置いたZIP（全曲の320kbps MP3とジャケット）へ直接つながります。カードのコードは要りません。ZIPはgitに入れません。
 
-音源やジャケットを差し替えたら、ZIPも作り直して置き換えます。リンクは変わりません。
+音源・曲順・ジャケットを変えたら、ZIPも作り直して置き換えます。中の曲番号は、サイトの曲順から付きます。リンクは変わりません。
 
 ```bash
 uv run scripts/prepare-christmas-audio.py ~/Downloads/クリスマス音源 --zip
@@ -118,9 +118,9 @@ gh release upload christmas-2026 local-output/gunma-sakkyoku-christmas-album-202
 gh release view christmas-2026 --json assets --jq '.assets[].downloadCount'
 ```
 
-### 曲名・メンバー・ジャケット・背景を直す
+### 曲名・曲順・メンバー・ジャケット・背景を直す
 
-- 曲名・作者・参加メンバー：[`src/data/christmas.ts`](src/data/christmas.ts)
+- 曲名・作者・曲順・参加メンバー：[`src/data/christmas.ts`](src/data/christmas.ts)。曲順は `entries` を並べ替えるだけで、音源はそのまま使えます。変えたら、上の無料ダウンロードのZIPも作り直します。
 - ジャケット：`public/christmas-2026.jpg` を差し替え、`node scripts/generate-artwork.mjs` を実行します。
 - 背景の雪・レコード・街灯・夜空：`uv run scripts/christmas-scene.py` で描き直します。3DCGの計算で描いていて、夜空はジャケットの写真を加工したものです。画像生成AIは使っていません。
 

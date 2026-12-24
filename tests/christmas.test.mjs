@@ -21,13 +21,16 @@ test("クリスマスアルバムの題名・メニュー・ジャケット・�
   assert.ok(scene.reduce((sum, { size }) => sum + size, 0) < 700_000, "雪とレコードの絵は、4枚で700KBまでに保つ");
 });
 
-test("曲目と参加メンバーを、クロスフェード動画の表記・順番どおりに掲載する", () => {
-  assert.equal(christmas.tracks.length, 14);
-  const names = christmas.tracks.map((track) => [track.title, track.note, track.artist].filter(Boolean).join(" / "));
-  assert.equal(names[0], "Rewind Eve / Howl");
-  assert.equal(names[8], "願い×giftbox / feat.四国めたん / スカイリバー");
-  assert.equal(names[12], "曇りのち晴れ / winter remix feat.AiSuu / C7 (Remixed by コロッケクリームガニ)");
-  assert.equal(names[13], "白夜 / feat.知声 / 花曇");
+test("決まった曲順で、曲名・作者・参加メンバーをクロスフェード動画の表記どおりに掲載する", () => {
+  assert.deepEqual(christmas.tracks.map((track) => track.id), [
+    "rewind-eve", "neon-christmas", "chocolat", "snowflake", "christmas", "awatenbou-santa", "negai-giftbox",
+    "working-on-christmas", "jingle-bell-remix", "wintry", "byakuya", "kumori-nochi-hare", "noelude", "pop-pop",
+  ]);
+  const names = Object.fromEntries(christmas.tracks.map((track) => [track.id, [track.title, track.note, track.artist].filter(Boolean).join(" / ")]));
+  assert.equal(names["rewind-eve"], "Rewind Eve / Howl");
+  assert.equal(names["negai-giftbox"], "願い×giftbox / feat.四国めたん / スカイリバー");
+  assert.equal(names["kumori-nochi-hare"], "曇りのち晴れ / winter remix feat.AiSuu / C7 (Remixed by コロッケクリームガニ)");
+  assert.equal(names["byakuya"], "白夜 / feat.知声 / 花曇");
   assert.equal(christmas.members.length, 12);
   for (const { artist } of christmas.tracks) {
     if (artist) assert.ok(christmas.members.some((member) => artist.includes(member)), `${artist} が参加メンバーにいません`);
@@ -39,14 +42,14 @@ test("全14曲の曲名と作者がそろっている", () => {
 });
 
 test("音源は取り込みスクリプトが作ったMP3だけを使い、再生を押すまで読み込まない", async () => {
-  for (const [index, { audio }] of christmas.tracks.entries()) {
+  for (const { id, audio } of christmas.tracks) {
     if (!audio) continue;
-    const name = String(index + 1).padStart(2, "0");
-    assert.equal(audio.src, `/audio/christmas/${name}.mp3`);
+    // 曲順ではなく曲の名前で置くので、並べ替えても別の曲が流れません。
+    assert.equal(audio.src, `/audio/christmas/${id}.mp3`);
     await access(publicFile(audio.src));
     // 棒の高さは32本×毎秒20コマ。長さが曲と合わないと、音と動きがずれます。
     const { size } = await stat(publicFile(audio.spectrum));
-    assert.ok(Math.abs(size / (32 * 20) - audio.seconds) < 0.2, `${name}曲目のスペクトラムの長さ`);
+    assert.ok(Math.abs(size / (32 * 20) - audio.seconds) < 0.2, `${id} のスペクトラムの長さ`);
   }
   const player = await source("src/component/christmas/ChristmasPlayer.tsx");
   assert.equal(player.match(/<audio\s/g)?.length, 1);
