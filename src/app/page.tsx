@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import HomeContent from "../component/HomeContent";
 import { contactNavigation } from "../data/navigation";
 import { organizationSchema, site, websiteSchema } from "../data/site";
@@ -11,6 +11,9 @@ const officialAccounts = contactNavigation.map((item) => item.href).filter((href
 export const metadata: Metadata = {
   alternates: { canonical: site.url },
 };
+
+// スマホのブラウザの帯を、すぐ下の夜空とつながる色にします。
+export const viewport: Viewport = { themeColor: "#090b11" };
 
 export default function Home() {
   return (

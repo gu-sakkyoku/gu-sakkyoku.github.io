@@ -212,6 +212,8 @@ export class Night {
   snow = 1;
   /** 雪の降る範囲（px）。外では soft の幅で消え、白い点が文字の一部に見えるのを防ぎます。 */
   sky = { left: -99, top: -99, right: Infinity, bottom: Infinity, soft: 40 };
+  /** 上端から、この高さ（px）で夜に溶かします。スマホの時計の帯との境目で、光の筋が切れて見えないようにします。 */
+  brim = 0;
   /** 灯りの強さ。一時停止すると下がります。 */
   power = 1;
   /** 音の大きさ。低音から高音の順で、下の灯りから上の灯りに対応します。 */
@@ -317,6 +319,14 @@ export class Night {
     this.drawStar();
     if (this.options.scene && this.snow > 0) this.drawSnow();
     context.globalAlpha = 1;
+    if (this.brim) {
+      const fade = context.createLinearGradient(0, 0, 0, this.brim);
+      fade.addColorStop(0, "#000");
+      fade.addColorStop(1, "transparent");
+      context.globalCompositeOperation = "destination-out";
+      context.fillStyle = fade;
+      context.fillRect(0, 0, width, this.brim);
+    }
     context.globalCompositeOperation = "source-over";
   }
 

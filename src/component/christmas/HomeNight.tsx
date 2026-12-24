@@ -27,11 +27,13 @@ export default function HomeNight() {
       const phone = isPhone();
       night.view = standTree(phone
         ? { x: width / 2, top: 88, bottom: 392, width: width - 40, tallest: 2.2 }
-        : { x: Math.min(width * 0.705, width / 2 + 330), top: 100, bottom: 590, width: width * 0.42 });
-      // 雪は、ヘッダーと題名には掛けません。
+        : { x: Math.min(width * 0.74, width / 2 + 330), top: 100, bottom: 590, width: width * 0.42 });
+      // 雪は、ヘッダーと題名には掛けません。題名の右端から先にだけ降らせます。
+      const words = Math.max(...Array.from(document.querySelectorAll(".xm-home-words > :not(.xm-acts)"), (item) => item.getBoundingClientRect().right));
       night.sky = phone
         ? { left: -99, top: 64, right: Infinity, bottom: 420, soft: 40 }
-        : { left: night.view.x - night.view.unit * 2.6, top: 72, right: Infinity, bottom: 640, soft: 120 };
+        : { left: words, top: 72, right: Infinity, bottom: 640, soft: 120 };
+      night.brim = phone ? 56 : 0;
       dressStage(stage.current!, night.view);
       night.resize();
       wake();

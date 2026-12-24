@@ -62,7 +62,7 @@ const TrackRow = memo(function TrackRow({ track, index, selected, active, onSele
  * - ツリーの灯りは、1周が1曲。聴いた所までともるので、アルバム全体の再生バーを兼ねています。
  * - audioはアルバム全体で1つだけ。自動再生は、ユーザーが最初に再生した後の曲送りだけです。
  */
-export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover, jacket, children }: {
+export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover, jacket, download, children }: {
   title: string;
   titleEn: string;
   artist: string;
@@ -70,6 +70,8 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
   /** ロック画面に出す、小さなジャケットの場所。 */
   cover: string;
   jacket: ReactNode;
+  /** 再生ボタンのとなりに置く、無料ダウンロード。 */
+  download: ReactNode;
   children?: ReactNode;
 }) {
   const order = useMemo(() => playableIndices(tracks), [tracks]);
@@ -249,11 +251,14 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
               <p className="xm-by">{artist}</p>
               <p className="xm-en" lang="en">{titleEn}</p>
             </div>
-            {order.length > 0 && (
-              <Button className="xm-pill" label={playLabel} variant="primary" size="lg"
-                icon={active ? <Pause size={17} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" />}
-                onClick={() => select(index)} />
-            )}
+            <div className="xm-acts">
+              {order.length > 0 && (
+                <Button label={playLabel} variant="primary" size="lg"
+                  icon={active ? <Pause size={17} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" />}
+                  onClick={() => select(index)} />
+              )}
+              {download}
+            </div>
           </div>
         </div>
 

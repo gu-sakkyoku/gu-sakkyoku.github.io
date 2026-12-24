@@ -13,6 +13,8 @@
   --hair: rgb(247 244 238 / 13%);
   --lamp: #ffcd86;
   --paper: #fbfaf7;
+  /* 控えめなボタンの面。明るい空や雪の上でも、白い文字が読める濃さです。 */
+  --quiet: rgb(60 64 78 / 62%);
   --out: cubic-bezier(0.22, 1, 0.36, 1);
   --site-content-width: 75rem;
   /* 本文の左右の余白。中央の幅がヘッダーとそろいます。 */
@@ -90,18 +92,37 @@
   padding: 0 1rem 0 0.8125rem;
   border: solid transparent;
   border-width: 0.25rem 0;
-  background: rgb(247 244 238 / 11%) padding-box;
+  background: var(--quiet) padding-box;
   color: var(--snow);
   font-size: 0.875rem;
 }
 
-/* ===== 白い主役のボタン。1つの画面に1つだけです ===== */
-.site-world--christmas .xm-pill {
+/* ===== 主な操作。白いボタンは1つの画面に1つだけで、となりの無料ダウンロードは控えめにします ===== */
+.site-world--christmas .xm-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.site-world--christmas .xm-acts .astryx-button {
   min-width: 8.75rem;
   height: 2.75rem;
   padding-inline: 1.25rem 1.5rem;
   font-size: 1rem;
-  transition: scale 120ms;
+  transition: scale 120ms, background 150ms;
+}
+
+.site-world--christmas .xm-acts .xm-free {
+  border: 0;
+  background: var(--quiet);
+  color: var(--snow);
+}
+
+.site-world--christmas .xm-free-note {
+  flex-basis: 100%;
+  color: var(--snow-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .site-world--christmas .xm-en {
@@ -149,7 +170,9 @@
   left: calc(var(--x) - var(--sky) * 0.398);
   width: var(--sky);
   height: var(--sky);
+  --brink: calc(var(--sky) * 0.515 - var(--star));
   mask-image:
+    linear-gradient(transparent var(--brink), rgb(0 0 0 / 55%) calc(var(--brink) + var(--brim, 0px) * 0.4), #000 calc(var(--brink) + var(--brim, 0px))),
     linear-gradient(#000 calc(var(--horizon) - var(--unit) * 1.9), rgb(0 0 0 / 42%) calc(var(--horizon) - var(--unit) * 0.86), transparent calc(var(--horizon) - var(--unit) * 0.5)),
     var(--sides, linear-gradient(#000, #000));
   mask-composite: intersect;
@@ -230,7 +253,7 @@
 
 /* JavaScriptが動く前の位置。動き始めると、HomeNight.tsx が画面に合わせて正確に決め直します。 */
 .site-world--christmas .xm-home > .xm-stage {
-  --x: min(70.5vw, 50vw + 330px);
+  --x: min(74vw, 50vw + 330px);
   --y: 512px;
   --unit: 204px;
   --star: 100px;
@@ -252,6 +275,14 @@
   --from: 90%;
 }
 
+/* 灯りに照らされた雪は、題名のある左へ向かって暗くなります。 */
+.site-world--christmas .xm-home > .xm-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(9 11 17 / 90%) calc(var(--edge) + 10rem), rgb(9 11 17 / 64%) calc(var(--edge) + 23rem), transparent calc(var(--edge) + 35rem));
+}
+
 .site-world--christmas .xm-home .xm-sky {
   --sky: max(130vw, 108rem);
   --sides: linear-gradient(90deg, transparent, #000 24%);
@@ -261,6 +292,8 @@
   position: relative;
   padding-top: calc(var(--site-header-height) + 4.5rem);
 }
+
+.site-world--christmas .xm-home-words > * { width: fit-content; }
 
 .site-world--christmas .xm-home-logo {
   width: 21.5rem;
@@ -276,7 +309,7 @@
 }
 
 .site-world--christmas .xm-home .xm-en { margin-top: 0.5rem; }
-.site-world--christmas .xm-home .xm-pill { margin-top: 1.75rem; }
+.site-world--christmas .xm-home .xm-acts { margin-top: 1.75rem; }
 
 .site-world--christmas .home-albums {
   position: relative;
@@ -379,7 +412,7 @@
 
 .site-world--christmas .xm-names {
   margin-block: auto;
-  padding-top: 2.25rem;
+  padding-top: clamp(0rem, (var(--jacket) - 17rem) * 0.5, 2.25rem);
 }
 
 .site-world--christmas .xm-names :is(h1, .xm-by) {
@@ -835,13 +868,17 @@
   outline-offset: -2px;
 }
 
-.site-world--christmas :is(.xm-pill, .xm-dock .astryx-button, .xm-now .astryx-button):active {
+.site-world--christmas .xm-now[data-touched] .xm-play:focus-visible {
+  outline: none;
+}
+
+.site-world--christmas :is(.xm-acts, .xm-dock, .xm-now) .astryx-button:active {
   scale: 0.94;
 }
 
 @media (hover: hover) {
   .site-world--christmas :is(.xm-more, .site-header .astryx-top-nav-item):hover { color: var(--snow); }
-  .site-world--christmas .site-header .astryx-button:hover { background-color: rgb(247 244 238 / 18%); }
+  .site-world--christmas :is(.site-header .astryx-button, .xm-acts .xm-free):hover { background-color: rgb(86 90 106 / 70%); }
 
   .site-world--christmas button.xm-row::before {
     content: "";
@@ -902,7 +939,7 @@
   .site-world--christmas .xm-hero { display: block; }
   .site-world--christmas .xm-sleeve { width: var(--jacket); }
   .site-world--christmas .xm-names { margin: 2rem 0 0; padding: 0; }
-  .site-world--christmas .xm-words .xm-pill { margin-top: 1.5rem; }
+  .site-world--christmas .xm-words .xm-acts { margin-top: 1.5rem; }
 
   .site-world--christmas .xm-home h2 { font-size: 2.25rem; }
   .site-world--christmas .xm-home-logo { width: 17rem; }
@@ -915,11 +952,25 @@
     --jacket: min(15.5rem, 64vw);
   }
 
-  .site-world--christmas .xm-pill {
-    min-width: 10rem;
+  .site-world--christmas .xm-home > .xm-stage::after { display: none; }
+
+  /* 2つのボタンで横幅をちょうど使い切ります。入りきらない幅では、上下に並びます。 */
+  .site-world--christmas .xm-words .xm-acts,
+  .site-world--christmas .xm-home-words > .xm-acts { width: 100%; }
+  .site-world--christmas .xm-acts { gap: 0.625rem; }
+
+  .site-world--christmas .xm-acts .astryx-button {
+    flex: 1 0 auto;
+    min-width: 0;
     height: 3rem;
+    padding-inline: 0.875rem 1.125rem;
     font-size: 1.0625rem;
   }
+
+  .site-world--christmas .xm-home .xm-acts .astryx-button { padding-inline: 0.75rem 1rem; font-size: clamp(0.875rem, 3.9vw, 1.0625rem); }
+
+  /* 夜空の上端は、時計の並ぶ帯と同じ色から始めます。 */
+  .site-world--christmas .xm-sky { --brim: 9rem; }
 
   .site-world--christmas .xm-en { font-size: 0.75rem; }
 
@@ -938,7 +989,7 @@
   .site-world--christmas .xm-home-logo { width: 12.5rem; margin-inline-start: -0.125rem; }
   .site-world--christmas .xm-home h2 { margin-top: 1.125rem; font-size: clamp(1.4375rem, 7.4vw, 1.8125rem); }
   .site-world--christmas .xm-home .xm-en { margin-top: 0.25rem; }
-  .site-world--christmas .xm-home .xm-pill { margin-top: 1.125rem; }
+  .site-world--christmas .xm-home .xm-acts { margin-top: 1.125rem; }
   .site-world--christmas .home-albums { padding-top: 2.25rem; }
   .site-world--christmas .album-shelf { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .site-world--christmas .home-albums .album-shelf-card { grid-template-columns: 6rem minmax(0, 1fr); }
@@ -950,7 +1001,7 @@
   .site-world--christmas .xm-names { margin-top: 1.625rem; }
   .site-world--christmas .xm-names :is(h1, .xm-by) { font-size: clamp(1.4375rem, 7.4vw, 1.8125rem); line-height: 1.28; }
   .site-world--christmas .xm-names .xm-en { margin-top: 0.5rem; }
-  .site-world--christmas .xm-words .xm-pill { margin-top: 1.25rem; }
+  .site-world--christmas .xm-words .xm-acts { margin-top: 1.25rem; }
 
   .site-world--christmas .xm-tracks { margin-top: 1.75rem; }
 
@@ -1048,7 +1099,7 @@
 /* ===== 見る人の設定に合わせる ===== */
 /* 動きを減らす設定：灯りも画面の切り替えも動かさず、はじめから結果だけを見せます。 */
 @media (prefers-reduced-motion: reduce) {
-  .site-world--christmas :is(.xm-dock, .xm-dock[data-away], .xm-pill, .xm-now .astryx-button, .xm-dock .astryx-button) {
+  .site-world--christmas :is(.xm-dock, .xm-dock[data-away], .xm-acts .astryx-button, .xm-now .astryx-button, .xm-dock .astryx-button) {
     transition: none;
     scale: none;
   }
@@ -1066,7 +1117,7 @@
   }
 
   .site-world--christmas .site-header::before { background: var(--night); backdrop-filter: none; }
-  .site-world--christmas .site-header .astryx-button { border-width: 1px; border-color: var(--snow-2); }
+  .site-world--christmas :is(.site-header .astryx-button, .xm-acts .xm-free) { border: 1px solid var(--snow-2); }
   .site-world--christmas .xm-dock { background: #1b1f2e; backdrop-filter: none; }
 }
 

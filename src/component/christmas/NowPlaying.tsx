@@ -104,6 +104,7 @@ export default function NowPlaying({ isOpen, onClose, tree, isAway, children }: 
       box.style.setProperty("--deck", `${Math.round(near.unit * 2)}px`);
       box.style.setProperty("--floor", `${deck.offsetTop}px`);
       night.sky = { left: -99, top: -99, right: isWide ? deck.offsetLeft : Infinity, bottom: isWide ? Infinity : deck.offsetTop, soft: 40 };
+      night.brim = phone ? 56 : 0;
       floor.style.transformOrigin = `${near.x}px ${near.y}px`;
       dressStage(scene, near);
       night.resize();
@@ -121,6 +122,8 @@ export default function NowPlaying({ isOpen, onClose, tree, isAway, children }: 
 
     pull.current = (target, seconds) => {
       if (target && !box.open) {
+        // iPhoneのSafariは、指で開いても選択中の枠を出します。枠は、キーボードで開いたときと、開いてからキーを押したときに出します。
+        box.toggleAttribute("data-touched", !document.activeElement?.matches(":focus-visible"));
         box.showModal();
         layout();
         // 紙面のツリーが見えていれば、その場所から。スクロールで見えなければ、その場でピントだけを合わせます。
@@ -206,6 +209,7 @@ export default function NowPlaying({ isOpen, onClose, tree, isAway, children }: 
   return (
     <dialog ref={dialog} className="xm-now" aria-label="再生画面"
       onCancel={(event) => { event.preventDefault(); onClose(); }} onClose={onClose}
+      onKeyDown={(event) => event.currentTarget.removeAttribute("data-touched")}
       onTouchStart={start} onTouchMove={move} onTouchEnd={end} onTouchCancel={end}>
       <NightStage ref={stage} />
       <canvas ref={canvas} className="xm-night" aria-hidden="true" />

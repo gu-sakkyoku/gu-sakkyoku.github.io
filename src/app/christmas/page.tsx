@@ -3,13 +3,14 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { ChevronRight } from "lucide-react";
 import ClientWrapper from "../../component/ClientWrapper";
 import ChristmasPlayer from "../../component/christmas/ChristmasPlayer";
+import FreeDownload from "../../component/christmas/FreeDownload";
 import Artwork from "../../component/ui/Artwork";
 import { christmas } from "../../data/christmas";
 import { homeNavigation } from "../../data/navigation";
 import { site } from "../../data/site";
 
 const title = `${christmas.title} | ${site.name}`;
-const description = `${site.name}の「${christmas.title}」。全${christmas.tracks.length}曲を、このページで聴けます。収録曲と参加メンバーも掲載しています。`;
+const description = `${site.name}の「${christmas.title}」。全${christmas.tracks.length}曲をこのページで聴けて、無料でダウンロードできます。収録曲と参加メンバーも掲載しています。`;
 const images = [{ url: christmas.artwork, alt: christmas.artworkAlt }];
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function ChristmasPage() {
           <Artwork src={christmas.artwork} alt={christmas.artworkAlt} priority
             sizes="(min-width: 48rem) 400px, 64vw" className="album-jacket" />
         }
+        download={<FreeDownload />}
       >
         <section className="xm-members" aria-labelledby="members">
           <Heading level={2} id="members">参加メンバー</Heading>

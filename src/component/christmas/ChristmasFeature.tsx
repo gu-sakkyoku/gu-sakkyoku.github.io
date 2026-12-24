@@ -3,6 +3,7 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { Play } from "lucide-react";
 import { christmas } from "../../data/christmas";
 import { site } from "../../data/site";
+import FreeDownload from "./FreeDownload";
 import HomeNight from "./HomeNight";
 
 /**
@@ -19,8 +20,11 @@ export default function ChristmasFeature() {
         <img src={site.logoOnDarkLarge} alt="群馬大学作曲部" width={1200} height={636} fetchPriority="high" className="xm-home-logo" />
         <Heading level={2} id="christmas-title">{christmas.title}</Heading>
         <p className="xm-en" lang="en">{christmas.titleEn}</p>
-        <Button className="xm-pill" label={isComplete ? `全${christmas.tracks.length}曲を聴く` : "アルバムを聴く"} href={christmas.path} variant="primary" size="lg"
-          icon={<Play size={17} fill="currentColor" />} />
+        <div className="xm-acts">
+          <Button label={isComplete ? `全${christmas.tracks.length}曲を聴く` : "アルバムを聴く"} href={christmas.path} variant="primary" size="lg"
+            icon={<Play size={17} fill="currentColor" />} />
+          <FreeDownload />
+        </div>
       </div>
     </section>
   );
