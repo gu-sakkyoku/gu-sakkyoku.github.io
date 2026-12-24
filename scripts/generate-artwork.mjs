@@ -54,15 +54,7 @@ for (const file of ["site-logo-blue.png", "site-logo-white.png"]) {
     .toFile(fileURLToPath(new URL(output, publicDir)));
 }
 
-// クリスマスアルバムのプレイヤーの背景。クロスフェード動画と同じく、ジャケットの写真をぼかして敷きます。
-// ブラウザで毎回ぼかすとスマホで重くなるので、先にぼかした小さな画像（数KB）を引き伸ばして使います。
-await sharp(fileURLToPath(new URL("christmas-2026.jpg", publicDir)))
-  .resize({ width: 640 })
-  .blur(20)
-  .webp({ quality: 70 })
-  .toFile(fileURLToPath(new URL("art/christmas-2026-blur.webp", publicDir)));
-
-// 同じく、トップの題字とレコードのラベルに使う白いロゴ。周りの透明な余白を切り落とします。
+// トップの題字とレコードのラベルに使う白いロゴ。周りの透明な余白を切り落とします。
 await sharp(fileURLToPath(new URL("site-logo-white.png", publicDir)))
   .trim()
   .resize({ width: 1200 })

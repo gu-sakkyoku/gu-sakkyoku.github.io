@@ -1,14 +1,19 @@
 import { BARS } from "./album-playback";
 
 /**
- * クリスマスのページで動くもの（雪・電球・レコード・スペクトラム）の共通の時計です。
- * プレイヤーが曲の状態を書き、雪と電球がそれを読みます。動くものがなくなれば自分で止まり、
+ * クリスマスのページで動くもの（灯り・レコード・雪）の、共通の時計です。
+ * プレイヤーが曲の状態を書き、灯りの絵がそれを読みます。動くものがなくなれば自分で止まり、
  * 止まっている間は1コマも計算しません（別のタブを見ている間は、ブラウザが止めます）。
  */
 export const winter = {
-  playing: false,
   /** いま鳴っている音の大きさ（低音から高音の順、0〜1）。止まっているときは0に戻ります。 */
-  bars: new Float32Array(BARS),
+  bands: new Float32Array(BARS),
+  /** アルバムのどこまで聴いたか（0〜1）。最初に再生するまでは、全部の灯りがともっています。 */
+  heard: 1,
+  /** 灯りと雪の動く速さ（0〜1）。一時停止すると、レコードが止まるようにゆっくり0へ近づきます。 */
+  speed: 0,
+  /** レコードとツリーの回転。ページと再生画面で同じ角度を引き継ぎます。 */
+  spin: 0.92,
 };
 
 /** 前のコマからの秒数を受け取り、まだ動きが残っていれば true を返します。 */
@@ -26,6 +31,7 @@ function tick(now: number) {
   request = moving ? requestAnimationFrame(tick) : 0;
 }
 
+/** 時計を動かします。動くものがなくても、必ず1コマは描き直します。 */
 export function wake() {
   if (request || !frames.size) return;
   previous = performance.now();
@@ -39,14 +45,4 @@ export function onFrame(frame: Frame) {
 }
 
 export const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/** 表示の大きさと画面の細かさに合わせて、描く面を用意します。 */
-export function fit(canvas: HTMLCanvasElement) {
-  const { clientWidth: width, clientHeight: height } = canvas;
-  const scale = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.round(width * scale);
-  canvas.height = Math.round(height * scale);
-  const context = canvas.getContext("2d")!;
-  context.setTransform(scale, 0, 0, scale, 0, 0);
-  return { context, width, height };
-}
+export const isPhone = () => window.innerWidth < 768;

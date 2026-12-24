@@ -92,9 +92,9 @@ export const christmasTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "var(--font-album-rounded), \"Hiragino Maru Gothic ProN\", \"Yu Gothic\", system-ui, sans-serif",
-    "--font-family-heading": "var(--font-album-rounded), \"Hiragino Maru Gothic ProN\", \"Yu Gothic\", sans-serif",
-    "--font-family-code": "var(--font-album-rounded), ui-monospace, monospace",
+    "--font-family-body": "system-ui, \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+    "--font-family-heading": "system-ui, \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+    "--font-family-code": "ui-monospace, monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
     "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
@@ -114,24 +114,24 @@ export const christmasTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "#0c0d13",
-    "--color-background-body": "#07080c",
-    "--color-background-card": "#101219",
-    "--color-background-popover": "#101219",
-    "--color-background-muted": "#1b1d25",
-    "--color-accent": "#f6f3ee",
-    "--color-accent-muted": "#24242a",
-    "--color-neutral": "light-dark(#201B121A, #E9E2D533)",
-    "--color-overlay": "light-dark(#201B1266, #201B1299)",
-    "--color-overlay-hover": "light-dark(#201B120D, #FFFFFF0D)",
-    "--color-overlay-pressed": "light-dark(#201B121A, #FFFFFF1A)",
-    "--color-text-primary": "#f6f3ee",
-    "--color-text-secondary": "#b9b4ae",
-    "--color-text-disabled": "light-dark(#99907F, #665D4E)",
-    "--color-text-accent": "#ffd9a3",
+    "--color-background-surface": "#090b11",
+    "--color-background-body": "#090b11",
+    "--color-background-card": "#13161f",
+    "--color-background-popover": "#13161f",
+    "--color-background-muted": "#1c1f29",
+    "--color-accent": "#fbfaf7",
+    "--color-accent-muted": "#22242b",
+    "--color-neutral": "light-dark(#1E1C121A, #E7E2D533)",
+    "--color-overlay": "light-dark(#1E1C1266, #1E1C1299)",
+    "--color-overlay-hover": "light-dark(#1E1C120D, #FFFFFF0D)",
+    "--color-overlay-pressed": "light-dark(#1E1C121A, #FFFFFF1A)",
+    "--color-text-primary": "#f7f4ee",
+    "--color-text-secondary": "#a6a4a1",
+    "--color-text-disabled": "light-dark(#96917F, #635E4E)",
+    "--color-text-accent": "#f7f4ee",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
-    "--color-on-accent": "#0b0c11",
+    "--color-on-accent": "#10131d",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",
@@ -146,19 +146,19 @@ export const christmasTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "#ffd9a3",
-    "--color-icon-primary": "#f6f3ee",
-    "--color-icon-secondary": "#b9b4ae",
-    "--color-icon-disabled": "light-dark(#99907F, #665D4E)",
+    "--color-icon-accent": "#f7f4ee",
+    "--color-icon-primary": "#f7f4ee",
+    "--color-icon-secondary": "#a6a4a1",
+    "--color-icon-disabled": "light-dark(#96917F, #635E4E)",
     "--color-success": "light-dark(#198100, #64af4c)",
     "--color-warning": "#ffce2f",
     "--color-error": "light-dark(#c9303a, #ff705d)",
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "#2b2c33",
-    "--color-border-emphasized": "#6d6963",
-    "--color-skeleton": "light-dark(#B4AA99, #4D4637)",
+    "--color-border": "#282a30",
+    "--color-border-emphasized": "#6b6a69",
+    "--color-skeleton": "light-dark(#B0AB99, #4B4737)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(black, white)",
     "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
@@ -203,9 +203,9 @@ export const christmasTheme = {
     "--color-text-gray": "light-dark(#1b1b1b, #d4d4d4)",
     "--radius-none": "0px",
     "--radius-inner": "0.375rem",
-    "--radius-element": "4px",
-    "--radius-container": "4px",
-    "--radius-page": "6px",
+    "--radius-element": "10px",
+    "--radius-container": "16px",
+    "--radius-page": "16px",
     "--radius-full": "9999px",
     "--shadow-low": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))",
     "--shadow-med": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))",
@@ -215,9 +215,9 @@ export const christmasTheme = {
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
     "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--color-background-inverted": "light-dark(#201B12, #FFFCF2)",
-    "--color-track": "light-dark(#B4AA99, #4D4637)",
-    "--focus-outline-color": "#ffd9a3"
+    "--color-background-inverted": "light-dark(#1E1C12, #FFFCEF)",
+    "--color-track": "light-dark(#B0AB99, #4B4737)",
+    "--focus-outline-color": "#ffcd86"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
@@ -348,9 +348,9 @@ export const christmasTheme = {
         "color": "var(--color-on-error-muted)"
       },
       "base": {
-        "borderRadius": "4px",
+        "borderRadius": "999px",
         "minHeight": "44px",
-        "fontWeight": "700"
+        "fontWeight": "600"
       }
     },
     "badge": {
@@ -489,21 +489,21 @@ export const christmasTheme = {
         "ratio": 1.25
       },
       "body": {
-        "family": "var(--font-album-rounded)",
-        "fallbacks": "\"Hiragino Maru Gothic ProN\", \"Yu Gothic\", system-ui, sans-serif"
+        "family": "system-ui",
+        "fallbacks": "\"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif"
       },
       "heading": {
-        "family": "var(--font-album-rounded)",
-        "fallbacks": "\"Hiragino Maru Gothic ProN\", \"Yu Gothic\", sans-serif",
+        "family": "system-ui",
+        "fallbacks": "\"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
         "weight": "bold"
       },
       "code": {
-        "family": "var(--font-album-rounded)",
-        "fallbacks": "ui-monospace, monospace"
+        "family": "ui-monospace",
+        "fallbacks": "monospace"
       }
     },
     "color": {
-      "accent": "#f6f3ee",
+      "accent": "#fbfaf7",
       "neutralStyle": "warm"
     },
     "motion": {

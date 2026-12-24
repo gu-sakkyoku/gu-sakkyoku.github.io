@@ -2,7 +2,7 @@ import { Heading } from "@astryxdesign/core/Heading";
 import { List, ListItem } from "@astryxdesign/core/List";
 import { Text } from "@astryxdesign/core/Text";
 import { VStack } from "@astryxdesign/core/VStack";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import NewAlbumAnnouncement from "./NewAlbumAnnouncement";
 import ChristmasFeature from "./christmas/ChristmasFeature";
 import AlbumShelf from "./ui/AlbumShelf";
@@ -25,8 +25,8 @@ export default function MainPage() {
       <section aria-labelledby="past-albums" className="site-container home-albums">
         <header className="catalogue-heading">
           <Heading level={2} id="past-albums">作品一覧</Heading>
-          <a href={downloadNavigation.href}>
-            ダウンロードカードをお持ちの方 <ArrowUpRight size={18} aria-hidden="true" />
+          <a href={downloadNavigation.href} className="xm-more">
+            ダウンロードカードをお持ちの方<ChevronRight size={17} aria-hidden="true" />
           </a>
         </header>
         <AlbumShelf />

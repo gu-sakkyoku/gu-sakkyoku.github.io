@@ -3,6 +3,7 @@ import { christmasAudio } from "./christmas-audio.generated.ts";
 /**
  * 「クリスマスアルバム 2026」の作品情報です。
  * 曲名・作者・曲順は、部のクロスフェード動画（2026-12-24受領）の表記をそのまま写しています。
+ * 動画に映っていなかった8曲目と、6曲目の記号は、同じ日に届いた音源のファイル名に合わせています。
  * 音源はここに書きません。`uv run scripts/prepare-christmas-audio.py <音源のフォルダ>` が
  * public/audio/christmas/ に試聴用のMP3を作り、曲番号ごとの登録も自動で行います（手順はREADME）。
  */
@@ -25,11 +26,9 @@ const entries: Entry[] = [
   { title: "SnowFlake", note: "(ft. 雪歌エフ)", artist: "C7" },
   { title: "wintry", artist: "NaHome" },
   { title: "neon christmas", artist: "naruru" },
-  // 要確認：動画の文字が小さく、曲名の前後の記号は見た目が近いものを入れています。
-  { title: "˖ ⊹Noëlude ⋆₊⁺", artist: "Miriha" },
+  { title: "˖ ࣪ ⊹Noëlude ⋆₊⁺", artist: "Miriha" },
   { title: "Christmas", artist: "みず" },
-  // 要確認：受け取った2本の動画には、8曲目の曲名が映っていません。
-  { title: "", artist: "" },
+  { title: "working on christmas", artist: "na" },
   { title: "願い×giftbox", note: "feat.四国めたん", artist: "スカイリバー" },
   { title: "あわてんぼうのサンタクロース", note: "(Toy-Fi Flip)", artist: "Howl" },
   { title: "pop pop", artist: "naruru" },
@@ -45,6 +44,8 @@ export const christmas = {
   titleEn: "Gunma University Composition Team Christmas Album 2026",
   path: "/christmas/",
   artwork: "/christmas-2026.jpg",
+  /** ロック画面と再生バーに出す、小さなジャケット。 */
+  cover: "/art/christmas-2026-480.webp",
   artworkAlt: "夜の街灯の光と降る雪を見上げた写真。クリスマスアルバム 2026のジャケット",
   /** 動画の「参加メンバー」と同じ順です。 */
   members: ["C7", "hosi", "Howl", "Miriha", "na", "NaHome", "naruru", "コロッケクリームガニ", "スカイリバー", "天鴞 a.k.a. 37SH", "花曇", "みず"],
@@ -54,5 +55,3 @@ export const christmas = {
     return seconds ? { ...entry, audio: { src: `${file}.mp3`, spectrum: `${file}.bin`, seconds } } : entry;
   }),
 };
-
-export const canListen = christmas.tracks.some((track) => track.audio);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
-import { canListen, christmas } from "../src/data/christmas.ts";
+import { christmas } from "../src/data/christmas.ts";
 import { eventNavigation } from "../src/data/navigation.ts";
 import { nextIndex, playableIndices, readSpectrum, timeLabel } from "../src/lib/album-playback.ts";
 import { site } from "../src/data/site.ts";
@@ -16,8 +16,9 @@ test("クリスマスアルバムの題名・メニュー・ジャケット・�
   assert.ok((await source("public/sitemap.xml")).includes(`<loc>${new URL(christmas.path, site.url)}</loc>`));
   const manifest = JSON.parse(await source("src/data/artwork.generated.json"));
   assert.equal(manifest[christmas.artwork].height, manifest[christmas.artwork].width);
-  for (const path of ["/art/christmas-2026-blur.webp", site.logoOnDarkLarge]) await access(publicFile(path));
-  assert.ok((await stat(publicFile("/art/christmas-2026-blur.webp"))).size < 20_000, "背景は数KBに保つ");
+  for (const path of [christmas.cover, site.logoOnDarkLarge]) await access(publicFile(path));
+  const scene = await Promise.all(["snow", "snow-lit", "star", "sky"].map((name) => stat(publicFile(`/art/christmas/${name}.webp`))));
+  assert.ok(scene.reduce((sum, { size }) => sum + size, 0) < 700_000, "雪とレコードの絵は、4枚で700KBまでに保つ");
 });
 
 test("曲目と参加メンバーを、クロスフェード動画の表記・順番どおりに掲載する", () => {
@@ -33,13 +34,11 @@ test("曲目と参加メンバーを、クロスフェード動画の表記・�
   }
 });
 
-// 8曲目の曲名が決まったら、todo を外して「必ず全曲そろっている」確認にします。
-test("全14曲の曲名と作者がそろっている", { todo: "8曲目の曲名が未確定" }, () => {
+test("全14曲の曲名と作者がそろっている", () => {
   for (const track of christmas.tracks) assert.ok(track.title && track.artist);
 });
 
-test("音源は取り込みスクリプトが作ったMP3だけを使い、1つもなければ準備中と案内する", async () => {
-  assert.equal(canListen, christmas.tracks.some((track) => track.audio));
+test("音源は取り込みスクリプトが作ったMP3だけを使い、再生を押すまで読み込まない", async () => {
   for (const [index, { audio }] of christmas.tracks.entries()) {
     if (!audio) continue;
     const name = String(index + 1).padStart(2, "0");
@@ -55,7 +54,6 @@ test("音源は取り込みスクリプトが作ったMP3だけを使い、1つ�
   assert.doesNotMatch(player, /autoPlay/);
   assert.match(player, /type="range" aria-label="再生位置"/);
   assert.match(player, /role="alert"/);
-  assert.match(player, /音源は準備中です/);
   // 開ける前の再生バーは見えないので、キーボードでも選べないようにします。
   assert.match(player, /className="xm-dock"[^>]*inert=\{!opened\}/);
 });
@@ -100,7 +98,7 @@ test("雪・電球・レコードは再生と開いた直後だけ動き、動�
   const winter = await source("src/lib/winter.ts");
   assert.match(winter, /prefers-reduced-motion: reduce/);
   assert.match(winter, /request = moving \? requestAnimationFrame\(tick\) : 0/);
-  for (const file of ["Snow", "Garland", "ChristmasPlayer"]) {
+  for (const file of ["HomeNight", "PageLights", "NowPlaying"]) {
     assert.match(await source(`src/component/christmas/${file}.tsx`), /prefersStill\(\)/, file);
   }
   const css = await source("src/app/worlds/christmas.css");

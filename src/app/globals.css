@@ -126,8 +126,14 @@ body {
 
 :root:has(.site-world--christmas) {
   color-scheme: dark;
-  scrollbar-color: #8f8a84 #07080c;
-  background: #07080c;
+  scrollbar-color: #6b6a69 #090b11;
+  background: #090b11;
+}
+
+/* クリスマスアルバムの再生画面（全画面）を開いている間は、後ろのページを動かしません。 */
+:root:has(.xm-now[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 /*
@@ -142,12 +148,6 @@ body {
 
   .site-header {
     view-transition-name: site-header;
-  }
-
-  /* トップの街灯の写真と、クリスマスアルバムの背景（同じ写真をぼかしたもの）。動画の場面転換と同じく、写真がぼけながら切り替わります。 */
-  .xm-photo,
-  .xm-backdrop {
-    view-transition-name: winter-photo;
   }
 
   /* 作品ページの大きなジャケット。作品一覧から来たときは、押したカードのジャケットがここまで移ってきます。 */
@@ -323,6 +323,8 @@ body {
 }
 
 .site-footer-copyright {
+  /* 文字の部品は行内の要素なので、上のリンク集と左端がそろうよう段落に戻します。 */
+  display: block;
   max-width: var(--site-content-width);
   margin: 1.5rem auto 0;
   letter-spacing: 0.03em;
