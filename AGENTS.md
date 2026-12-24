@@ -5,7 +5,7 @@ Project-specific guidance for AI coding agents.
 ## このサイトでのAstryxの扱い（下のASTRYXブロックより優先）
 
 - サイト全体をAstryx Design Systemで作っています。設計の全体像は`docs/DESIGN.md`を読んでください。
-- 作品ごとに「世界」があります：`tansan`（2026・ダウンロード）、`horoscope`（2025）、`nijiiro`（2024）、`christmas`（トップ・クリスマスEPの特設ページ）。ページは`ClientWrapper`の`world`で世界を選びます。年度と世界の対応は`src/data/worlds.ts`です。
+- 作品ごとに「世界」があります：`tansan`（2026・ダウンロード）、`horoscope`（2025）、`nijiiro`（2024）、`christmas`（トップ・クリスマスアルバムの特設ページ）。ページは`ClientWrapper`の`world`で世界を選びます。年度と世界の対応は`src/data/worlds.ts`です。
 - 色・書体・角の丸さは`src/themes/<世界>/<世界>Theme.ts`。直したら`npx astryx theme build`で作り直します。生成された`.css`・`.js`・`.d.ts`は手で編集しません。
 - ジャケット由来の絵・題字・動きは`src/app/worlds/<世界>.css`に置き、セレクターは必ず`.site-world--<世界>`から始めます（テストで確認しています）。下のブロックの「CSSファイルをimportしない」は、この作品の飾りには当てはめません。
 - 作品の世界観を共通のテンプレート的な見た目にそろえないでください。ジャケットの実物を根拠にします。頼まれていない宣伝文句や、飾りの番号（「01 クロスフェード」など）は足しません。

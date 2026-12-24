@@ -10,7 +10,7 @@
           "src/app/worlds/tansan.css"
         ],
         "createdAt": "2026-11-13T05:46:13.518Z",
-        "reason": "Claude: 炭酸予報の題字はジャケットの淡いグラデーションの文字を写したもの（DESIGN.mdの3つの世界）"
+        "reason": "炭酸予報の題字はジャケットの淡いグラデーションの文字を写したもの（DESIGN.mdの3つの世界）"
       },
       {
         "rule": "gradient-text",
@@ -19,7 +19,7 @@
           "src/themes/tansan/tansan.css"
         ],
         "createdAt": "2026-11-13T05:46:13.530Z",
-        "reason": "Claude: 炭酸予報のalbum-titleはジャケットの題字のグラデーション（DESIGN.md）"
+        "reason": "炭酸予報のalbum-titleはジャケットの題字のグラデーション（DESIGN.md）"
       },
       {
         "rule": "gradient-text",
@@ -46,7 +46,7 @@
           "src/themes/tansan/*"
         ],
         "createdAt": "2026-11-13T05:46:13.572Z",
-        "reason": "Claude: 炭酸予報の世界の、泡がはじける弾み（ボタンの出入り）"
+        "reason": "炭酸予報の世界の、泡がはじける弾み（ボタンの出入り）"
       }
     ]
   }

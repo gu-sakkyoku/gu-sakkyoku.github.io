@@ -40,15 +40,6 @@ export function onFrame(frame: Frame) {
 
 export const prefersStill = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** 毎回同じ絵になる乱数。読み込むたびに枝ぶりや雪の位置が変わらないようにします。 */
-export function seeded(seed: number) {
-  let state = seed;
-  return () => {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    return state / 4294967296;
-  };
-}
-
 /** 表示の大きさと画面の細かさに合わせて、描く面を用意します。 */
 export function fit(canvas: HTMLCanvasElement) {
   const { clientWidth: width, clientHeight: height } = canvas;

@@ -36,7 +36,9 @@ const TrackRow = memo(function TrackRow({ track, index, selected, active, onSele
       {/* 動画と同じく、いまの曲だけ行頭に矢印が付きます。 */}
       <ChevronRight className="xm-row-mark" size={16} aria-hidden="true" />
       <Text className="xm-row-no">{numberOf(index)}.</Text>
-      <Text className="xm-row-name">{track.title ? `${fullTitle(track)} / ${track.artist}` : "曲名は準備中です"}</Text>
+      <Text className="xm-row-name">
+        {track.title ? <>{fullTitle(track)} <span>/ {track.artist}</span></> : "曲名は準備中です"}
+      </Text>
     </>
   );
   if (!track.audio) return <li className="xm-row">{info}</li>;
@@ -219,8 +221,8 @@ export default function ChristmasPlayer({ title, titleEn, tracks, jacket, logo, 
         <span className="xm-jacket">{jacket}</span>
         <GiftRibbon />
         {canListen && (
-          <button type="button" className="xm-open" aria-label={opened ? playLabel : "リボンをほどいて最初の曲を再生"}
-            onClick={() => select(index)} />
+          // ジャケット自体も押せます。キーボードと読み上げには、同じ働きのボタンが別にあるので二重に出しません。
+          <button type="button" className="xm-open" aria-hidden="true" tabIndex={-1} onClick={() => select(index)} />
         )}
       </figure>
 
@@ -245,14 +247,16 @@ export default function ChristmasPlayer({ title, titleEn, tracks, jacket, logo, 
             <p className="xm-artist" lang="en">{titleEn}</p>
           </VStack>
         )}
-        <canvas ref={meter} className="xm-meter" aria-hidden="true" />
-
-        {!opened && (canListen ? (
-          <Button className="xm-start" label="最初の曲から聴く" variant="primary" size="lg"
-            icon={<Play size={18} fill="currentColor" />} onClick={() => play(index)} />
-        ) : (
-          <p className="xm-wait">音源は準備中です。公開したら、このページで全曲を聴けます。</p>
-        ))}
+        {/* 開ける前のボタンと、開けた後の白い棒は同じ場所で入れ替わるので、下の曲目は動きません。 */}
+        <VStack className="xm-pulse" gap={0} hAlign="start" vAlign="center">
+          <canvas ref={meter} className="xm-meter" aria-hidden="true" />
+          {!opened && (canListen ? (
+            <Button className="xm-start" label="リボンをほどいて聴く" variant="primary" size="lg"
+              icon={<Play size={18} fill="currentColor" />} onClick={() => play(index)} />
+          ) : (
+            <p className="xm-wait">音源は準備中です。公開したら、このページで全曲を聴けます。</p>
+          ))}
+        </VStack>
 
         <Heading level={2} className="sr-only">収録曲</Heading>
         <ol className="xm-tracks">
@@ -261,11 +265,11 @@ export default function ChristmasPlayer({ title, titleEn, tracks, jacket, logo, 
               active={active && i === index} onSelect={select} />
           ))}
         </ol>
-        {children}
       </VStack>
+      {children}
 
       {canListen && (
-        <section className="xm-dock" aria-label="再生の操作">
+        <section className="xm-dock" aria-label="再生の操作" inert={!opened}>
           <audio ref={audio} preload="none" muted={muted}
             onPlaying={(event) => { if (!event.currentTarget.paused) { setStatus("playing"); wake(); } }}
             onWaiting={(event) => { if (!event.currentTarget.paused) setStatus("loading"); }}

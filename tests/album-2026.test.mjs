@@ -137,7 +137,7 @@ test("作品ごとの世界（テーマ）を年度で決め、明るさをOS設
   assert.match(world, /horoscope: "dark"/);
   assert.match(world, /nijiiro: "light"/);
   assert.match(world, /mode=\{worldMode\[name\]\}/);
-  assert.match(world, /christmas: "light"/);
+  assert.match(world, /christmas: "dark"/);
   for (const page of ["src/component/HomeContent.tsx", "src/app/christmas/page.tsx"]) {
     assert.match(await source(page), /world="christmas"/, page);
   }

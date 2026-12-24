@@ -2,7 +2,7 @@
 export default {
   type: 'theme',
   name: 'christmas',
-  displayName: 'クリスマスEP',
+  displayName: 'クリスマスアルバム 2026',
   description: '雪と街灯の光を基調にした特設ページとトップのテーマ。',
   maintained: false,
 };
