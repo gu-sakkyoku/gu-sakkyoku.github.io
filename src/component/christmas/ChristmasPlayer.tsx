@@ -265,7 +265,7 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
         <Heading level={2} className="sr-only">収録曲</Heading>
         <ol className="xm-tracks">
           {tracks.map((item, i) => (
-            <TrackRow key={i} track={item} index={i} selected={opened && i === index}
+            <TrackRow key={item.id} track={item} index={i} selected={opened && i === index}
               active={active && i === index} onSelect={select} />
           ))}
         </ol>
