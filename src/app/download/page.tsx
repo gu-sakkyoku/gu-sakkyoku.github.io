@@ -7,6 +7,7 @@ import { VStack } from "@astryxdesign/core/VStack";
 import ClientWrapper from "../../component/ClientWrapper";
 import DownloadArchive from "../../component/DownloadArchive";
 import { albums } from "../../data/albums";
+import { christmas } from "../../data/christmas";
 
 export const metadata: Metadata = {
   // タブの表示を、ページの見出し・メニューの項目名（アルバムダウンロード）とそろえます。
@@ -28,6 +29,11 @@ export default function DownloadPage() {
           <Heading level={1}>アルバムダウンロード</Heading>
           <Text as="p">
             カードに印刷された年度を選び、そのカードのダウンロードコードを入力してください。
+          </Text>
+          <Text as="p">
+            「{christmas.title}」は、カードがなくても
+            <Link href={christmas.download.href} hasUnderline>無料でダウンロード</Link>
+            できます（ZIP・{christmas.download.size}）。
           </Text>
         </VStack>
 

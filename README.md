@@ -79,34 +79,57 @@ Search Consoleの「サイトマップ」画面に`sitemap-diagnostic.xml`を送
 
 ## クリスマスアルバム 2026
 
-特設ページは `/christmas/` です。部のクロスフェード動画の画面を、そのまま操作できるプレイヤーにしています。
-音源を1曲も登録していない間は、ジャケットに赤いリボンが掛かったままで「音源は準備中です」と案内します。1曲でも登録すると、再生ボタンが自動で現れます。
+特設ページは `/christmas/` です。全14曲をその場で聴けて、まとめて無料でダウンロードもできます。再生すると、レコードから灯りがのぼってツリーになり、アルバムが進んだ分だけ灯りがともります。
 
-### 音源を入れる手順
+### 音源を入れる・差し替える手順
 
-1. 公開してよい音源（WAV・MP3など）を1つのフォルダに集め、ファイル名の先頭を曲番号にします（例：`01 Rewind Eve.wav`、`02 Chocolat.wav`）。
+1. 音源（WAV・MP3など）を1つのフォルダに集めます。曲ごとのサブフォルダに分かれていてもかまいません。ファイル名に曲名が入っていれば自動で照合します。先頭に曲番号を付けると確実です（例：`05 neon christmas.wav`）。
 2. 次を実行します。届いた曲だけでも実行でき、後から足せます。元のファイルは変わりません。
 
 ```bash
 uv run scripts/prepare-christmas-audio.py ~/Downloads/クリスマス音源
 ```
 
-3. `public/audio/christmas/`（試聴用のMP3と、白い棒・電球を動かすデータ）と `src/data/christmas-audio.generated.ts` を一緒にコミットして公開します。
+3. `public/audio/christmas/`（試聴用のMP3と、灯りを動かすデータ）と `src/data/christmas-audio.generated.ts` を一緒にコミットして公開します。
+
+試聴用のMP3は、曲ごとの音量差が出ないよう、いちばん静かな曲（−12 LUFS）に合わせて下げてあります。先頭の無音も切ってあります。
+音源のない曲は曲名だけを表示し、再生は次の曲へ飛ばします。
 
 **`public/audio/christmas/` のMP3は、誰でも聴けて保存もできます。** 部内で公開の許可を得た音源だけを入れてください。カード購入者用のZIPや非公開R2の音源とは別のものです。
-既存の曲を編曲した作品（「あわてんぼうのサンタクロース」など）は、サイトで配信する前に著作権の手続きが必要かを確認してください。
+既存の曲を編曲した作品（10曲目「あわてんぼうのサンタクロース」など）は、サイトでの配信に著作権の手続きが必要かを確認してください。再生を止めるときは、`src/data/christmas-audio.generated.ts` のその番号の行と、`public/audio/christmas/` の同じ番号のファイルを消し、下の無料ダウンロードのZIPもその曲を抜いて作り直します。
 
-### 曲名・メンバー・ジャケットを直す
+### 無料ダウンロードのZIPを差し替える
 
-- 曲名・作者・参加メンバー：[`src/data/christmas.ts`](src/data/christmas.ts)。「要確認」と書いた2曲（6・8曲目）は、確定したら直します。8曲目が決まったら `tests/christmas.test.mjs` の `todo` を外します。
-- ジャケット：`public/christmas-2026.jpg` を差し替え、`node scripts/generate-artwork.mjs` を実行します。いまの画像は、届いた写真を動画のジャケットの色に合わせて仕上げたものです。
+トップとアルバム画面の「無料ダウンロード」は、GitHubの[Releases](https://github.com/gu-sakkyoku/gu-sakkyoku.github.io/releases/tag/christmas-2026)に置いたZIP（全曲の320kbps MP3とジャケット）へ直接つながります。カードのコードは要りません。ZIPはgitに入れません。
+
+音源やジャケットを差し替えたら、ZIPも作り直して置き換えます。リンクは変わりません。
+
+```bash
+uv run scripts/prepare-christmas-audio.py ~/Downloads/クリスマス音源 --zip
+```
+
+```bash
+gh release upload christmas-2026 local-output/gunma-sakkyoku-christmas-album-2026.zip --clobber
+```
+
+容量が変わったら、[`src/data/christmas.ts`](src/data/christmas.ts) の `download.size` も直します。ダウンロードされた回数は、次で確認できます。
+
+```bash
+gh release view christmas-2026 --json assets --jq '.assets[].downloadCount'
+```
+
+### 曲名・メンバー・ジャケット・背景を直す
+
+- 曲名・作者・参加メンバー：[`src/data/christmas.ts`](src/data/christmas.ts)
+- ジャケット：`public/christmas-2026.jpg` を差し替え、`node scripts/generate-artwork.mjs` を実行します。
+- 背景の雪・レコード・街灯・夜空：`uv run scripts/christmas-scene.py` で描き直します。3DCGの計算で描いていて、夜空はジャケットの写真を加工したものです。画像生成AIは使っていません。
 
 ### 聴き方
 
-- 「リボンをほどいて聴く」を押すと1曲目から、曲名を押すとその曲から始まります。音源のない曲は飛ばし、最後の曲で止まります。
-- 画面の下の再生バーで、曲送り・再生位置・リピート（全曲→1曲→なし）・ミュートを操作できます。位置のバーを選ぶと、左右キーで5秒ずつ動かせます。
+- 「再生」か曲名を押すと、再生画面が開きます。左上の矢印・下へなぞる操作・Escキーで曲目に戻り、画面の下のバーからまた開けます。
+- 再生画面では、曲送り・再生位置・リピート（全曲→1曲→なし）・ミュートを操作できます。位置の線を選ぶと、左右キーで5秒ずつ動かせます。
 - スマホのロック画面やイヤホンのボタンでも操作できます。
-- 雪・電球・レコードは、再生している間だけ動きます。
+- 曲を替えても、前に聴いていた曲は続きから始まります（ページを閉じるまで）。
 
 ## Download Card（ダウンロードカード）
 

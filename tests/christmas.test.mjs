@@ -58,6 +58,17 @@ test("音源は取り込みスクリプトが作ったMP3だけを使い、再�
   assert.match(player, /className="xm-dock"[^>]*inert=\{!opened\}/);
 });
 
+test("無料ダウンロードは、部のReleasesに置いたZIPへ、トップ・アルバム・ダウンロードの各ページから直接つなぐ", async () => {
+  assert.match(christmas.download.href, /^https:\/\/github\.com\/gu-sakkyoku\/gu-sakkyoku\.github\.io\/releases\/download\/christmas-2026\/[a-z0-9-]+\.zip$/);
+  assert.match(christmas.download.size, /^\d+MB$/);
+  for (const file of ["src/component/christmas/ChristmasFeature.tsx", "src/app/christmas/page.tsx"]) {
+    assert.match(await source(file), /<FreeDownload \/>/, file);
+  }
+  assert.match(await source("src/app/download/page.tsx"), /christmas\.download\.href/);
+  // 作ったZIPの置き場所は、gitに入れません。
+  assert.match(await source(".gitignore"), /^\/local-output\/$/m);
+});
+
 test("曲番号を保ち、音源のない曲を飛ばして順に再生する", () => {
   const order = playableIndices([{}, { audio: {} }, {}, { audio: {} }, {}]);
   assert.deepEqual(order, [1, 3]);

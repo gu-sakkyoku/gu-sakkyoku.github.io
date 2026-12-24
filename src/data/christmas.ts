@@ -47,6 +47,11 @@ export const christmas = {
   /** ロック画面と再生バーに出す、小さなジャケット。 */
   cover: "/art/christmas-2026-480.webp",
   artworkAlt: "夜の街灯の光と降る雪を見上げた写真。クリスマスアルバム 2026のジャケット",
+  /** 無料ダウンロード。全曲のMP3とジャケットのZIPを、GitHubのReleasesに置いています（差し替え方はREADME）。 */
+  download: {
+    href: "https://github.com/gu-sakkyoku/gu-sakkyoku.github.io/releases/download/christmas-2026/gunma-sakkyoku-christmas-album-2026.zip",
+    size: "83MB",
+  },
   /** 動画の「参加メンバー」と同じ順です。 */
   members: ["C7", "hosi", "Howl", "Miriha", "na", "NaHome", "naruru", "コロッケクリームガニ", "スカイリバー", "天鴞 a.k.a. 37SH", "花曇", "みず"],
   tracks: entries.map((entry, index): ChristmasTrack => {
