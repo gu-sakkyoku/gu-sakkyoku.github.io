@@ -36,8 +36,8 @@ const entries: Entry[] = [
   { id: "wintry", title: "wintry", artist: "NaHome" },
   { id: "byakuya", title: "白夜", note: "feat.知声", artist: "花曇" },
   { id: "kumori-nochi-hare", title: "曇りのち晴れ", note: "winter remix feat.AiSuu", artist: "C7 (Remixed by コロッケクリームガニ)" },
-  { id: "noelude", title: "˖ ࣪ ⊹Noëlude ⋆₊⁺", artist: "Miriha" },
   { id: "pop-pop", title: "pop pop", artist: "naruru" },
+  { id: "noelude", title: "˖ ࣪ ⊹Noëlude ⋆₊⁺", artist: "Miriha" },
 ];
 
 export const christmas = {

@@ -12,6 +12,6 @@ export const christmasAudio: Record<string, number> = {
   "wintry": 108.6,
   "byakuya": 107.9,
   "kumori-nochi-hare": 164.2,
-  "noelude": 160.0,
   "pop-pop": 241.3,
+  "noelude": 160.0,
 };
