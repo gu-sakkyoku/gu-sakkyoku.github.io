@@ -4,7 +4,7 @@ import { christmasAudio } from "./christmas-audio.generated.ts";
  * 「クリスマスアルバム 2026」の作品情報です。
  * 曲名と作者は、部のクロスフェード動画（2026-12-24受領）の表記をそのまま写しています。動画に映っていなかった
  * 「working on christmas」と、Noëludeの記号は、同じ日に届いた音源のファイル名に合わせています。
- * 「pop」の曲名と作者は、2026-12-25に決まった表記です。
+ * 「Pop」の曲名と作者は、2026-12-25に決まった表記です。
  * 曲順は下の entries の並びです（2026-12-25に決まった順）。並べ替えても、音源のファイルはそのまま使えます。
  * 音源はここに書きません。`uv run scripts/prepare-christmas-audio.py <音源のフォルダ>` が
  * public/audio/christmas/ に試聴用のMP3を作り、曲ごとの登録も自動で行います（手順はREADME）。
@@ -37,7 +37,7 @@ const entries: Entry[] = [
   { id: "wintry", title: "wintry", artist: "NaHome" },
   { id: "byakuya", title: "白夜", note: "feat.知声", artist: "花曇" },
   { id: "kumori-nochi-hare", title: "曇りのち晴れ", note: "winter remix feat.AiSuu", artist: "C7 (Remixed by コロッケクリームガニ)" },
-  { id: "pop-pop", title: "pop", artist: "ILLIT (Remixed by naruru)" },
+  { id: "pop-pop", title: "Pop", artist: "ILLIT (Remixed by naruru)" },
   { id: "noelude", title: "˖ ࣪ ⊹Noëlude ⋆₊⁺", artist: "Miriha" },
 ];
 
