@@ -109,6 +109,14 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
   // 自分で曲を選び直したときだけ、前に聴いていた位置から再開します。
   // 連続再生では毎回冒頭から流し、ページを閉じたら再生位置も残しません。
   const bookmarks = useRef(new Map<number, number>());
+  const start = useCallback((player: HTMLAudioElement) => {
+    const src = player.getAttribute("src");
+    setStatus("loading");
+    player.play().catch((error: DOMException) => {
+      // 早い曲送りや一時停止で中断された前の再生要求は、失敗として表示しません。
+      if (error.name !== "AbortError" && player.getAttribute("src") === src) setStatus("error");
+    });
+  }, []);
   const play = useCallback((target: number, resume = true) => {
     const player = audio.current;
     const source = tracks[target].audio;
@@ -130,11 +138,7 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
     }
     if (!opened) setNow(true);
     setOpened(true);
-    setStatus("loading");
-    player.play().catch((error: DOMException) => {
-      // 早い曲送りや一時停止で中断された前の再生要求は、失敗として表示しません。
-      if (error.name !== "AbortError" && player.getAttribute("src") === source.src) setStatus("error");
-    });
+    start(player);
 
     // 灯りの動きは音とは別の小さなファイルです。届かなくても再生は続きます。
     if (spectrum.current?.src !== source.spectrum) {
@@ -145,7 +149,7 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
         .then((buffer) => { loading.data = new Uint8Array(buffer); })
         .catch(() => {});
     }
-  }, [index, opened, tracks]);
+  }, [index, opened, tracks, start]);
 
   const select = useCallback((target: number) => {
     if (index === target && active) {
@@ -297,7 +301,13 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
       </article>
 
       <audio ref={audio} preload="none" muted={muted}
-        onPlaying={(event) => { if (!event.currentTarget.paused) { setStatus("playing"); wake(); } }}
+        onPlaying={(event) => {
+          const player = event.currentTarget;
+          if (player.paused) return;
+          player.muted = muted;
+          setStatus("playing");
+          wake();
+        }}
         onWaiting={(event) => { if (!event.currentTarget.paused) setStatus("loading"); }}
         onPause={(event) => {
           const player = event.currentTarget;
@@ -312,7 +322,21 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
           const seconds = event.currentTarget.duration;
           setMeasured(Number.isFinite(seconds) ? seconds : 0);
         }}
-        onEnded={(event) => { if (event.currentTarget.ended) advance("ended"); }}
+        onEnded={(event) => {
+          const player = event.currentTarget;
+          if (!player.ended) return;
+          const time = player.currentTime;
+          // iPhoneは、消音のまま鳴らし始めると音の出力を作らず、すぐに「終わった」ことにします。
+          // 音を戻して同じ所から始め直し、鳴り出した瞬間に消します（onPlaying）。
+          if (player.muted && time < (track.audio?.seconds ?? 0) - 1) {
+            player.muted = false;
+            player.load();
+            player.currentTime = time;
+            start(player);
+          } else {
+            advance("ended");
+          }
+        }}
       />
 
       {/* 曲目を見ている間の、小さな操作バー。最初に再生するまでは出しません。 */}
