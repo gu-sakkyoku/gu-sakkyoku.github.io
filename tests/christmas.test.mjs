@@ -128,12 +128,12 @@ test("雪・電球・レコードは再生と開いた直後だけ動き、動�
   assert.doesNotMatch(css.match(/\.xm-sleeve \{[^}]*\}/g).join(""), /sticky|fixed/);
 });
 
-test("歌詞は、届いた3曲の文字と改行のまま載せる", async () => {
+test("歌詞は、届いた3曲の文字と改行のまま載せる（「曇りのち晴れ」は、歌に合わせた所だけ違う）", async () => {
   // 時刻だけを直したときは変わりません。文字や改行を直すよう作者から頼まれたときだけ、新しい値にします。
   const texts = {
     snowflake: "82765be84b4ccf57743f92745e22fb0d8de0322c68acd404ee45b3c4f68f4a48",
     byakuya: "50fbead0f2eb1e1556c9912924f762450301d751a76ef4e32057970dc77ae4f7",
-    "kumori-nochi-hare": "c96088e6d1fd907fefdab1f66e90d429a67829dad10f177b07dd0e9c31907b43",
+    "kumori-nochi-hare": "f2effe54cd12a2fdedaf562eff685195a73df21062f82bd1f97239b8ee8141e6",
   };
   assert.deepEqual(Object.keys(christmasLyrics), Object.keys(texts));
   for (const [id, hash] of Object.entries(texts)) {
@@ -141,10 +141,20 @@ test("歌詞は、届いた3曲の文字と改行のまま載せる", async () =
   }
   // 作詞の表記は、届いた歌詞に書かれていた曲だけに添えます。
   assert.deepEqual(Object.values(christmasLyrics).map(({ credit }) => credit), [undefined, "Lyrics 花曇", undefined]);
-  // 「曇りのち晴れ」は、虹色memoryの歌詞ページと同じ原稿です。
+  // 「曇りのち晴れ」は、虹色memoryの歌詞ページと同じ原稿を、この音源で歌っている言葉に合わせたものです。違うのは次の所だけです。
+  const sung = [
+    ["孤独を写す", "孤独を歌う"],
+    ["沈んで行く", "沈んで消える"],
+    ["投げつけて", "投げ捨てて"],
+    ["希望の声を", "胸の声を"],
+    ["未来、明日", "未来にした"],
+    ["過去の僕より", "昨日の僕より"],
+    ["必ず先に道が続くから", "必ず未来に道は続くから\n続くから"],
+  ];
   const page = await source("src/app/Nijiiro/kumori/page.tsx");
   const printed = page.match(/text-center">(退屈[\s\S]*?)<\/p>/)[1].split("<br />").map((line) => line.trim()).join("\n");
-  assert.equal(plain(readLyrics(christmasLyrics["kumori-nochi-hare"].text)), printed);
+  assert.ok(sung.every(([before]) => printed.split(before).length === 2));
+  assert.equal(plain(readLyrics(christmasLyrics["kumori-nochi-hare"].text)), sung.reduce((text, [before, after]) => text.replace(before, after), printed));
 });
 
 test("歌詞の時刻は、曲の長さの中で前から後ろへ進み、行の途中で声が戻らない", () => {
