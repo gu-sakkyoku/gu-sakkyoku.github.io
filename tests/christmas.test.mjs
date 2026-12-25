@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { christmas } from "../src/data/christmas.ts";
+import { christmasLyrics } from "../src/data/christmas-lyrics.ts";
 import { eventNavigation } from "../src/data/navigation.ts";
 import { nextIndex, playableIndices, readSpectrum, timeLabel } from "../src/lib/album-playback.ts";
+import { readLyrics, spring, stopAt, timetable } from "../src/lib/lyrics.ts";
 import { site } from "../src/data/site.ts";
 
 const source = (file) => readFile(new URL(`../${file}`, import.meta.url), "utf8");
 const publicFile = (path) => new URL(`../public${path}`, import.meta.url);
+/** 時刻の印を除いた歌詞。1行あきは、空の行にします。 */
+const plain = (lines) => lines.map(({ text, isApart }) => (isApart ? "\n" : "") + text).join("\n");
 
 test("クリスマスアルバムの題名・メニュー・ジャケット・サイトマップが一致する", async () => {
   assert.equal(christmas.title, "クリスマスアルバム 2026");
@@ -113,7 +118,7 @@ test("雪・電球・レコードは再生と開いた直後だけ動き、動�
   const winter = await source("src/lib/winter.ts");
   assert.match(winter, /prefers-reduced-motion: reduce/);
   assert.match(winter, /request = moving \? requestAnimationFrame\(tick\) : 0/);
-  for (const file of ["HomeNight", "PageLights", "NowPlaying"]) {
+  for (const file of ["HomeNight", "PageLights", "NowPlaying", "Lyrics"]) {
     assert.match(await source(`src/component/christmas/${file}.tsx`), /prefersStill\(\)/, file);
   }
   const css = await source("src/app/worlds/christmas.css");
@@ -121,4 +126,75 @@ test("雪・電球・レコードは再生と開いた直後だけ動き、動�
   assert.match(css, /forced-colors: active/);
   // ジャケットはページと一緒に流します。画面に留めると、スクロールに付いてくるように見えて不自然です。
   assert.doesNotMatch(css.match(/\.xm-sleeve \{[^}]*\}/g).join(""), /sticky|fixed/);
+});
+
+test("歌詞は、届いた3曲の文字と改行のまま載せる", async () => {
+  // 時刻だけを直したときは変わりません。文字や改行を直すよう作者から頼まれたときだけ、新しい値にします。
+  const texts = {
+    snowflake: "82765be84b4ccf57743f92745e22fb0d8de0322c68acd404ee45b3c4f68f4a48",
+    byakuya: "50fbead0f2eb1e1556c9912924f762450301d751a76ef4e32057970dc77ae4f7",
+    "kumori-nochi-hare": "c96088e6d1fd907fefdab1f66e90d429a67829dad10f177b07dd0e9c31907b43",
+  };
+  assert.deepEqual(Object.keys(christmasLyrics), Object.keys(texts));
+  for (const [id, hash] of Object.entries(texts)) {
+    assert.equal(createHash("sha256").update(plain(readLyrics(christmasLyrics[id].text))).digest("hex"), hash, id);
+  }
+  // 作詞の表記は、届いた歌詞に書かれていた曲だけに添えます。
+  assert.deepEqual(Object.values(christmasLyrics).map(({ credit }) => credit), [undefined, "Lyrics 花曇", undefined]);
+  // 「曇りのち晴れ」は、虹色memoryの歌詞ページと同じ原稿です。
+  const page = await source("src/app/Nijiiro/kumori/page.tsx");
+  const printed = page.match(/text-center">(退屈[\s\S]*?)<\/p>/)[1].split("<br />").map((line) => line.trim()).join("\n");
+  assert.equal(plain(readLyrics(christmasLyrics["kumori-nochi-hare"].text)), printed);
+});
+
+test("歌詞の時刻は、曲の長さの中で前から後ろへ進み、行の途中で声が戻らない", () => {
+  for (const [id, { text }] of Object.entries(christmasLyrics)) {
+    const { audio } = christmas.tracks.find((track) => track.id === id);
+    let last = 0;
+    for (const line of readLyrics(text)) {
+      for (const { text: word, from, to } of line.morae) {
+        assert.ok(from >= last && to > from, `${id}「${line.text}」の「${word}」`);
+        last = to;
+      }
+    }
+    assert.ok(last < audio.seconds, `${id} の歌詞が、音源より後まで続いています`);
+  }
+});
+
+test("歌詞は声が出る前に次の行へ進み、歌のない間が長いときだけ3つの点で待つ", () => {
+  const rests = {};
+  for (const [id, { text }] of Object.entries(christmasLyrics)) {
+    const lines = readLyrics(text);
+    const stops = timetable(lines);
+    rests[id] = stops.filter(({ kind }) => kind === "rest").map(({ line }) => line);
+    stops.slice(1).forEach(({ at }, i) => assert.ok(at > stops[i].at, `${id} の ${i + 1}番目`));
+    lines.forEach(({ from, to }, line) => {
+      for (const time of [from - 0.1, from, (from + to) / 2]) {
+        assert.deepEqual([stops[stopAt(stops, time)].kind, stops[stopAt(stops, time)].line], ["line", line], `${id} の ${line + 1}行目`);
+      }
+    });
+    assert.equal(stops[stopAt(stops, 9999)].kind, "end");
+  }
+  // 前奏と間奏です。SnowFlakeは、歌い出しまでも行の間も短いので出しません。
+  assert.deepEqual(rests, { snowflake: [], byakuya: [0, 11], "kumori-nochi-hare": [0, 15] });
+  assert.equal(stopAt(timetable(readLyrics(christmasLyrics.snowflake.text)), 0), -1);
+});
+
+test("歌詞の書き方：空白・折り返し・1行あき・文節ごとの時刻を読み取る", () => {
+  const lines = readLyrics(`
+<00:01.00>ゆ<00:01.50>き |<00:02.00>の夜<00:03.00>
+
+<01:02.50>Like |<01:03.00>it,<01:04.25>
+`);
+  assert.deepEqual(lines.map(({ text, from, to, isApart }) => [text, from, to, isApart]), [["ゆき の夜", 1, 3, false], ["Like it,", 62.5, 64.25, true]]);
+  assert.deepEqual(lines[0].phrases.map((phrase) => phrase.map(({ text, space, from, to }) => [text, space, from, to])), [
+    [["ゆ", "", 1, 1.5], ["き", " ", 1.5, 2]], [["の夜", "", 2, 3]],
+  ]);
+});
+
+test("行を送るばねは、いまのずれと速さから始まり、行き過ぎずに1秒で止まる", () => {
+  const start = spring(120, -300, 0);
+  assert.ok(Math.abs(start.x - 120) < 1e-9 && Math.abs(start.v + 300) < 1e-9);
+  for (let t = 0; t <= 1; t += 0.01) assert.ok(spring(120, 0, t).x > -2, `${t.toFixed(2)}秒で行き過ぎています`);
+  assert.ok(Math.abs(spring(120, 0, 1).x) < 0.5);
 });

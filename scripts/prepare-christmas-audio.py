@@ -177,7 +177,8 @@ def main() -> None:
         sys.exit(__doc__)
     listing = subprocess.run(
         ["node", "--input-type=module", "-e",
-         "import {christmas} from './src/data/christmas.ts'; console.log(JSON.stringify(christmas))"],
+         "import {christmas} from './src/data/christmas.ts'; import {christmasLyrics} from './src/data/christmas-lyrics.ts';"
+         "console.log(JSON.stringify({...christmas, sung: Object.keys(christmasLyrics)}))"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout
     album = json.loads(listing)
     tracks = album["tracks"]
@@ -212,6 +213,8 @@ def main() -> None:
     MANIFEST.write_text(
         "// scripts/prepare-christmas-audio.py が書き出すファイルです。手で編集しません。曲の名前（id） → 長さ（秒）。\n"
         f"export const christmasAudio: Record<string, number> = {{\n{rows}}};\n", encoding="utf-8")
+    if sung := [track["title"] for track in tracks if track["id"] in found and track["id"] in album["sung"]]:
+        print(f"歌詞のある曲: {', '.join(sung)}  音源が変わったら、再生画面で歌詞が声と合っているか確かめてください（直し方はREADME）。")
     missing = [track["title"] for track in tracks if track["id"] not in lengths]
     print(f"登録済み {len(tracks) - len(missing)}/{len(tracks)}曲" + (f"  まだの曲: {', '.join(missing)}" if missing else ""))
 

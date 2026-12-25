@@ -157,6 +157,10 @@ const bokeh = (core: string, halo: string) => round(192, [
   [0, halo, 0.7], [0.55, halo, 0.72], [0.8, halo, 0.8], [0.88, core, 0.86], [0.93, halo, 0.56], [0.97, halo, 0.16], [1, halo, 0],
 ]);
 
+/** 輪郭のなくなった明かり。歌詞の背景では、丸のふちが文字に重なって読みにくいので、こちらへ溶かします。
+ *  夜空の青に薄く重ねても灰色に濁らないよう、丸い光より濃い色を使います。 */
+const glow = (colour: string) => round(96, [[0, colour, 0.6], [0.22, colour, 0.48], [0.5, colour, 0.2], [0.76, colour, 0.05], [1, colour, 0]]);
+
 /** ジャケットの写真と同じ、斜めに流れて写った雪。2つに切れたものも混ぜます。 */
 function streaks() {
   const random = seeded(12);
@@ -187,6 +191,7 @@ function paintSprites() {
     ember: bulb("255 206 140", "255 138 52"),
     // 暗い丸ほど赤く。同じ色を薄くするだけだと、夜空の上では茶色く濁ります。
     discs: [bokeh("255 222 160", "255 192 102"), bokeh("255 200 128", "255 164 70"), bokeh("255 160 84", "255 118 34")],
+    glows: [glow("255 164 48"), glow("255 124 30"), glow("226 62 34")],
     haze: round(256, [[0, "255 176 92", 0.17], [0.55, "255 170 90", 0.07], [1, "255 170 90", 0]]),
     // 街灯のまわりの、雪に広がる明るさ。
     halo: round(256, [[0, "255 208 158", 0.3], [0.16, "255 208 158", 0.16], [0.42, "240 200 168", 0.055], [0.72, "220 196 190", 0.014], [1, "210 196 200", 0]]),
@@ -204,6 +209,8 @@ type Flake = { x: number; y: number; close: boolean; size: number; speed: number
 export class Night {
   /** ピント。1でツリー、0で手前（ツリーは丸い光になります）。 */
   focus = 1;
+  /** ぼけた丸い光を、輪郭のない明かりに溶かす度合い（0〜1）。 */
+  melt = 0;
   /** アルバムのどこまで再生したか（0〜1）。 */
   heard = 1;
   /** レコードとツリーの回転（ラジアン）。 */
@@ -244,14 +251,23 @@ export class Night {
   /** 表示の大きさに合わせて描く面を作り直します。隠れていて大きさがないときは何もしません。 */
   resize() {
     const { clientWidth: width, clientHeight: height } = this.canvas;
-    const scale = Math.min(2, window.devicePixelRatio || 1);
-    if (width === this.width && height === this.height && scale === this.scale) return;
+    if (width === this.width && height === this.height && this.scale === this.fineness()) return;
     // スマホのアドレスバーの出し入れで高さだけが変わったときは、雪を降らせ直しません。
     const isNewWidth = width !== this.width;
-    Object.assign(this, { width, height, scale });
-    this.canvas.width = Math.round(width * scale);
-    this.canvas.height = Math.round(height * scale);
+    Object.assign(this, { width, height });
+    this.stretch();
     if (this.options.scene && isNewWidth) this.flakes = this.scatter();
+  }
+
+  /** 溶けきって輪郭のない絵は、粗く描いて引き伸ばしても同じに見えます。描く量は25分の1で済みます。 */
+  private fineness() {
+    return this.melt === 1 ? 0.4 : Math.min(2, window.devicePixelRatio || 1);
+  }
+
+  private stretch() {
+    this.scale = this.fineness();
+    this.canvas.width = Math.round(this.width * this.scale);
+    this.canvas.height = Math.round(this.height * this.scale);
   }
 
   private scatter(): Flake[] {
@@ -302,6 +318,7 @@ export class Night {
   draw() {
     const { context, view, focus, width, height } = this;
     if (!width || !height || !(view.unit > 0)) return;
+    if (this.scale !== this.fineness()) this.stretch();
     const sharp = smooth(0.55, 1, focus);
     context.setTransform(this.scale, 0, 0, this.scale, 0, 0);
     context.clearRect(0, 0, width, height);
@@ -331,8 +348,8 @@ export class Night {
   }
 
   private drawLights(lights: ReturnType<Night["place"]>[], sharp: number) {
-    const { context, view: { unit, blur }, focus, power } = this;
-    const { bulbs, ember, discs } = sprites!;
+    const { context, view: { unit, blur }, focus, power, melt } = this;
+    const { bulbs, ember, discs, glows } = sprites!;
     context.globalCompositeOperation = "lighter";
     for (const { light, x, y, near, front } of lights) {
       const ahead = this.heard - light.at;
@@ -340,10 +357,19 @@ export class Night {
       const depth = 0.4 + 0.6 * smooth(-0.9, 0.6, front);
       if (sharp < 1 && light.stands) {
         const radius = unit * (blur * (0.86 + 0.24 * light.seed) * (0.84 + 0.22 * front) * (1 - focus) + 0.01);
-        context.globalAlpha = clamp((0.46 + 0.5 * light.seed) * (0.5 + 0.5 * depth) * (1 - sharp) * (lit ? power : 0.4 + 0.5 * this.loudness(light.at)));
+        const strength = clamp((0.46 + 0.5 * light.seed) * (0.5 + 0.5 * depth) * (1 - sharp) * (lit ? power : 0.4 + 0.5 * this.loudness(light.at)));
+        const colour = lit && light.seed > 0.66 ? 0 : lit && light.seed > 0.26 ? 1 : 2;
         // 足し算で重ねると、重なった所がレモン色になります。
         context.globalCompositeOperation = "screen";
-        context.drawImage(discs[lit && light.seed > 0.66 ? 0 : lit && light.seed > 0.26 ? 1 : 2], x - radius, y - radius, radius * 2, radius * 2);
+        if (melt < 1) {
+          context.globalAlpha = strength * (1 - melt);
+          context.drawImage(discs[colour], x - radius, y - radius, radius * 2, radius * 2);
+        }
+        if (melt > 0) {
+          const wide = radius * 1.9;
+          context.globalAlpha = strength * melt * 0.66;
+          context.drawImage(glows[colour], x - wide, y - wide, wide * 2, wide * 2);
+        }
         context.globalCompositeOperation = "lighter";
       }
       if (!sharp) continue;
@@ -412,7 +438,7 @@ export class Night {
     context.globalCompositeOperation = "lighter";
     if (soft > 0.02) {
       const radius = view.unit * view.blur * 1.9 * soft;
-      context.globalAlpha = 0.95 * smooth(0, 0.7, soft);
+      context.globalAlpha = 0.95 * smooth(0, 0.7, soft) * (1 - this.melt);
       context.drawImage(sprites!.discs[0], top.x - radius, top.y - radius, radius * 2, radius * 2);
     }
     if (this.options.star?.naturalWidth) {
