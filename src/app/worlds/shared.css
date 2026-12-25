@@ -450,12 +450,13 @@
   }
 }
 
+/* 標準の大きさは、狭い画面では空きのない長い行（22文字）が1行に入るところまで、わずかに小さくします。 */
 .lyric-sheet {
-  --lyric-size: 1.0625rem;
+  --lyric-size: clamp(1rem, (100vw - 2rem) / 22.2, 1.0625rem);
 }
 
 .lyric-sheet[data-lyric-size="small"] {
-  --lyric-size: 1rem;
+  --lyric-size: 0.9375rem;
 }
 
 .lyric-sheet[data-lyric-size="large"] {
@@ -489,6 +490,15 @@
   line-height: 2;
   line-break: strict;
   text-align: start;
+  /* 原稿の1行が画面に入りきらないときは、まず原稿の空き（全角スペース）で折り返します。文字と改行は変えません。 */
+  word-break: keep-all;
+}
+
+/* 文節が分かるブラウザ（Chrome・Edge）では、空きのない長い行も言葉の切れ目で折り返します。 */
+@supports (word-break: auto-phrase) {
+  .lyric-sheet :is(.lyric-body, .lyric-legacy > p) {
+    word-break: auto-phrase;
+  }
 }
 
 .lyric-legacy > br {
