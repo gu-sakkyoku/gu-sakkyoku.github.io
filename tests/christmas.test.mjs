@@ -24,7 +24,7 @@ test("クリスマスアルバムの題名・メニュー・ジャケット・�
 test("決まった曲順で、曲名・作者・参加メンバーをクロスフェード動画の表記どおりに掲載する", () => {
   assert.deepEqual(christmas.tracks.map((track) => track.id), [
     "rewind-eve", "neon-christmas", "chocolat", "snowflake", "christmas", "awatenbou-santa", "negai-giftbox",
-    "working-on-christmas", "jingle-bell-remix", "wintry", "byakuya", "kumori-nochi-hare", "noelude", "pop-pop",
+    "working-on-christmas", "jingle-bell-remix", "wintry", "byakuya", "kumori-nochi-hare", "pop-pop", "noelude",
   ]);
   const names = Object.fromEntries(christmas.tracks.map((track) => [track.id, [track.title, track.note, track.artist].filter(Boolean).join(" / ")]));
   assert.equal(names["rewind-eve"], "Rewind Eve / Howl");
