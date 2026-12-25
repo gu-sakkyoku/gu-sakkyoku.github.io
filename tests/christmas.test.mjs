@@ -31,6 +31,7 @@ test("決まった曲順で、曲名・作者・参加メンバーをクロス�
   assert.equal(names["negai-giftbox"], "願い×giftbox / feat.四国めたん / スカイリバー");
   assert.equal(names["kumori-nochi-hare"], "曇りのち晴れ / winter remix feat.AiSuu / C7 (Remixed by コロッケクリームガニ)");
   assert.equal(names["byakuya"], "白夜 / feat.知声 / 花曇");
+  assert.equal(names["pop-pop"], "pop / ILLIT (Remixed by naruru)");
   assert.equal(christmas.members.length, 12);
   for (const { artist } of christmas.tracks) {
     if (artist) assert.ok(christmas.members.some((member) => artist.includes(member)), `${artist} が参加メンバーにいません`);
