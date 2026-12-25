@@ -3,28 +3,36 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Button } from "@astryxdesign/core/Button";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Icon } from "@astryxdesign/core/Icon";
 import { IconButton } from "@astryxdesign/core/IconButton";
 import { MobileNav } from "@astryxdesign/core/MobileNav";
-import { SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
+import { SideNavItem } from "@astryxdesign/core/SideNav";
 import { TopNav, TopNavItem } from "@astryxdesign/core/TopNav";
-import { Disc3, Download, House, Snowflake } from "lucide-react";
 import { albumNavigation, downloadNavigation, eventNavigation, homeNavigation, isCurrentPath } from "../data/navigation";
 import { site } from "../data/site";
-import type { WorldName } from "./World";
 
 /**
  * 全ページ共通のヘッダーです。AstryxのTopNav（PC）とMobileNav（スマホの引き出しメニュー）で組み立てています。
+ * - 暗い配色のページ（onDark）では、支給された白色版のロゴを使います。
  * - 行き先は src/data/navigation.ts の1か所で管理します。作品は年度データから自動で並びます。
- * - いま見ている作品のメニュー項目は「現在地」として強調されます（歌詞ページでも同じ）。
- * - ダウンロードはメニューを開かなくても押せるよう、常にボタンとして表示します。
+ * - いま見ている作品は、文字の明るさで示します（歌詞ページでも同じ）。
+ * - ダウンロードはメニューを開かなくても押せるよう、スマホでも常に表示します。
  * - 引き出しメニューのEscape・背景クリックで閉じる動作、フォーカスの戻し方はMobileNavが受け持ちます。
  */
-export default function Cheader({ world }: { world: WorldName }) {
+export default function Cheader({ onDark }: { onDark: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [past, setPast] = useState(false);
+
+  // 作品ページの先頭の絵が、ヘッダーの下を通り過ぎたかどうか。絵の上と本文で帯の色を変える作品（炭酸予報）が使います。
+  useEffect(() => {
+    const hero = document.querySelector(".album-hero");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting), { rootMargin: "-160px 0px 0px" });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     // PC幅（64rem以上）へ広げたら、開いたままのスマホ用メニューを閉じます。globals.cssの切り替え幅と揃えること。
@@ -36,22 +44,19 @@ export default function Cheader({ world }: { world: WorldName }) {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  // 暗い世界（Horoscope・クリスマスアルバム）では、支給された白色版のロゴを使います。
-  const onDark = world === "horoscope" || world === "christmas";
-  const logo = onDark ? site.headerLogoOnDark : site.headerLogo;
-  const logoSize = site.headerLogoSize;
+  const works = [...eventNavigation, ...albumNavigation];
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-past={past || undefined}>
       <TopNav
         label="メインメニュー"
         heading={
           <a href={homeNavigation.href} aria-label="群馬大学作曲部 トップページ" className="site-brand">
             <Image
-              src={logo}
+              src={onDark ? site.headerLogoOnDark : site.headerLogo}
               alt="群馬大学作曲部のロゴ"
-              width={logoSize}
-              height={logoSize}
+              width={site.headerLogoSize}
+              height={site.headerLogoSize}
               sizes="(min-width: 1024px) 104px, 96px"
               priority
             />
@@ -61,23 +66,17 @@ export default function Cheader({ world }: { world: WorldName }) {
         }
         startContent={
           <HStack gap={1} vAlign="center" className="site-nav-desktop">
-            {[...eventNavigation, ...albumNavigation].map((item) => (
-              <TopNavItem
-                key={item.href}
-                label={item.label}
-                href={item.href}
-                isSelected={isCurrentPath(pathname, item.href)}
-              />
+            {works.map((item) => (
+              <TopNavItem key={item.href} label={item.label} href={item.href} isSelected={isCurrentPath(pathname, item.href)} />
             ))}
           </HStack>
         }
         endContent={
-          <HStack gap={2} vAlign="center">
-            <Button
+          <HStack gap={1} vAlign="center">
+            <TopNavItem
               label={downloadNavigation.label}
               href={downloadNavigation.href}
-              variant={isCurrentPath(pathname, downloadNavigation.href) ? "secondary" : "primary"}
-              icon={<Icon icon={Download} />}
+              isSelected={isCurrentPath(pathname, downloadNavigation.href)}
             />
             <HStack className="site-nav-menu-button">
               <IconButton
@@ -92,42 +91,15 @@ export default function Cheader({ world }: { world: WorldName }) {
       />
 
       <MobileNav isOpen={menuOpen} onOpenChange={setMenuOpen} header="メニュー" side="end" width={300}>
-        <SideNavItem
-          label={homeNavigation.label}
-          href={homeNavigation.href}
-          icon={House}
-          isSelected={isCurrentPath(pathname, homeNavigation.href)}
-          onClick={() => setMenuOpen(false)}
-        />
-        {eventNavigation.map((item) => (
+        {[homeNavigation, ...works, downloadNavigation].map((item) => (
           <SideNavItem
             key={item.href}
             label={item.label}
             href={item.href}
-            icon={Snowflake}
             isSelected={isCurrentPath(pathname, item.href)}
             onClick={() => setMenuOpen(false)}
           />
         ))}
-        <SideNavSection title="作品一覧">
-          {albumNavigation.map((item) => (
-            <SideNavItem
-              key={item.href}
-              label={`${item.label}（${item.year}）`}
-              href={item.href}
-              icon={Disc3}
-              isSelected={isCurrentPath(pathname, item.href)}
-              onClick={() => setMenuOpen(false)}
-            />
-          ))}
-        </SideNavSection>
-        <SideNavItem
-          label={downloadNavigation.label}
-          href={downloadNavigation.href}
-          icon={Download}
-          isSelected={isCurrentPath(pathname, downloadNavigation.href)}
-          onClick={() => setMenuOpen(false)}
-        />
       </MobileNav>
     </header>
   );

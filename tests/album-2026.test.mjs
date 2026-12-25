@@ -6,7 +6,7 @@ import { album2026 } from "../src/data/album2026.ts";
 import { albums } from "../src/data/albums.ts";
 import { lyrics2026 } from "../src/data/lyrics2026.ts";
 import { albumNavigation, contactNavigation } from "../src/data/navigation.ts";
-import { worldOfYear } from "../src/data/worlds.ts";
+import { worldMode, worldOfYear } from "../src/data/worlds.ts";
 import { lyricItemsOfYear } from "../src/lib/lyric-items.ts";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
@@ -89,7 +89,7 @@ test("新しい歌詞URLをサイトマップに載せ、静的なルーティ�
   assert.match(page, /whitespace-pre-wrap/);
   assert.match(page, /\{text\}/);
   assert.doesNotMatch(page, /dangerouslySetInnerHTML|"use client"/);
-  assert.match(await source("src/component/NewAlbumAnnouncement.tsx"), /href=\{album.detailPath\}/);
+  assert.match(await source("src/component/album/AlbumTiles.tsx"), /href=\{album.detailPath\}/);
   // メニューの作品リンクは年度データから作るので、2026年の作品ページも自動で含まれます。
   assert.ok(albumNavigation.some((item) => item.href === album2026.detailPath && item.label === album2026.title));
 });
@@ -104,26 +104,18 @@ test("動画は自動再生せず、遅延読み込みと代替リンクを用�
   assert.doesNotMatch(video, /autoplay[=:;]|autoplay=1/);
 });
 
-test("ヒーローの演出は一度きりで、動きを減らす設定に対応し、フォントのライセンスを同梱する", async () => {
-  const announcement = await source("src/component/NewAlbumAnnouncement.tsx");
-  const burst = await source("src/component/TansanBurst.tsx");
-  const play = await source("src/component/ViewportPlay.tsx");
-  // 動きはCSSで、トップのJavaScriptを重くするアニメーション用のライブラリは使いません。
-  assert.doesNotMatch(announcement + burst, /framer-motion|"use client"[\s\S]*NewAlbumAnnouncement|Math.random/);
-  assert.doesNotMatch(announcement, /"use client"/);
-  assert.match(burst, /current === burst \? 0 : current/);
-  // 画面に入った合図は一度だけ。動きを減らす設定では合図を付けません。
-  assert.match(play, /prefers-reduced-motion: reduce/);
-  assert.match(play, /observer.disconnect\(\)/);
+test("先頭の動きは一度きりで、動きを減らす設定に対応し、書体は端末にあるものだけを使う", async () => {
   const css = await source("src/app/worlds/tansan.css");
-  // 題字は動かしても薄くしない（途中で止まっても読めるようにする）。
-  assert.doesNotMatch(css.match(/@keyframes tansan-letter-hop \{[\s\S]*?\n\}/)[0], /opacity/);
-  assert.match(css, /prefers-reduced-motion: no-preference\) \{[\s\S]*?\[data-play\]/);
-  assert.match(css, /prefers-reduced-motion: reduce\) \{[\s\S]*?\.tansan-shine \{\s*display: none;/);
-  assert.match(css, /forced-colors: active/);
+  assert.match(css, /prefers-reduced-motion: no-preference\) \{[\s\S]*?animation: tansan-rise [\d.]+s/);
+  assert.match(css, /prefers-reduced-motion: reduce\) \{[\s\S]*?animation: none;/);
+  assert.match(await source("src/app/worlds/shared.css"), /forced-colors: active\) \{\s*\.lyric-scene,\s*\.scene :is\(picture, canvas\) \{\s*display: none;/);
   assert.doesNotMatch(css, /animation:[^;]*infinite/);
-  for (const license of ["zen-old-mincho", "zen-maru-gothic", "mochiypopone", "orbitron", "fugazone"]) {
-    assert.match(await source(`public/licenses/${license}-OFL.txt`), /SIL OPEN FONT LICENSE Version 1.1/);
+  // 動くのは泡の絵だけ。題名やボタンは、最初から読めて押せます。
+  assert.doesNotMatch(css, /(album-hero-copy|h1)[^{]*\{[^}]*animation/);
+  const layout = await source("src/app/layout.tsx");
+  assert.doesNotMatch(layout, /next\/font/);
+  for (const world of ["tansan", "horoscope", "nijiiro", "christmas"]) {
+    assert.match(await source(`src/themes/${world}/${world}Theme.ts`), /family = 'system-ui'|family: 'system-ui'/, world);
   }
 });
 
@@ -132,12 +124,11 @@ test("作品ごとの世界（テーマ）を年度で決め、明るさをOS設
   assert.equal(worldOfYear(2025), "horoscope");
   assert.equal(worldOfYear(2024), "nijiiro");
   assert.equal(worldOfYear(2099), "tansan");
-  const world = await source("src/component/World.tsx");
-  assert.match(world, /tansan: "light"/);
-  assert.match(world, /horoscope: "dark"/);
-  assert.match(world, /nijiiro: "light"/);
-  assert.match(world, /mode=\{worldMode\[name\]\}/);
-  assert.match(world, /christmas: "dark"/);
+  assert.deepEqual(worldMode, { tansan: "light", horoscope: "dark", nijiiro: "light", christmas: "dark" });
+  assert.match(await source("src/component/World.tsx"), /<Theme theme=\{themes\[name\]\} mode=\{mode\}>/);
+  assert.match(await source("src/component/ClientWrapper.tsx"), /mode = worldMode\[world\]/);
+  // 炭酸予報の歌詞ページだけは、空の中（暗いほうの配色）で読みます。
+  assert.match(await source("src/app/TansanYohou/[song]/page.tsx"), /world="tansan" mode="dark"/);
   for (const page of ["src/component/HomeContent.tsx", "src/app/christmas/page.tsx"]) {
     assert.match(await source(page), /world="christmas"/, page);
   }
@@ -153,7 +144,7 @@ test("トップは待たせる演出を置かず、新作を部の紹介より�
   const home = await source("src/component/HomeContent.tsx");
   assert.doesNotMatch(home, /setTimeout|isLoading|"use client"/);
   const content = await source("src/component/Mainpage.tsx");
-  assert.ok(content.indexOf("<NewAlbumAnnouncement") < content.indexOf('id="about-club"'));
+  assert.ok(content.indexOf("<ChristmasFeature") < content.indexOf("<AlbumTiles") && content.indexOf("<AlbumTiles") < content.indexOf('id="about-club"'));
   assert.doesNotMatch(content, /<br\s*\/>\s*<br\s*\/>/);
   assert.match(content, /音楽とは、命だ/);
 });
@@ -169,17 +160,12 @@ test("連絡先は公開している3つだけで、公式YouTubeチャンネル
   assert.match(await source("src/component/footer.tsx"), /contactNavigation\.map/);
 });
 
-test("ジャケット下の年度は途中で改行せず、枚数・曲数側で狭い幅に対応する", async () => {
-  const css = await source("src/app/worlds/tansan.css");
-  assert.match(css, /\.tansan-polaroid-caption \{[^}]*align-items: baseline;/);
-  assert.match(css, /\.tansan-polaroid-caption > :first-child \{[^}]*flex-shrink: 0;[^}]*white-space: nowrap;/);
-  assert.match(css, /\.tansan-polaroid-caption > :last-child \{[^}]*min-width: 0;[^}]*text-align: right;/);
-});
-
 test("歌詞の前後移動は収録順で、歌詞のない曲や別の作品を混ぜない", () => {
   const items2026 = lyricItemsOfYear(2026);
   assert.deepEqual(items2026.map((item) => item.href), lyricSlugs.map((slug) => `${album2026.detailPath}${slug}/`));
-  assert.equal(items2026[0].position, "Disc 1・5曲目");
+  assert.equal(items2026[0].position, "Disc 1の5曲目");
+  // 1枚だけの作品では、ディスク番号を付けません。
+  assert.equal(lyricItemsOfYear(2024)[0].position, "1曲目");
   assert.equal(lyricItemsOfYear(2025).length, 8);
   assert.ok(lyricItemsOfYear(2025).every((item) => item.href.startsWith("/Horoscope/")));
   assert.deepEqual(lyricItemsOfYear(2024).map((item) => item.href), ["/Nijiiro/kumori/"]);

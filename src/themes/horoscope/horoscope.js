@@ -91,10 +91,10 @@ export const horoscopeTheme = {
     "--_astryx-pre-tempo-duration-slow-min": "525ms",
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
-    "--_astryx-motion-tempo": "1.1",
-    "--font-family-body": "var(--font-geist-sans), var(--font-album-rounded), \"Hiragino Sans\", \"Yu Gothic\", system-ui, sans-serif",
-    "--font-family-heading": "var(--font-display-orbit), var(--font-album-rounded), \"Hiragino Sans\", sans-serif",
-    "--font-family-code": "var(--font-display-orbit), var(--font-geist-mono), ui-monospace, monospace",
+    "--_astryx-motion-tempo": "1",
+    "--font-family-body": "system-ui, \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+    "--font-family-heading": "system-ui, \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+    "--font-family-code": "ui-monospace, monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
     "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
@@ -114,24 +114,24 @@ export const horoscopeTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "#131052",
-    "--color-background-body": "#0b0930",
-    "--color-background-card": "#191569",
-    "--color-background-popover": "#191569",
-    "--color-background-muted": "#201b78",
-    "--color-accent": "#8ee6ff",
-    "--color-accent-muted": "#1d2a6b",
-    "--color-neutral": "light-dark(#1D1A211A, #D8E5E933)",
-    "--color-overlay": "light-dark(#1D1A2166, #131D2099)",
-    "--color-overlay-hover": "light-dark(#1D1A210D, #FFFFFF0D)",
-    "--color-overlay-pressed": "light-dark(#1D1A211A, #FFFFFF1A)",
-    "--color-text-primary": "#f5f4ff",
-    "--color-text-secondary": "#c0bdf0",
-    "--color-text-disabled": "light-dark(#938F9C, #4F6167)",
-    "--color-text-accent": "#8ee6ff",
+    "--color-background-surface": "#0f0d3a",
+    "--color-background-body": "#0f0d3a",
+    "--color-background-card": "#19174f",
+    "--color-background-popover": "#19174f",
+    "--color-background-muted": "#211f60",
+    "--color-accent": "#f4f3fd",
+    "--color-accent-muted": "#24226a",
+    "--color-neutral": "light-dark(#1B1B221A, #E2E1EB33)",
+    "--color-overlay": "light-dark(#1B1B2266, #1B1B2299)",
+    "--color-overlay-hover": "light-dark(#1B1B220D, #FFFFFF0D)",
+    "--color-overlay-pressed": "light-dark(#1B1B221A, #FFFFFF1A)",
+    "--color-text-primary": "#f4f3fd",
+    "--color-text-secondary": "#b1aedb",
+    "--color-text-disabled": "light-dark(#908F9D, #5E5D6A)",
+    "--color-text-accent": "#f4f3fd",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
-    "--color-on-accent": "#0b0930",
+    "--color-on-accent": "#14113f",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",
@@ -146,19 +146,19 @@ export const horoscopeTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "#8ee6ff",
-    "--color-icon-primary": "#f5f4ff",
-    "--color-icon-secondary": "#c0bdf0",
-    "--color-icon-disabled": "light-dark(#938F9C, #4F6167)",
+    "--color-icon-accent": "#f4f3fd",
+    "--color-icon-primary": "#f4f3fd",
+    "--color-icon-secondary": "#b1aedb",
+    "--color-icon-disabled": "light-dark(#908F9D, #5E5D6A)",
     "--color-success": "light-dark(#198100, #64af4c)",
     "--color-warning": "#ffce2f",
     "--color-error": "light-dark(#c9303a, #ff705d)",
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "#ffffff29",
-    "--color-border-emphasized": "#8f8be0",
-    "--color-skeleton": "light-dark(#AEA9B7, #374A4F)",
+    "--color-border": "#2b296b",
+    "--color-border-emphasized": "#7f7bc0",
+    "--color-skeleton": "light-dark(#ABAAB8, #464552)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(black, white)",
     "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
@@ -169,10 +169,10 @@ export const horoscopeTheme = {
     "--color-border-orange": "light-dark(#ffc7a1, #df843f)",
     "--color-icon-orange": "light-dark(#622700, #ff9e55)",
     "--color-text-orange": "light-dark(#622700, #ffb37e)",
-    "--color-background-yellow": "#3a3410",
-    "--color-border-yellow": "#fff07a",
-    "--color-icon-yellow": "#fff07a",
-    "--color-text-yellow": "#fff07a",
+    "--color-background-yellow": "light-dark(#fae19e, #453a1c)",
+    "--color-border-yellow": "light-dark(#e3c36c, #c29900)",
+    "--color-icon-yellow": "light-dark(#4b3900, #e2b623)",
+    "--color-text-yellow": "light-dark(#4b3900, #eec448)",
     "--color-background-green": "light-dark(#bce0bb, #2b422b)",
     "--color-border-green": "light-dark(#aad4a9, #6ab26b)",
     "--color-icon-green": "light-dark(#00490b, #90ca90)",
@@ -193,34 +193,31 @@ export const horoscopeTheme = {
     "--color-border-purple": "light-dark(#f3bfff, #d885eb)",
     "--color-icon-purple": "light-dark(#5c0e6c, #e496f6)",
     "--color-text-purple": "light-dark(#5c0e6c, #eaacf8)",
-    "--color-background-pink": "#3a1560",
-    "--color-border-pink": "#ff6fd8",
-    "--color-icon-pink": "#ff6fd8",
-    "--color-text-pink": "#ff9be4",
+    "--color-background-pink": "light-dark(#ffc0d7, #572b3d)",
+    "--color-border-pink": "light-dark(#ffc0d7, #fc78b1)",
+    "--color-icon-pink": "light-dark(#70003f, #fd92bd)",
+    "--color-text-pink": "light-dark(#70003f, #ffa9ca)",
     "--color-background-gray": "light-dark(#e2e2e2, #303030)",
     "--color-border-gray": "light-dark(#d4d4d4, #262626)",
     "--color-icon-gray": "light-dark(#474747, #9e9e9e)",
     "--color-text-gray": "light-dark(#1b1b1b, #d4d4d4)",
     "--radius-none": "0px",
-    "--radius-inner": "2px",
-    "--radius-element": "3px",
-    "--radius-container": "4px",
-    "--radius-page": "6px",
+    "--radius-inner": "0.375rem",
+    "--radius-element": "10px",
+    "--radius-container": "16px",
+    "--radius-page": "16px",
     "--radius-full": "9999px",
-    "--shadow-low": "0 0 0 1px #ffffff14",
-    "--shadow-med": "0 12px 32px rgb(3 2 30 / 0.55)",
-    "--shadow-high": "0 24px 64px rgb(3 2 30 / 0.7)",
+    "--shadow-low": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))",
+    "--shadow-med": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))",
+    "--shadow-high": "0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%))",
     "--shadow-inset-hover": "inset 0px 0px 0px 2px #0074e24D",
     "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
     "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--color-background-inverted": "light-dark(#1D1A21, #F4FEFF)",
-    "--color-track": "light-dark(#AEA9B7, #374A4F)",
-    "--radius-chat": "14px",
-    "--ease-entrance": "cubic-bezier(0, 0, 0.2, 1)",
-    "--ease-move": "cubic-bezier(0, 0, 0.2, 1)",
-    "--focus-outline-color": "#fff07a"
+    "--color-background-inverted": "light-dark(#1B1B22, #FCFCFF)",
+    "--color-track": "light-dark(#ABAAB8, #464552)",
+    "--focus-outline-color": "#f6f2a6"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
@@ -281,14 +278,6 @@ export const horoscopeTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
-      },
-      "type:album-title": {
-        "fontFamily": "var(--font-display-orbit)",
-        "fontSize": "clamp(2.5rem, 10vw, 6.5rem)",
-        "fontWeight": "700",
-        "lineHeight": "1.1",
-        "letterSpacing": "-0.01em",
-        "textShadow": "0 0.42em 0 #ffe95c"
       }
     },
     "text": {
@@ -331,25 +320,6 @@ export const horoscopeTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
-      },
-      "type:eyebrow": {
-        "fontFamily": "var(--font-display-orbit)",
-        "fontSize": "0.875rem",
-        "fontWeight": "700",
-        "letterSpacing": "0.08em",
-        "color": "#8ee6ff"
-      },
-      "type:track-number": {
-        "display": "inline-block",
-        "minWidth": "2.5ch",
-        "flexShrink": "0",
-        "color": "#8ee6ff",
-        "fontFamily": "var(--font-display-orbit)",
-        "fontSize": "0.875rem",
-        "fontWeight": "700",
-        "letterSpacing": "0.08em",
-        "fontVariantNumeric": "tabular-nums",
-        "textShadow": "0.09em 0.09em 0 rgb(255 95 208 / 0.8)"
       }
     },
     "item": {
@@ -378,15 +348,9 @@ export const horoscopeTheme = {
         "color": "var(--color-on-error-muted)"
       },
       "base": {
-        "letterSpacing": "0.04em",
-        "fontWeight": "var(--font-weight-bold)"
-      },
-      "variant:secondary": {
-        "backgroundColor": "transparent",
-        "color": "#8ee6ff",
-        "borderWidth": "1px",
-        "borderStyle": "solid",
-        "borderColor": "#8ee6ff"
+        "borderRadius": "999px",
+        "minHeight": "44px",
+        "fontWeight": "600"
       }
     },
     "badge": {
@@ -467,43 +431,11 @@ export const horoscopeTheme = {
     "card": {
       "base": {
         "padding": "var(--spacing-3)"
-      },
-      "variant:jacket": {
-        "backgroundColor": "rgb(11 9 48 / 0.7)",
-        "borderWidth": "1px",
-        "borderStyle": "solid",
-        "borderColor": "rgb(255 255 255 / 0.5)",
-        "borderRadius": "4px",
-        "boxShadow": "0 0 0 6px rgb(255 255 255 / 0.05), 0 24px 60px rgb(3 2 30 / 0.6)"
       }
     },
     "section": {
       "base": {
         "padding": "var(--spacing-3)"
-      },
-      "variant:stage": {
-        "backgroundColor": "#0b0930",
-        "backgroundImage": "radial-gradient(ellipse 55% 45% at 18% 8%, rgb(214 208 255 / 0.30), transparent 70%), radial-gradient(ellipse 70% 60% at 92% 88%, rgb(43 34 201 / 0.78), transparent 72%), radial-gradient(ellipse 45% 40% at 62% 30%, rgb(108 76 230 / 0.42), transparent 70%), linear-gradient(180deg, #171399 0%, #120e6e 46%, #0b0930 100%)",
-        "borderRadius": "0px"
-      },
-      "variant:band": {
-        "backgroundColor": "#0e0b3f",
-        "backgroundImage": "linear-gradient(180deg, #0b0930 0%, #15106a 50%, #0b0930 100%)",
-        "borderTopWidth": "1px",
-        "borderBottomWidth": "1px",
-        "borderStyle": "solid",
-        "borderColor": "rgb(142 230 255 / 0.22)",
-        "borderInlineWidth": "0px",
-        "borderRadius": "0px"
-      },
-      "variant:panel": {
-        "backgroundColor": "rgb(25 21 105 / 0.55)",
-        "backdropFilter": "blur(12px)",
-        "borderWidth": "1px",
-        "borderStyle": "solid",
-        "borderColor": "rgb(255 255 255 / 0.16)",
-        "borderRadius": "6px",
-        "boxShadow": "0 24px 64px rgb(3 2 30 / 0.55)"
       }
     }
   },
@@ -512,10 +444,7 @@ export const horoscopeTheme = {
       "color-scheme": "dark",
       "--color-text-primary": "var(--color-on-dark)",
       "--color-icon-primary": "var(--color-on-dark)",
-      "--color-accent": "#8ee6ff",
-      "--color-on-accent": "#0b0930",
-      "--color-text-accent": "#8ee6ff",
-      "--focus-outline-color": "#fff07a"
+      "--color-accent": "var(--color-on-dark)"
     }
   },
   __onLight: {
@@ -550,18 +479,6 @@ export const horoscopeTheme = {
             }
           }
         }
-      },
-      {
-        "when": {
-          "pointer": "coarse"
-        },
-        "value": {
-          "tokens": {
-            "--size-element-sm": "44px",
-            "--size-element-md": "44px",
-            "--size-element-lg": "48px"
-          }
-        }
       }
     ]
   },
@@ -572,37 +489,28 @@ export const horoscopeTheme = {
         "ratio": 1.25
       },
       "body": {
-        "family": "var(--font-geist-sans)",
-        "fallbacks": "var(--font-album-rounded), \"Hiragino Sans\", \"Yu Gothic\", system-ui, sans-serif"
+        "family": "system-ui",
+        "fallbacks": "\"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif"
       },
       "heading": {
-        "family": "var(--font-display-orbit)",
-        "fallbacks": "var(--font-album-rounded), \"Hiragino Sans\", sans-serif",
+        "family": "system-ui",
+        "fallbacks": "\"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
         "weight": "bold"
       },
       "code": {
-        "family": "var(--font-display-orbit)",
-        "fallbacks": "var(--font-geist-mono), ui-monospace, monospace"
+        "family": "ui-monospace",
+        "fallbacks": "monospace"
       }
     },
     "color": {
-      "accent": [
-        "#3b34d6",
-        "#8ee6ff"
-      ],
+      "accent": "#f4f3fd",
       "neutralStyle": "cool"
-    },
-    "radius": {
-      "base": 2,
-      "multiplier": 1
     },
     "motion": {
       "fast": 125,
       "medium": 300,
       "slow": 700,
-      "ratio": 0.75,
-      "tempo": 1.1,
-      "character": "crisp"
+      "ratio": 0.75
     }
   },
   icons: themeIcons,

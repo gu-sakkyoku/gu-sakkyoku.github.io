@@ -3,7 +3,7 @@
  * Astryxの基本CSS（reset.css / astryx.css）は layout.tsx で読み込みます。レイヤーの順番は layers.css です。
  * - tailwind-theme.css：Tailwindのクラス（text-primary、bg-surface、rounded-lgなど）を、
  *   いま適用中の作品テーマの色・角丸・文字サイズに連動させる、Astryx公式の橋渡しです。
- * 作品ごとのテーマ（色・書体など）は src/themes/ にあり、src/astryx-themes.ts から読み込まれます。
+ * 書体は、見る人の端末に入っている標準の書体です。作品ごとのテーマ（色など）は src/themes/ にあり、src/astryx-themes.ts から読み込まれます。
  */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
@@ -21,7 +21,9 @@
   --site-page-gap: clamp(1.5rem, 4vw, 3rem);
   /* 本文の左右の余白。スマホでは16pxにして、文字の幅をできるだけ広く取ります。 */
   --site-gutter: 1rem;
-  --site-content-width: 72rem;
+  --site-content-width: 75rem;
+  /* 本文の左右の余白の幅。中央の幅がヘッダーとそろいます。 */
+  --edge: max(var(--site-gutter), (100% - var(--site-content-width)) / 2);
 }
 
 @media (min-width: 40rem) {
@@ -88,7 +90,7 @@ body {
 }
 
 /*
- * 日本語の改行。見出し・ボタン・リンク・曲の行などの短い文字は、言葉（文節）の途中で折り返しません
+ * 日本語の改行。見出し・ボタン・リンク・曲の行・文章は、言葉（文節）の途中で折り返しません
  * （「クロスフ／ェード」「見／る」のような改行を防ぎます。対応ブラウザはChrome・Edgeで、ほかは従来どおり）。
  * 見出しは各行の長さをそろえ、文章は最後の行に1〜2文字だけ取り残されないようにします。
  * 歌詞は原稿の改行のまま見せるため、ここでは対象にしません。
@@ -98,30 +100,50 @@ body {
   text-wrap: balance;
 }
 
-.site-world :is(.astryx-button, .astryx-link, .astryx-item, .astryx-metadata-list, .astryx-top-nav-item, label, .album-shelf-link) {
+.site-world :is(.astryx-button, .astryx-top-nav-item, .text-link, .track-row, .fact, .lyric-pager, label) {
   word-break: auto-phrase;
 }
 
-.site-world p:not(:where(.lyric-sheet *)) {
+.site-world :is(p, .download-panel):not(:where(.lyric-sheet *)) {
+  word-break: auto-phrase;
   text-wrap: pretty;
 }
 
+/* 曲名の、途中で折り返さないまとまりです（TrackTitle.tsx）。1行に入りきらないときだけ、中で折り返します。 */
+.phrase {
+  display: inline-block;
+}
+
 /*
- * スクロールバーとページ全体の明暗も、いま開いている作品の色にします。
+ * スクロールバー・ページ全体の明暗・ページの外側（端まで引っぱったときに見える所）も、いま開いている作品の色にします。
  * 作品の世界は .site-world に付く1つだけなので、:has() でページの作品を見分けます（作品一覧のカードの入れ子とは区別されます）。
  */
 :root:has(.site-world--tansan) {
-  scrollbar-color: #1568c0 #eef7ff;
+  scrollbar-color: #7b8da0 #ffffff;
+  background: #ffffff;
+}
+
+/* 先頭の空が見えているあいだは、空の上端の色です。iPhoneでページを移るときに、時計の並ぶ帯が白く光りません。 */
+:root:has(.site-world--tansan .album-hero):not(:has(.site-header[data-past])) {
+  background: #0d4a83;
+}
+
+/* 炭酸予報の歌詞ページは、空の中です。 */
+:root:has(.site-world--tansan .lyric-page) {
+  color-scheme: dark;
+  scrollbar-color: #a9cdf0 #0b4688;
+  background: #155fa9;
 }
 
 :root:has(.site-world--horoscope) {
   color-scheme: dark;
-  scrollbar-color: #8ee6ff #0b0930;
-  background: #0b0930;
+  scrollbar-color: #7f7bc0 #0f0d3a;
+  background: #0f0d3a;
 }
 
 :root:has(.site-world--nijiiro) {
-  scrollbar-color: #2f2438 #ecebff;
+  scrollbar-color: #81759f #dfdbf5;
+  background: #dfdbf5;
 }
 
 :root:has(.site-world--christmas) {
@@ -144,10 +166,6 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
-  }
-
-  .site-header {
-    view-transition-name: site-header;
   }
 
   /* 作品ページの大きなジャケット。作品一覧から来たときは、押したカードのジャケットがここまで移ってきます。 */
@@ -187,14 +205,47 @@ body {
   outline-offset: 3px;
 }
 
-/* ヘッダーは上に固定。高さは上の変数で決まり、大きな画面でもロゴが巨大化しません。 */
+/*
+ * ヘッダーは上に固定。先頭では絵に溶け、スクロールすると半透明の帯になります（--bar は作品のCSSが決めます）。
+ * スクロールに連動する動きに対応していないブラウザでは、はじめから帯を出します。
+ *
+ * iPhoneのSafariは、時計や電池の並ぶ帯を、上端に固定した要素の背景色で塗ります。指定がないと、
+ * そのとき下にあった絵の色を拾って、ずっと使い続けます。色を伝えるだけでよいので、
+ * 塗る範囲を文字の形に絞ってあります（ヘッダーの見た目は変わりません）。
+ */
 .site-header {
+  background-color: var(--bar-solid, var(--color-background-body));
+  background-clip: text;
   position: fixed;
   inset: 0 0 auto;
   z-index: 999;
   height: var(--site-header-height);
-  background: var(--color-background-surface);
-  border-bottom: 1px solid var(--color-border);
+  color: var(--bar-ink, var(--color-text-primary));
+  transition: color 200ms;
+}
+
+/* 帯は ::before です。.site-header に view-transition-name や filter を付けると、後ろをぼかせなくなります。 */
+.site-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--bar);
+  box-shadow: 0 1px 0 var(--bar-line, var(--color-border));
+  backdrop-filter: blur(24px) saturate(1.5);
+  transition: background-color 200ms;
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header::before {
+    animation: site-bar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 4rem;
+  }
+}
+
+@keyframes site-bar {
+  from { opacity: 0; }
 }
 
 .site-header > nav {
@@ -202,6 +253,7 @@ body {
   max-width: calc(var(--site-content-width) + 2 * var(--site-gutter));
   margin-inline: auto;
   padding-inline: var(--site-gutter);
+  background: none;
 }
 
 .site-brand {
@@ -209,8 +261,9 @@ body {
   align-items: center;
   gap: 0.75rem;
   flex-shrink: 0;
+  min-height: 2.75rem;
   border-radius: var(--radius-element);
-  color: var(--color-text-primary);
+  color: inherit;
 }
 
 .site-brand:focus-visible {
@@ -229,11 +282,30 @@ body {
 
 .site-brand span {
   display: none;
-  font-family: var(--font-album-rounded), sans-serif;
-  font-size: 1.0625rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-size: 0.9375rem;
+  font-weight: 600;
   white-space: nowrap;
+}
+
+/* いまのページは、囲みではなく文字の明るさで示します。 */
+.site-header .astryx-top-nav-item {
+  min-height: 2.75rem;
+  background: none;
+  color: var(--bar-ink-2, var(--color-text-secondary));
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 150ms;
+}
+
+.site-header .astryx-top-nav-item[aria-current] {
+  color: var(--bar-ink, var(--color-text-primary));
+}
+
+@media (hover: hover) {
+  .site-header .astryx-top-nav-item:hover {
+    background: none;
+    color: var(--bar-ink, var(--color-text-primary));
+  }
 }
 
 /* PC用の作品メニューと、スマホ用のメニューボタンは、同じ幅（64rem）で入れ替わります。 */
@@ -269,6 +341,7 @@ body {
 .site-header .site-nav-menu-button button {
   min-width: 2.75rem;
   min-height: 2.75rem;
+  color: inherit;
 }
 
 .site-main {
@@ -288,51 +361,83 @@ body {
 }
 
 .site-footer {
-  margin-top: clamp(4rem, 10vw, 7rem);
-  padding: 3rem var(--site-gutter) 2rem;
-  background: var(--color-background-surface);
+  margin-top: clamp(5rem, 11vw, 8rem);
+  padding-bottom: 2.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.site-footer > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, max-content));
+  gap: 0 2.5rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--color-border);
 }
 
-.site-footer-grid {
-  display: grid;
-  gap: 2rem;
-  max-width: var(--site-content-width);
-  margin: 0 auto 2rem;
-}
-
-.site-footer-grid ul {
-  display: grid;
-  gap: 0.25rem;
-  margin-top: 0.75rem;
-}
-
-/* 指で押しやすいよう、フッターのリンクは1行あたり44px以上の高さにします。 */
-.site-footer-grid li {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* 指で押しやすいよう、リンクは44px以上の高さにします。 */
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
 }
 
-.site-footer-heading {
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-border);
-  letter-spacing: 0.06em;
-  font-size: var(--font-size-base);
+.site-footer p {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  color: inherit;
+  font-size: inherit;
 }
 
-.site-footer-copyright {
-  /* 文字の部品は行内の要素なので、上のリンク集と左端がそろうよう段落に戻します。 */
-  display: block;
-  max-width: var(--site-content-width);
-  margin: 1.5rem auto 0;
-  letter-spacing: 0.03em;
-  text-align: start;
+@media (hover: hover) {
+  .site-footer a:hover {
+    color: var(--color-text-primary);
+  }
 }
 
 @media (min-width: 48rem) {
-  .site-footer-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .site-footer > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+  }
+
+  .site-footer p {
+    flex-basis: 100%;
+    margin-top: 0.25rem;
+  }
+}
+
+/* 半透明を使わない設定では、帯を不透明にします。 */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-header::before {
+    background: var(--bar-solid, var(--color-background-body));
+    backdrop-filter: none;
+  }
+}
+
+/* 強制配色では絵の色が変わらないので、ロゴを地の色に合わせて黒か白にします。ボタンには枠を付けます。 */
+@media (forced-colors: active) {
+  .site-world .site-header .site-brand img[src],
+  .site-world .site-main .xm-home-logo[src] {
+    filter: brightness(0);
+    opacity: 1;
+  }
+
+  .site-world .astryx-button[data-variant] {
+    border: 1px solid ButtonText;
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .site-world .site-header .site-brand img[src],
+  .site-world .site-main .xm-home-logo[src] {
+    filter: brightness(0) invert(1);
   }
 }

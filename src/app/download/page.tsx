@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Heading } from "@astryxdesign/core/Heading";
 import { Link } from "@astryxdesign/core/Link";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
 import ClientWrapper from "../../component/ClientWrapper";
 import DownloadArchive from "../../component/DownloadArchive";
 import { albums } from "../../data/albums";
@@ -24,18 +22,18 @@ export const metadata: Metadata = {
 export default function DownloadPage() {
   return (
     <ClientWrapper world="tansan">
-      <VStack gap={6} className="site-container download-page">
-        <VStack as="header" gap={3}>
+      <div className="site-container download-page">
+        <header>
           <Heading level={1}>アルバムダウンロード</Heading>
-          <Text as="p">
+          <p>
             カードに印刷された年度を選び、そのカードのダウンロードコードを入力してください。
-          </Text>
-          <Text as="p">
+          </p>
+          <p>
             「{christmas.title}」は、カードがなくても
             <Link href={christmas.download.href} hasUnderline>無料でダウンロード</Link>
             できます（ZIP・{christmas.download.size}）。
-          </Text>
-        </VStack>
+          </p>
+        </header>
 
         {/* 年度はデータから生成。翌年も情報を追加するだけで入口が増えます。 */}
         <DownloadArchive albums={albums} />
@@ -44,12 +42,12 @@ export default function DownloadPage() {
           <Banner status="warning" title="ダウンロードにはJavaScriptが必要です。" collapsible={false} />
         </noscript>
 
-        <Text as="p" type="supporting">
+        <p className="download-help">
           ダウンロードできない場合は、時間をおいて再度お試しください。お困りの際は作曲部の
           <Link href="mailto:gusakkyoku@gmail.com" hasUnderline>メール（gusakkyoku@gmail.com）</Link>
           へご連絡ください。
-        </Text>
-      </VStack>
+        </p>
+      </div>
     </ClientWrapper>
   );
 }

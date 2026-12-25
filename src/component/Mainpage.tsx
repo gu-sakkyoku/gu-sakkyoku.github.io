@@ -1,21 +1,11 @@
 import { Heading } from "@astryxdesign/core/Heading";
-import { List, ListItem } from "@astryxdesign/core/List";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
-import { ChevronRight } from "lucide-react";
-import NewAlbumAnnouncement from "./NewAlbumAnnouncement";
+import AlbumTiles from "./album/AlbumTiles";
 import ChristmasFeature from "./christmas/ChristmasFeature";
-import AlbumShelf from "./ui/AlbumShelf";
-import AppIcon, { type AppIconName } from "./ui/AppIcon";
-import { albums } from "../data/albums";
+import TextLink from "./ui/TextLink";
 import { contactNavigation, downloadNavigation } from "../data/navigation";
 import { site } from "../data/site";
 
-// 最新作は年度データから選びます。新しい年度を追加すると、トップの試聴欄も自動で入れ替わります。
-const latestAlbum = [...albums].sort((a, b) => b.year - a.year)[0];
-const contactIcons: AppIconName[] = ["mail", "atSign", "circlePlay"];
-
-/** 特設の告知と、いつでも見られる年度別の作品一覧を分けておきます。 */
+/** 上から、クリスマスアルバム → 年度別の作品 → 作曲部について。 */
 export default function MainPage() {
   return (
     <>
@@ -25,38 +15,28 @@ export default function MainPage() {
       <section aria-labelledby="past-albums" className="site-container home-albums">
         <header className="catalogue-heading">
           <Heading level={2} id="past-albums">作品一覧</Heading>
-          <a href={downloadNavigation.href} className="xm-more">
-            ダウンロードカードをお持ちの方<ChevronRight size={17} aria-hidden="true" />
-          </a>
+          <TextLink href={downloadNavigation.href}>ダウンロードカードをお持ちの方</TextLink>
         </header>
-        <AlbumShelf />
+        <AlbumTiles />
       </section>
 
-      {latestAlbum && <NewAlbumAnnouncement album={latestAlbum} />}
-
-      <section aria-labelledby="about-club" className="site-container site-section home-about">
-        <VStack gap={5} hAlign="start">
+      <section aria-labelledby="about-club" className="site-container home-about">
+        <div>
           <Heading level={2} id="about-club">群馬大学作曲部について</Heading>
           {/* 以前トップの読み込み画面に出していた、部の言葉です。 */}
           <p className="home-motto">音楽とは、命だ</p>
-          <Text as="p">
-            群馬大学作曲部では、部員が制作したオリジナル曲をアルバムにまとめ、発表しています。
-          </Text>
-        </VStack>
-        <VStack gap={3} className="home-contact">
-          <Heading level={3}>作曲部とつながる</Heading>
-          <List hasDividers edge="flush" density="spacious">
-            {contactNavigation.map((item, index) => (
-              <ListItem
-                key={item.href}
-                href={item.href}
-                startContent={<AppIcon name={contactIcons[index]} color="accent" />}
-                label={item.label}
-                description={item.kind}
-              />
+          <p>群馬大学作曲部では、部員が制作したオリジナル曲をアルバムにまとめ、発表しています。</p>
+        </div>
+        <div>
+          <Heading level={2}>作曲部とつながる</Heading>
+          <ul className="home-contact">
+            {contactNavigation.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}><span>{item.kind}</span>{item.label}</a>
+              </li>
             ))}
-          </List>
-        </VStack>
+          </ul>
+        </div>
       </section>
     </>
   );

@@ -52,11 +52,10 @@ test("正式な青色ロゴをヘッダーと共有画像で共用し、透過�
   assert.equal(data[3], 0, "左上の透明余白を白背景で塗りつぶさない");
   assert.equal(info.channels, 4);
   const header = await readFile(new URL("../src/component/header.tsx", import.meta.url), "utf8");
-  // 明るい世界では青色版、暗い世界（Horoscope）では支給された白色版を使います。
+  // 明るい世界では青色版、暗い配色のページでは支給された白色版を使います。
   // ヘッダーには、元のPNGから作った軽い縮小版（320px四方のWebP）を表示します。
-  assert.match(header, /const logo = onDark \? site\.headerLogoOnDark : site\.headerLogo;/);
-  assert.match(header, /const logoSize = site\.headerLogoSize;/);
-  assert.match(header, /width=\{logoSize\}/);
+  assert.match(header, /src=\{onDark \? site\.headerLogoOnDark : site\.headerLogo\}/);
+  assert.match(header, /width=\{site\.headerLogoSize\}/);
   for (const path of [site.headerLogo, site.headerLogoOnDark]) {
     const small = await readFile(new URL(`../public${path}`, import.meta.url));
     const info = await sharp(small).metadata();

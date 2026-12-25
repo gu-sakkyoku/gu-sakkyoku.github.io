@@ -66,7 +66,7 @@ test("ダウンロードは常設の移動リンクとし、作品メニュー�
 test("動きを減らす設定を尊重し、検索用サイト名をトップに残す", async () => {
   // トップの見出し（h1）に検索用サイト名を含めます。
   assert.match(await source("src/component/Mainpage.tsx"), /<Heading level=\{1\}[^>]*>[^<]*\{site\.name\}/);
-  assert.match(await source("src/component/AlbumMotion.tsx"), /prefers-reduced-motion: reduce/);
+  assert.match(await source("src/component/album/StarTrails.tsx"), /prefers-reduced-motion: reduce/);
   assert.match(await source("src/app/globals.css"), /prefers-reduced-motion: reduce/);
 });
 
@@ -83,5 +83,26 @@ test("サイト内リンクは通常のページ移動にし、Next.jsの画面�
   }
   for (const [name, text] of await sources()) {
     assert.doesNotMatch(text, /from "next\/link"|useRouter|LinkProvider/, name);
+  }
+});
+
+test("空の上の白い文字のヘッダーは、白い本文に入ったら本文の配色に戻す", async () => {
+  const header = await source("src/component/header.tsx");
+  assert.match(header, /document\.querySelector\("\.album-hero"\)/);
+  assert.match(header, /className="site-header" data-past=\{past \|\| undefined\}/);
+  const css = await source("src/app/worlds/tansan.css");
+  assert.match(css, /\.site-header:not\(\[data-past\]\) \{[^}]*--bar-ink: #fff;/);
+  assert.doesNotMatch(css, /\.site-header \{[^}]*--bar-ink: #fff;/);
+});
+
+test("iPhoneの時計の並ぶ帯とページの外側は、作品の地の色にそろえる", async () => {
+  const css = await source("src/app/globals.css");
+  const header = css.match(/\n\.site-header \{[^}]*\}/)[0];
+  assert.match(header, /background-color: var\(--bar-solid, var\(--color-background-body\)\);/);
+  assert.match(header, /background-clip: text;/);
+  for (const world of ["horoscope", "nijiiro", "christmas"]) {
+    const theme = await source(`src/themes/${world}/${world}Theme.ts`);
+    const ground = theme.match(/'--color-background-body': '(#[0-9a-f]{6})'/)[1];
+    assert.match(css, new RegExp(`:root:has\\(\\.site-world--${world}\\) \\{[^}]*background: ${ground};`), `${world}の外側の色がテーマの地の色と違います`);
   }
 });

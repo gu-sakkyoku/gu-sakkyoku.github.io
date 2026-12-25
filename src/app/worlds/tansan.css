@@ -1,460 +1,233 @@
 /*
- * 「炭酸予報」の世界の飾りです（トップの試聴欄・2026年の作品／歌詞・ダウンロード）。
- * ジャケットの絵を根拠にしています：はっきりした夏空の青、白い雲と白いふち、
- * 光の玉（ぼけ）、白いしぶき、題字の淡いグラデーションと薄紫のずれた影。
- * 基本の色・書体は src/themes/tansan/tansanTheme.ts、ここは絵と題字と動きだけです。
- * すべて .site-world--tansan の中に限定し、ほかの作品のページへ影響させません。
+ * 「炭酸予報」の世界です。ジャケットの夏空と、炭酸の泡を、写真の層で組みます。
+ * 奥から、空（ピントの外れた写真）→ 奥の泡 → ジャケット → 手前の泡。空の下のふちの雲は、ページの白い地へ溶けます。
+ * 写真の作り方は scripts/world-scenes.py にあります。泡は、開いたときに一度だけ静かにのぼります。
  */
 .site-world--tansan {
-  --tansan-pink: #ff9fc4;
+  --bar: rgb(255 255 255 / 80%);
 }
 
-/* ヒーロー：ヘッダーのすぐ下から、画面の横幅いっぱいに空を広げます。 */
-.site-world--tansan .site-main.tansan-album-main {
-  padding-top: var(--site-header-height);
+/* 白い地では、支給ロゴの淡い水色が読めないので、濃い1色で出します。 */
+.site-world--tansan .site-brand img {
+  filter: brightness(0);
+  opacity: 0.84;
+  transition: filter 200ms, opacity 200ms;
 }
 
-/* トップの試聴欄。新しい特設がある間も、動画とジャケットを一緒に見られます。 */
-.site-world--tansan .tansan-hero-inner {
-  color: var(--color-text-primary);
-  padding-block: clamp(2.75rem, 6vw, 5rem);
-  display: grid;
-  gap: 3rem;
-  align-items: center;
+/* 空の上では、ヘッダーの文字もロゴも白。空を過ぎて白い本文に入ると（data-past）、白い帯に変わります。 */
+.site-world--tansan:has(.album-hero, .lyric-page) .site-header:not([data-past]) {
+  --bar: rgb(13 74 131 / 88%);
+  --bar-solid: #0d4a83;
+  --focus-outline-color: #fff;
+  --bar-ink: #fff;
+  --bar-ink-2: rgb(255 255 255 / 80%);
+  --bar-line: rgb(255 255 255 / 16%);
 }
 
-.site-world--tansan .tansan-hero-copy {
-  min-width: 0;
+.site-world--tansan:has(.album-hero) .site-header:not([data-past]) .site-brand img {
+  filter: brightness(0) invert(1);
+  opacity: 1;
 }
 
-/* 試聴欄は明るい背景上で文字が消えないよう、夏空の濃い青で組みます。 */
-.site-world--tansan .tansan-title {
-  color: var(--color-text-accent);
-  font-family: var(--font-family-heading);
-  font-size: clamp(2.25rem, 5vw, 4rem);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: 0.03em;
+.site-world--tansan:has(.lyric-page) .site-brand img {
+  filter: none;
+  opacity: 1;
 }
 
-.site-world--tansan .tansan-title > span {
-  display: inline-block;
+/* 写真が届くまでのあいだも、白い題名が読めるように、空の色だけを先に出します。写真が溶ける所には掛けません。 */
+.site-world--tansan .scene:not(.lyric-scene) {
+  background: linear-gradient(#0d4a83, #3786c8 calc((100% - var(--melt)) * 0.72), transparent calc(100% - var(--melt)));
 }
 
-@media (forced-colors: active) {
-  .site-world--tansan .tansan-stage-title {
-    -webkit-text-fill-color: CanvasText;
-    background: none;
-    filter: none;
-  }
-
-  .site-world--tansan .tansan-stage::before,
-  .site-world--tansan .tansan-stage::after,
-  .site-world--tansan .tansan-stage-inner::before,
-  .site-world--tansan .tansan-band::before {
-    display: none;
-  }
+.site-world--tansan .scene-sky {
+  mask-image: linear-gradient(transparent, #000 var(--rim, 0px), #000 calc(100% - var(--melt)), transparent);
 }
 
-/* ジャケット：実物と同じ白いふちで囲み、少し傾けて置きます。後ろからディスクがのぞきます。 */
-.site-world--tansan .tansan-hero-art {
-  width: min(72vw, 20rem);
-  margin-inline: auto;
+.site-world--tansan .scene-sky > img {
+  object-position: 100% 100%;
 }
 
-/*
- * ジャケットとディスクは、ふつうの重なり順（z-index）で前後を決めます。
- * 3D空間を共有（preserve-3d）させると、ジャケットが傾いたときにディスクの板とぶつかり、
- * 斜めに切れて手前へ飛び出して見えます。傾きはジャケットの枠の中だけで完結させます。
- */
-.site-world--tansan .tansan-polaroid {
-  position: relative;
-  isolation: isolate;
-  rotate: 3deg;
+/* 題名の後ろの空は、少し深くします。小さな白い文字も4.5:1以上で読めます。 */
+.site-world--tansan .scene-sky::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--deep, 90deg, rgb(0 56 118 / 52%), rgb(0 56 118 / 40%) 24%, transparent 60%));
+  mask-image: linear-gradient(#000 56%, transparent 76%);
+  content: "";
 }
 
-.site-world--tansan .tansan-polaroid-frame {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  padding: 0.75rem 0.75rem 0;
-  border-radius: 0.5rem;
-  background: #fff;
-  box-shadow: var(--shadow-high);
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 240ms ease-out;
-}
-
-.site-world--tansan .tansan-polaroid-frame img {
-  display: block;
-  width: 100%;
+/* 泡の絵の真ん中が、ジャケットの真ん中です。絵の一辺は、ジャケットの1.9倍で描いてあります。 */
+.site-world--tansan .scene .scene-bubbles {
+  inset: -45%;
+  width: auto;
   height: auto;
-  border-radius: 0.25rem;
 }
 
-/* 写真の下の余白に書き込んだような、年と曲数。題字と同じ丸い書体で。 */
-.site-world--tansan .tansan-polaroid-caption {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 0.25rem;
-  color: var(--color-text-secondary);
-  font-family: var(--font-display-pop), var(--font-family-heading);
-  font-size: 0.9375rem;
-  letter-spacing: 0.04em;
+.site-world--tansan .scene-jacket {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%), 0 2rem 4rem -1rem rgb(0 0 0 / 42%);
 }
 
-/* 狭い画面でも年度の4桁は分割しません。枚数・曲数側だけを縮めて自然に改行します。 */
-.site-world--tansan .tansan-polaroid-caption > :first-child {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.site-world--tansan .tansan-polaroid-caption > :last-child {
-  min-width: 0;
-  text-align: right;
-}
-
-.site-world--tansan .tansan-disc {
-  position: absolute;
-  z-index: 0;
-  top: 6%;
-  right: -14%;
-  width: 84%;
-  aspect-ratio: 1;
-  border: 1px solid #e2edf5;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #eef7ff 0 7%, #b9d3e6 7.5% 11%, transparent 11.5%),
-    repeating-radial-gradient(circle, rgb(255 255 255 / 35%) 0 1px, transparent 1px 4px),
-    conic-gradient(from 20deg, #e9f8ff, #b8dcf5, #ffe3f0, #d1e7f3, #fff, #c8c2f5, #e9f8ff);
-  box-shadow: 8px 14px 30px rgb(31 86 140 / 22%);
-  rotate: var(--depth-turn, 0deg);
-}
-
-.site-world--tansan .tansan-shine {
-  position: absolute;
-  inset: -25% auto -25% 0;
-  width: 50%;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 75%), transparent);
-  opacity: 0;
-  translate: -130% 0;
-}
-
-.site-world--tansan .tansan-pop {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.site-world--tansan .tansan-pop span {
-  position: absolute;
-  left: 50%;
-  top: 45%;
-  width: 1.5rem;
-  height: 1.5rem;
-  opacity: 0;
-  animation: tansan-pop-fly 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 20ms) 1 both;
-}
-
-@keyframes tansan-pop-fly {
-  from { translate: 0 0; scale: 0.2; opacity: 0; }
-  45% { scale: 1.2; opacity: 1; }
-  to { translate: var(--x) var(--y); scale: 0.8; opacity: 0; }
-}
-
-/* 動きを減らす設定では、泡は飛ばさず、離れた位置でゆっくり現れて消えるだけにします。 */
-@keyframes tansan-pop-fade {
-  50% { opacity: 0.8; }
-}
-
-.site-world--tansan .tansan-pop-bubble {
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: linear-gradient(140deg, #fff, rgb(255 159 196 / 55%));
-}
-
-.site-world--tansan .tansan-pop-star {
-  background: linear-gradient(135deg, #fff6d6, var(--tansan-pink));
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-}
-
-.site-world--tansan .tansan-pop-button {
-  display: flex;
-  justify-content: center;
-  margin-top: 1.5rem;
-}
-
-@media (max-width: 40rem) {
-  /* 泡の飛び出す幅を縮め、320pxの画面でも横スクロールを発生させません。 */
-  .site-world--tansan .tansan-pop {
-    transform: scale(0.7);
-    transform-origin: 50% 45%;
-  }
-
-  .site-world--tansan .tansan-disc {
-    right: -8%;
-  }
-}
-
-@media (min-width: 64rem) {
-  .site-world--tansan .tansan-hero-inner {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: 4rem;
-  }
-}
-
-/* クロスフェードの動画は、ジャケットと同じ白いふちの写真（テーマの Card variant="jacket"）に入れます。 */
-.site-world--tansan .crossfade-video-frame iframe {
-  border-radius: 4px;
-}
-
-/*
- * ===== 作品ページ（/TansanYohou/）=====
- * 夏空の真ん中に題字とジャケットを縦に積みます（ジャケットの、空を見上げる構図）。
- * 空そのものはテーマの Section variant="stage"。ここでは雲・光の玉・しぶき・泡だけを、
- * 疑似要素（::before / ::after）として重ねます。読み上げ・操作の対象にはなりません。
- */
-.site-world--tansan .tansan-stage {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-
-/* 光の玉としぶき。スクロールに合わせてわずかに動きます（AlbumMotion の --depth-scene）。 */
-.site-world--tansan .tansan-stage::before {
-  content: "";
-  position: absolute;
-  inset: -10% 0 0;
-  z-index: -1;
-  background-image:
-    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 16%) 0 7rem, transparent 7.1rem),
-    radial-gradient(circle at 86% 14%, rgb(255 255 255 / 20%) 0 10rem, transparent 10.1rem),
-    radial-gradient(circle at 70% 46%, rgb(255 255 255 / 12%) 0 5rem, transparent 5.1rem),
-    radial-gradient(circle, rgb(255 255 255 / 90%) 0 1.5px, transparent 2px),
-    radial-gradient(circle, rgb(255 255 255 / 70%) 0 1px, transparent 1.5px),
-    radial-gradient(circle, rgb(255 255 255 / 80%) 0 2.5px, transparent 3px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 97px 113px, 61px 71px, 193px 167px;
-  background-position: 0 0, 0 0, 0 0, 12px 20px, 40px 8px, 90px 60px;
-  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 85%);
-  translate: 0 var(--depth-scene, 0);
-}
-
-/* 雲：丸を重ねた白い塊を、ジャケットの後ろ、空がまだ青い高さに流します。 */
-.site-world--tansan .tansan-stage::after {
-  content: "";
-  position: absolute;
-  inset: auto -6% 16%;
-  z-index: -1;
-  height: clamp(9rem, 22vw, 16rem);
-  background-image:
-    radial-gradient(ellipse 9% 30% at 6% 70%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 8% 42% at 13% 52%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 11% 30% at 21% 74%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 20% 22% at 14% 86%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 8% 34% at 79% 64%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 10% 46% at 87% 50%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 9% 30% at 95% 70%, #fff 0 97%, transparent 100%),
-    radial-gradient(ellipse 22% 22% at 88% 86%, #fff 0 97%, transparent 100%);
-  filter: drop-shadow(0 14px 22px rgb(31 86 140 / 14%));
-  translate: 0 var(--depth-art, 0);
-}
-
-.site-world--tansan .tansan-stage-inner {
-  position: relative;
-  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem);
-}
-
-/* 開いた瞬間に、下から泡が一度だけ吹き上がります（輪だけの泡を、大きさを変えて散らした1枚の絵）。 */
-.site-world--tansan .tansan-stage-inner::before {
-  content: "";
-  position: absolute;
-  inset: 0 -10%;
-  z-index: 0;
-  background-image:
-    radial-gradient(circle at 8% 78%, transparent 0 1.1rem, rgb(255 255 255 / 85%) 1.15rem 1.3rem, transparent 1.35rem),
-    radial-gradient(circle at 18% 40%, transparent 0 0.5rem, rgb(255 255 255 / 75%) 0.55rem 0.65rem, transparent 0.7rem),
-    radial-gradient(circle at 34% 88%, transparent 0 1.8rem, rgb(255 255 255 / 70%) 1.85rem 2rem, transparent 2.05rem),
-    radial-gradient(circle at 46% 22%, transparent 0 0.7rem, rgb(255 255 255 / 80%) 0.75rem 0.85rem, transparent 0.9rem),
-    radial-gradient(circle at 58% 70%, transparent 0 0.45rem, rgb(255 255 255 / 85%) 0.5rem 0.6rem, transparent 0.65rem),
-    radial-gradient(circle at 72% 12%, transparent 0 1.3rem, rgb(255 255 255 / 65%) 1.35rem 1.5rem, transparent 1.55rem),
-    radial-gradient(circle at 88% 56%, transparent 0 0.9rem, rgb(255 255 255 / 80%) 0.95rem 1.1rem, transparent 1.15rem),
-    radial-gradient(circle at 95% 90%, transparent 0 0.4rem, rgb(255 255 255 / 85%) 0.45rem 0.55rem, transparent 0.6rem);
-  pointer-events: none;
-  animation: tansan-fizz 1600ms cubic-bezier(0.16, 1, 0.3, 1) 150ms 1 both;
-}
-
-@keyframes tansan-fizz {
-  from { translate: 0 45%; opacity: 0; }
-  30% { opacity: 1; }
-  to { translate: 0 0; opacity: 1; }
-}
-
-.site-world--tansan .tansan-stage-copy {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-}
-
-/*
- * 題字：ジャケットと同じ2×2。1行に2文字だけ入る幅にして「炭酸／予報」に折り返し、空いっぱいの大きさにします。
- * 色・影はテーマの Heading type="album-title"。
- */
-.site-world--tansan .tansan-stage-title {
-  max-width: 2.08em;
-  margin-block: -0.08em 0;
-  font-size: clamp(7rem, 38vw, 17rem);
-  line-height: 0.98;
-  letter-spacing: 0;
-  animation: tansan-title-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) 1 both;
-}
-
-@keyframes tansan-title-rise {
-  from { translate: 0 0.25em; }
-  to { translate: 0 0; }
-}
-
-/* ジャケット：少し傾けた写真を、題字の右肩に重ねます。マウスを載せると枠ごと傾きます。 */
-.site-world--tansan .tansan-stage-jacket {
-  position: relative;
-  z-index: 2;
-  justify-self: center;
-  width: min(100%, 30rem);
-  margin-top: 2rem;
-  rotate: 3deg;
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 240ms ease-out;
-}
-
-.site-world--tansan .tansan-stage-jacket img {
-  border-radius: 4px;
-}
-
-.site-world--tansan .tansan-stage-jacket-note {
-  padding-inline: 0.25rem;
-}
-
-.site-world--tansan .tansan-stage-jacket-note > * {
-  font-family: var(--font-display-pop), var(--font-family-heading);
-  font-weight: 400;
-}
-
-@media (min-width: 64rem) {
-  .site-world--tansan .tansan-stage-inner {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  }
-
-  .site-world--tansan .tansan-stage-jacket {
-    justify-self: end;
-    margin-top: 0;
-    margin-left: -8rem;
-  }
-}
-
-/* 濃い空の帯（テーマの Section variant="band"）。泡の粒を薄く散らします。 */
-.site-world--tansan .tansan-band {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-
-.site-world--tansan .tansan-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    radial-gradient(circle, rgb(255 255 255 / 55%) 0 1.5px, transparent 2px),
-    radial-gradient(circle, rgb(255 255 255 / 30%) 0 3px, transparent 3.5px);
-  background-size: 83px 97px, 211px 173px;
-  background-position: 10px 30px, 60px 90px;
-}
-
-.site-world--tansan .tansan-band .crossfade-video {
-  width: min(100%, 56rem);
-  margin-inline: auto;
-  rotate: -0.6deg;
-}
-
-/* 曲リスト：歌詞のある曲は、行の地を淡い桃色にして見つけやすくします（文字の「歌詞はこちら」も必ず出ます）。 */
-.site-world--tansan .track-row--lyric {
-  background: linear-gradient(90deg, var(--color-background-pink), transparent 70%);
-}
-
-.site-world--tansan .track-disc-heading {
-  padding-bottom: 0.75rem;
-  border-bottom: 2px dashed var(--color-border);
-}
-
-/*
- * トップの新作紹介の、一度きりの演出です。NewAlbumAnnouncement が画面に入ると、ViewportPlay が data-play を付けます。
- * 止まった状態（data-play がない・動きを減らす設定・JavaScriptなし）が完成形で、動きはそこへ戻ってくるだけです。
- * 題字は動かしても薄くしません。途中で止まっても必ず読めるようにするためです。
- */
 @media (prefers-reduced-motion: no-preference) {
-  .site-world--tansan .tansan-hero-inner[data-play] .tansan-title > span {
-    animation: tansan-letter-hop 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 90ms) 1 both;
+  .site-world--tansan .album-hero .scene-bubbles {
+    animation: tansan-rise 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
-  .site-world--tansan .tansan-hero-art[data-play] .tansan-polaroid {
-    animation: tansan-polaroid-sway 2.6s ease-in-out 0.2s 1 both;
-  }
-
-  .site-world--tansan .tansan-hero-art[data-play] .tansan-shine {
-    animation: tansan-shine-sweep 2.4s ease-in-out 0.9s 1 both;
+  .site-world--tansan .album-hero .scene-bubbles--back {
+    animation-duration: 3s;
   }
 }
 
-@keyframes tansan-letter-hop {
-  from { translate: 0 26px; rotate: -6deg; }
-  60% { translate: 0 -6px; rotate: 2deg; }
-  to { translate: 0 0; rotate: 0deg; }
+@keyframes tansan-rise {
+  from { opacity: 0; translate: 0 5rem; }
 }
 
-@keyframes tansan-polaroid-sway {
-  25% { rotate: -2deg; translate: 0 -10px; }
-  50% { rotate: 5deg; translate: 0 0; }
-  75% { rotate: 2deg; translate: 0 -4px; }
+/* 歌詞ページは、空の中です。上ほど濃く、下へ行くほど地平に近い明るい青になります。 */
+.site-world--tansan:has(.lyric-page) {
+  background: linear-gradient(#0d4a83, #0f539a 60rem, #155fa9);
 }
 
-@keyframes tansan-shine-sweep {
-  from { translate: -130% 0; opacity: 0; }
-  50% { opacity: 0.6; }
-  to { translate: 260% 0; opacity: 0; }
+.site-world--tansan .lyric-page {
+  --jacket-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 40%);
+}
+
+/* 泡は、文字の無い右の余白にだけのぼります。 */
+.site-world--tansan .lyric-scene .scene-bubbles {
+  inset: 1rem calc(var(--edge) - 9rem) auto auto;
+  width: 44rem;
+  height: 44rem;
+  mask-image: linear-gradient(90deg, transparent 70%, #000 76%), linear-gradient(transparent 3.5rem, #000 7rem);
+  mask-composite: intersect;
+}
+
+/* 作品ページの先頭 */
+.site-world--tansan .album-hero {
+  --jacket: 26rem;
+  --melt: 13rem;
+  --focus-outline-color: #fff;
+  color: #fff;
+}
+
+.site-world--tansan .album-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--jacket);
+  align-items: center;
+  min-height: min(49rem, 100svh);
+  padding-block: calc(var(--site-header-height) + 2rem) 5.5rem;
+}
+
+.site-world--tansan .album-hero .scene-stage {
+  order: 2;
+}
+
+.site-world--tansan .album-acts .astryx-button[data-variant="primary"] {
+  background: #fff;
+  color: #0b437d;
+}
+
+.site-world--tansan .album-acts .astryx-button[data-variant="secondary"] {
+  background: rgb(5 47 94 / 42%);
+  color: #fff;
+}
+
+/* トップの窓 */
+.site-world--tansan .album-tile {
+  --jacket: 21rem;
+  --melt: 0rem;
+  color: #fff;
+}
+
+.site-world--tansan .album-tile-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--jacket);
+  align-items: center;
+  height: 32rem;
+  padding-inline: 4rem 5.5rem;
+}
+
+.site-world--tansan .album-tile .scene-stage {
+  order: 2;
+}
+
+@media (max-width: 63.99rem) {
+  .site-world--tansan .album-hero {
+    --jacket: 19rem;
+  }
+
+  .site-world--tansan .album-hero-inner {
+    column-gap: 2.5rem;
+    min-height: min(42rem, 100svh);
+  }
+
+  .site-world--tansan .scene-sky > img {
+    object-position: 45% 100%;
+  }
+
+  .site-world--tansan .album-tile {
+    --jacket: 17rem;
+  }
+
+  .site-world--tansan .album-tile-inner {
+    height: 27rem;
+    padding-inline: 2.5rem 3.5rem;
+  }
+
+  .site-world--tansan .lyric-scene {
+    height: 17rem;
+  }
+
+  .site-world--tansan .lyric-scene .scene-bubbles {
+    inset: 1.5rem -3.25rem auto auto;
+    width: 30rem;
+    height: 30rem;
+    mask-image: linear-gradient(90deg, transparent 72%, #000 78%), linear-gradient(transparent 3rem, #000 5rem 11rem, transparent 15rem);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .site-world--tansan .album-hero {
+    --jacket: min(17rem, 72vw);
+    --melt: 9rem;
+  }
+
+  /* 題名は空の青い所に。ジャケットは、その下の雲の上に浮かびます。 */
+  .site-world--tansan .album-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 2rem;
+    min-height: 0;
+    padding-block: calc(var(--site-header-height) + 1.5rem) 5rem;
+  }
+
+  .site-world--tansan .album-hero-copy {
+    width: 100%;
+  }
+
+  /* 泡は、ジャケットの上のふちあたりで消え、題名や操作の後ろまではのぼりません。 */
+  .site-world--tansan .scene-stage .scene-bubbles {
+    mask-image: linear-gradient(transparent 16%, #000 30% 72%, transparent 88%);
+  }
+
+  .site-world--tansan .scene-sky {
+    --deep: rgb(0 56 118 / 30%), transparent 45%;
+  }
+
+  .site-world--tansan .album-tile {
+    --jacket: min(14rem, 60vw);
+  }
+
+  .site-world--tansan .album-tile-inner {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    justify-items: center;
+    height: 27rem;
+    padding: 1.75rem 1.5rem 2.25rem;
+  }
+
+  .site-world--tansan .album-tile-copy {
+    justify-self: start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-world--tansan .tansan-shine {
-    display: none;
-  }
-
-  .site-world--tansan .tansan-pop span {
-    translate: var(--x) var(--y);
-    animation-name: tansan-pop-fade;
-    animation-timing-function: ease-in-out;
-  }
-
-  .site-world--tansan .tansan-disc {
-    translate: none !important;
-    rotate: none !important;
-  }
-
-  .site-world--tansan .tansan-polaroid-frame,
-  .site-world--tansan .tansan-stage-jacket {
-    transform: none;
-    transition: none;
-  }
-
-  .site-world--tansan .tansan-stage-title,
-  .site-world--tansan .tansan-stage-inner::before {
-    animation: none;
-  }
-
-  .site-world--tansan .tansan-stage::before,
-  .site-world--tansan .tansan-stage::after {
-    translate: none;
-  }
+  .site-world--tansan .scene-bubbles { animation: none; }
 }
