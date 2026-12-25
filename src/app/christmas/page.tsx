@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Heading } from "@astryxdesign/core/Heading";
-import { ChevronRight } from "lucide-react";
 import ClientWrapper from "../../component/ClientWrapper";
 import ChristmasPlayer from "../../component/christmas/ChristmasPlayer";
 import FreeDownload from "../../component/christmas/FreeDownload";
 import Artwork from "../../component/ui/Artwork";
+import TextLink from "../../component/ui/TextLink";
 import { christmas } from "../../data/christmas";
 import { homeNavigation } from "../../data/navigation";
 import { site } from "../../data/site";
@@ -45,7 +45,7 @@ export default function ChristmasPage() {
         <section className="xm-members" aria-labelledby="members">
           <Heading level={2} id="members">参加メンバー</Heading>
           <ul>{christmas.members.map((name) => <li key={name}>{name}</li>)}</ul>
-          <a className="xm-more" href={`${homeNavigation.href}#past-albums`}>ほかのアルバムを見る<ChevronRight size={17} aria-hidden="true" /></a>
+          <TextLink href={`${homeNavigation.href}#past-albums`}>ほかのアルバムを見る</TextLink>
         </section>
       </ChristmasPlayer>
     </ClientWrapper>

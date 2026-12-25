@@ -1,20 +1,17 @@
-import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
 import ClientWrapper from "../component/ClientWrapper";
+import TextLink from "../component/ui/TextLink";
 import { homeNavigation } from "../data/navigation";
 
 // 終了した企画へのブックマークなど、古いURLからも作品を探し直せるようにします。
 export default function NotFound() {
   return (
     <ClientWrapper world="christmas" className="missing-page">
-      <VStack gap={5} hAlign="center" className="site-container">
-        <Text aria-hidden="true" className="missing-number">404</Text>
+      <div className="site-container">
         <Heading level={1}>ページが見つかりません</Heading>
-        <Text as="p">URLが変わったか、公開が終了した可能性があります。</Text>
-        <Button href={homeNavigation.href} label="トップページへ" variant="primary" />
-      </VStack>
+        <p>URLが変わったか、公開が終了した可能性があります。</p>
+        <TextLink href={homeNavigation.href}>トップページへ</TextLink>
+      </div>
     </ClientWrapper>
   );
 }

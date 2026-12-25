@@ -1,269 +1,158 @@
 /*
- * 「虹色memory」の世界の飾りです（2024年の作品・歌詞）。
- * ジャケットの絵を根拠にしています：絵を囲む青紫の枠、薄い緑と桃色の色面、
- * 虹色のグラデーションの題字と白いふち、紫と桃色の髪。
- * 影はぼかさず、色をずらして重ねます（版がずれた印刷のように）。
- * 面の色・枠・題字は src/themes/nijiiro/nijiiroTheme.ts（stage・band・panel・jacket・album-title など）。
- * ここは、テーマでは描けない虹の帯・アーチ・曲ごとの七色・画面への留め方だけです。
- * すべて .site-world--nijiiro の中に限定します。
+ * 「虹色memory」の世界です。ジャケットの地の藤色の紙に、本物の虹の光が落ちています。
+ * 光は、紙の上と、紙に置いたジャケットの上の両方に重なります。ジャケットの上では、絵が見えるよう薄くします。
+ * 写真の作り方は scripts/world-scenes.py にあります。
  */
 .site-world--nijiiro {
-  --niji-periwinkle: #a9b1ff;
-  --niji-ink: #2f2438;
-  --rainbow-red: #ff8fa3;
-  --rainbow-orange: #ffb56b;
-  --rainbow-yellow: #ffd95e;
-  --rainbow-green: #7fd9a8;
-  --rainbow-blue: #6fb7ff;
-  --rainbow-indigo: #8f8cff;
-  --rainbow-violet: #c48cff;
-  --rainbow-band: linear-gradient(
-    90deg,
-    var(--rainbow-red) 0% 14.28%,
-    var(--rainbow-orange) 14.28% 28.56%,
-    var(--rainbow-yellow) 28.56% 42.84%,
-    var(--rainbow-green) 42.84% 57.12%,
-    var(--rainbow-blue) 57.12% 71.4%,
-    var(--rainbow-indigo) 71.4% 85.68%,
-    var(--rainbow-violet) 85.68% 100%
-  );
+  --bar: rgb(223 219 245 / 82%);
 }
 
-/* ヘッダーの下に七色の帯を1本通し、この作品の入口だと分かるようにします。 */
-.site-world--nijiiro .site-header {
-  border-bottom: 0;
-  box-shadow: 0 5px 0 0 transparent;
+/* 藤色の地では、支給ロゴの淡い水色が読めないので、濃い1色で出します。 */
+.site-world--nijiiro .site-brand img {
+  filter: brightness(0);
+  opacity: 0.84;
 }
 
-.site-world--nijiiro .site-header::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 5px;
-  background: var(--rainbow-band);
+.site-world--nijiiro .scene-paper {
+  mask-image: linear-gradient(transparent, #000 var(--rim, 0px), #000 calc(100% - var(--melt)), transparent);
 }
 
-/*
- * ===== 作品ページ（/Nijiiro/）=====
- * 青紫・桃色・薄い緑の色面（テーマの Section variant="stage"）に題字を大きく掲げ、
- * その下でジャケットの隣に曲リストを並べます。曲リストは1曲ずつ虹の七色を順にたどります。
- */
-.site-world--nijiiro .niji-stage {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-
-/* 色面の境目に沿って、七色の帯を斜めに1本通します。 */
-.site-world--nijiiro .niji-stage::before {
-  content: "";
-  position: absolute;
-  top: clamp(14rem, 34vw, 22rem);
-  left: -10%;
-  z-index: -1;
-  width: 120%;
-  height: clamp(1.25rem, 3vw, 2rem);
-  background: var(--rainbow-band);
-  rotate: -6deg;
-  box-shadow: 0 0.375rem 0 var(--niji-ink);
-  translate: 0 var(--depth-scene, 0);
-}
-
-.site-world--nijiiro .niji-stage-inner {
-  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 8vw, 6rem);
-}
-
-/* 題字：「虹色」は丸く太い和文、「memory」は斜体の欧文（テーマで、欧文の書体を先に指定しています）。 */
-.site-world--nijiiro .niji-title {
-  margin-block: 0.05em 0.1em;
-  animation: niji-title-snap 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 1 both;
-}
-
-/* 版がずれた状態から、ぴたっと重なる動きを一度だけ。途中で止まっても読めるよう、濃さは変えません。 */
-@keyframes niji-title-snap {
-  from { translate: -0.12em 0.1em; }
-  to { translate: 0 0; }
-}
-
-@media (min-width: 64rem) {
-  .site-world--nijiiro .niji-spread {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-
-  /* ジャケットを画面に留め、曲リストを読み進める間も見えるようにします。背の低い画面では留めません。 */
-  .site-world--nijiiro .niji-jacket {
-    position: sticky;
-    top: calc(var(--site-header-height) + 2rem);
-  }
-}
-
-@media (min-width: 64rem) and (max-height: 46rem) {
-  .site-world--nijiiro .niji-jacket {
-    position: static;
-  }
-}
-
-/* ジャケット：白いふちと濃い線（テーマの jacket）を少し傾け、後ろに虹のアーチを置きます。 */
-.site-world--nijiiro .archive-art-stage {
-  position: relative;
-  isolation: isolate;
-  padding: clamp(3rem, 9vw, 5.5rem) 0.75rem 0.75rem 0;
-  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 240ms ease-out;
-}
-
-.site-world--nijiiro .archive-cover {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  rotate: -2deg;
-  translate: 0 var(--depth-art, 0);
-}
-
-/* 写真の角を留めるマスキングテープ。 */
-.site-world--nijiiro .archive-cover::before {
-  content: "";
-  position: absolute;
-  top: -0.875rem;
-  left: 50%;
-  z-index: 2;
-  width: 7.5rem;
-  height: 1.75rem;
-  background: repeating-linear-gradient(90deg, rgb(255 201 221 / 92%) 0 0.75rem, rgb(255 228 238 / 92%) 0.75rem 1.5rem);
-  translate: -50% 0;
-  rotate: 3deg;
-  box-shadow: 0 1px 0 rgb(47 36 56 / 18%);
-}
-
-.site-world--nijiiro .archive-rainbow-arch {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: -3%;
-  width: 106%;
+/* 斜めの面に落ちた光なので、画面の縦横比に合わせて伸び縮みさせます。弧は、絵の幅の半分ほどで下のふちに届きます。 */
+.site-world--nijiiro .scene > .scene-rainbow {
+  inset: var(--arc-top, 0) auto 0 0;
+  width: var(--arc);
   height: auto;
-  pointer-events: none;
-  translate: 0 var(--depth-scene, 0);
+  mask-image: linear-gradient(#000 calc(100% - var(--melt)), transparent);
 }
 
-.site-world--nijiiro .archive-rainbow-arch path {
-  fill: none;
-  stroke-width: 14;
-  stroke-dasharray: 900;
-  stroke-dashoffset: 0;
-  animation: niji-rainbow-draw 1000ms ease-out 1;
+.site-world--nijiiro .scene-rainbow > img {
+  object-fit: fill;
 }
 
-@keyframes niji-rainbow-draw {
-  from { stroke-dashoffset: 900; }
-  to { stroke-dashoffset: 0; }
+.site-world--nijiiro .scene > .scene-rainbow--front {
+  opacity: 0.34;
 }
 
-/* 区切りの見出し：下に七色の帯を引きます。 */
-.site-world--nijiiro .niji-stage .section-heading > p {
-  color: var(--niji-ink);
+/* 紙に置いた厚紙の影。光は右上から差しています。 */
+.site-world--nijiiro .scene-jacket {
+  box-shadow: -1px 2px 2px rgb(63 46 110 / 30%), -0.75rem 1.25rem 2rem -0.5rem rgb(63 46 110 / 42%);
 }
 
-/*
- * 題字の面 → 動画の方眼 → ダウンロードの帯は、1冊のノートのように隙間なく続けます。
- * 間に地の色の細い帯ができると、上下の濃い線と合わせて「何もない段」に見えるためです。線は境目に1本だけ残します。
- */
-.site-world--nijiiro .niji-band,
-.site-world--nijiiro .album-download-note {
-  margin-top: 0;
+/* 歌詞ページでも、左上のジャケットのまわりに同じ虹が落ちています。 */
+.site-world--nijiiro .lyric-scene {
+  --arc: 62rem;
+  --arc-top: -2rem;
+  --melt: 14rem;
 }
 
-.site-world--nijiiro .niji-band > .astryx-section,
-.site-world--nijiiro .album-download-note > .astryx-section {
-  border-top-width: 0;
+.site-world--nijiiro .lyric-page {
+  --segments: rgb(255 255 255 / 46%);
+  --segment-on: #fff;
+  --jacket-shadow: -1px 2px 2px rgb(63 46 110 / 30%), -0.75rem 1.25rem 2rem -0.5rem rgb(63 46 110 / 42%);
 }
 
-.site-world--nijiiro .section-heading::after {
-  content: "";
-  width: 7rem;
-  height: 6px;
-  background: var(--rainbow-band);
+/* 作品ページの先頭 */
+.site-world--nijiiro .album-hero {
+  --jacket: 25rem;
+  --arc: 100%;
+  --melt: 9rem;
 }
 
-/*
- * 曲リスト：1曲ずつ、虹の七色を順番にたどります。
- * 行の左に太い色の帯、番号もその色の濃い版に。歌詞のある曲は行全体に淡い色を敷きます。
- */
-.site-world--nijiiro .track-row {
-  --row-color: var(--rainbow-red);
-  --row-ink: #b4314f;
-  box-shadow: inset 0.5rem 0 0 var(--row-color);
-  padding-inline-start: 1rem;
+.site-world--nijiiro .album-hero-inner {
+  display: grid;
+  grid-template-columns: var(--jacket) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 7rem;
+  min-height: min(46rem, 100svh);
+  padding-block: calc(var(--site-header-height) + 3rem) 5rem;
 }
 
-.site-world--nijiiro .track-row:nth-child(7n + 2) { --row-color: var(--rainbow-orange); --row-ink: #a6520a; }
-.site-world--nijiiro .track-row:nth-child(7n + 3) { --row-color: var(--rainbow-yellow); --row-ink: #8a6a00; }
-.site-world--nijiiro .track-row:nth-child(7n + 4) { --row-color: var(--rainbow-green); --row-ink: #1f7a4c; }
-.site-world--nijiiro .track-row:nth-child(7n + 5) { --row-color: var(--rainbow-blue); --row-ink: #1c64b0; }
-.site-world--nijiiro .track-row:nth-child(7n + 6) { --row-color: var(--rainbow-indigo); --row-ink: #4a46c4; }
-.site-world--nijiiro .track-row:nth-child(7n + 7) { --row-color: var(--rainbow-violet); --row-ink: #7a3dbf; }
-
-.site-world--nijiiro .track-row [data-type="track-number"] {
-  color: var(--row-ink);
+.site-world--nijiiro .album-hero-meta {
+  color: var(--color-text-secondary);
 }
 
-.site-world--nijiiro .track-row--lyric {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--row-color) 28%, transparent), transparent 75%);
+.site-world--nijiiro .album-acts .astryx-button[data-variant="secondary"] {
+  background: rgb(255 255 255 / 50%);
+  color: var(--color-text-primary);
 }
 
-.site-world--nijiiro .track-disc-heading {
-  border-bottom: 3px solid var(--niji-ink);
+/* 作者名の無い11曲は、題名を大きく並べます。 */
+.site-world--nijiiro .album-tracks .track-title {
+  font-size: 1.25rem;
 }
 
-/* 動画の帯：方眼の紙（テーマの band）。動画の枠は写真と同じく少し傾けます。 */
-.site-world--nijiiro .niji-band .crossfade-video {
-  width: min(100%, 56rem);
-  margin-inline: auto;
+/* トップの窓 */
+.site-world--nijiiro .album-tile {
+  --jacket: 17.5rem;
+  --arc: 62rem;
+  --arc-top: -3.5rem;
+  --melt: 0rem;
+  color: #271b43;
 }
 
-.site-world--nijiiro .niji-band .crossfade-video-frame {
-  rotate: 0.75deg;
+.site-world--nijiiro .album-tile-inner {
+  display: grid;
+  align-content: space-between;
+  height: 31rem;
+  padding: 3rem 3rem 2.25rem;
 }
 
-.site-world--nijiiro .lyric-sheet {
-  border: 2px solid var(--niji-ink);
-  box-shadow: 0.375rem 0.375rem 0 var(--niji-periwinkle);
+@media (max-width: 63.99rem) {
+  .site-world--nijiiro .album-hero {
+    --jacket: 19rem;
+  }
+
+  .site-world--nijiiro .album-hero-inner {
+    column-gap: 2.5rem;
+  }
+
+  .site-world--nijiiro .album-tile {
+    --jacket: 15rem;
+    --arc: 46rem;
+  }
+
+  .site-world--nijiiro .album-tile-inner {
+    height: 27rem;
+    padding: 2.5rem 2rem 1.75rem;
+  }
+
+  .site-world--nijiiro .lyric-scene {
+    --arc: 34rem;
+    --arc-top: -1rem;
+    --melt: 8rem;
+    height: 20rem;
+  }
 }
 
-.site-world--nijiiro .site-footer {
-  border-top: 3px solid var(--niji-ink);
+@media (max-width: 47.99rem) {
+  .site-world--nijiiro .album-hero {
+    --jacket: min(16.5rem, 68vw);
+    --arc: 178vw;
+    --arc-top: -4rem;
+  }
+
+  .site-world--nijiiro .album-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    min-height: 0;
+    padding-block: calc(var(--site-header-height) + 1.75rem) 3.5rem;
+  }
+
+  .site-world--nijiiro .album-tracks .track-title {
+    font-size: 1.125rem;
+  }
+
+  .site-world--nijiiro .album-tile {
+    --jacket: min(15rem, 62vw);
+    --arc: 168vw;
+  }
+
+  .site-world--nijiiro .album-tile-inner {
+    height: 27rem;
+    padding: 2.5rem 1.5rem 1.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-world--nijiiro .niji-title,
-  .site-world--nijiiro .archive-rainbow-arch path {
-    animation: none;
-  }
-
-  .site-world--nijiiro :where(.archive-cover, .archive-rainbow-arch) {
-    translate: none !important;
-  }
-
-  .site-world--nijiiro .niji-stage::before {
-    translate: none;
-  }
-
-  .site-world--nijiiro .archive-art-stage {
-    transform: none;
-    transition: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .site-world--nijiiro .niji-title {
-    -webkit-text-fill-color: CanvasText;
-    background: none;
-    filter: none;
-  }
-
-  .site-world--nijiiro .archive-rainbow-arch,
-  .site-world--nijiiro .niji-stage::before,
-  .site-world--nijiiro .archive-cover::before {
-    display: none;
-  }
+  .site-world--nijiiro .scene > picture { animation: none; }
 }

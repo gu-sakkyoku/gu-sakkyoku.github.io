@@ -21,7 +21,7 @@ export default function Artwork({
   /** 表示幅の目安。例："(max-width: 640px) 90vw, 448px" */
   sizes: string;
   className?: string;
-  /** 最初に見える大きな絵だけtrueにします。それ以外は画面に近づいてから読み込みます。 */
+  /** 開いてすぐ見える絵だけtrueにします（すぐに読み込み、まわりと同時に描きます）。それ以外は画面に近づいてから読み込みます。 */
   priority?: boolean;
   /** 作品一覧のジャケットに付ける、その作品のページのURL。ページ移動のときに作品ページのジャケットへつなげます（JacketHandoff）。 */
   jacketHref?: string;
@@ -40,7 +40,7 @@ export default function Artwork({
       className={className}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
-      decoding="async"
+      decoding={priority ? "sync" : "async"}
       data-jacket-href={jacketHref}
     />
   );

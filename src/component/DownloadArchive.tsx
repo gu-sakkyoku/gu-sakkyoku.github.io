@@ -4,16 +4,11 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
 import { Heading } from "@astryxdesign/core/Heading";
-import { HStack } from "@astryxdesign/core/HStack";
-import { Link } from "@astryxdesign/core/Link";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
-import { Text } from "@astryxdesign/core/Text";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { VStack } from "@astryxdesign/core/VStack";
 import type { Album } from "../data/albums";
-import AppIcon from "./ui/AppIcon";
 import Artwork from "./ui/Artwork";
 
 type TurnstileApi = {
@@ -191,7 +186,6 @@ function DownloadForm({ year, scriptReady, scriptFailed }: { year: number; scrip
           width="100%"
           isLoading={pending}
           isDisabled={!configured}
-          icon={<AppIcon name="download" />}
         />
         <div role="status" aria-live="polite" className="download-status">
           {scriptFailed && status.kind === "idle" ? (
@@ -243,69 +237,59 @@ export default function DownloadArchive({ albums }: { albums: Album[] }) {
           onError={() => setScriptFailed(true)}
         />
       )}
-      <Card padding={5} elevation="med" className="download-panel">
-        <VStack gap={6}>
-          {/* 以前の年度別リンク（#album-2026 など）が、この受け取り画面の位置へ届くようにします。 */}
-          {ordered.map((item) => (
-            <span key={item.year} id={`album-${item.year}`} className="download-anchor" />
-          ))}
+      <div className="download-panel">
+        {/* 以前の年度別リンク（#album-2026 など）が、この受け取り画面の位置へ届くようにします。 */}
+        {ordered.map((item) => (
+          <span key={item.year} id={`album-${item.year}`} className="download-anchor" />
+        ))}
 
-          <VStack gap={2}>
-            <Text as="p" weight="bold">カードに印刷された年度</Text>
-            <SegmentedControl
-              label="カードに印刷された年度"
-              size="lg"
-              layout="fill"
-              value={String(album.year)}
-              onChange={(value) => setSelectedYear(Number(value))}
-            >
-              {ordered.map((item) => (
-                <SegmentedControlItem key={item.year} value={String(item.year)} label={`${item.year}年`} />
-              ))}
-            </SegmentedControl>
-          </VStack>
+        <div>
+          <p className="download-label">カードに印刷された年度</p>
+          <SegmentedControl
+            label="カードに印刷された年度"
+            size="lg"
+            layout="fill"
+            value={String(album.year)}
+            onChange={(value) => setSelectedYear(Number(value))}
+          >
+            {ordered.map((item) => (
+              <SegmentedControlItem key={item.year} value={String(item.year)} label={`${item.year}年`} />
+            ))}
+          </SegmentedControl>
+        </div>
 
-          {/* 年度を切り替えたとき、選ばれた作品名を読み上げで伝えます。 */}
-          <HStack gap={4} vAlign="center" aria-live="polite">
-            {album.artwork && (
-              <Artwork
-                src={album.artwork}
-                alt={`${album.title}のアルバムジャケット`}
-                sizes="(max-width: 640px) 96px, 160px"
-                className="download-album-art"
-              />
-            )}
-            <VStack gap={1} hAlign="start">
-              <Text type="supporting">{album.year}年・{album.discs.length}枚組・全{trackCount}曲</Text>
-              <Heading level={2}>{album.title}</Heading>
-              {album.detailPath && (
-                <Link href={album.detailPath} isStandalone hasUnderline>歌詞ページはこちらから</Link>
-              )}
-            </VStack>
-          </HStack>
-
-          {!album.downloadEnabled ? (
-            <Banner
-              status={album.unavailableReason === "paused" ? "warning" : "info"}
-              title={album.unavailableReason === "paused" ? "一時停止中" : "Coming Soon"}
-              description={
-                album.unavailableReason === "paused"
-                  ? "ZIPの修正版を準備しています。しばらくお待ちください。"
-                  : "ダウンロードは準備中です"
-              }
-              collapsible={false}
-            />
-          ) : (
-            <>
-              {!configured && (
-                <Banner status="info" title="ただいまダウンロードの受付準備中です。" description="しばらくお待ちください。" collapsible={false} />
-              )}
-              {/* 年度ごとに入力欄と認証チェックを作り直し、別の年度のコードが残らないようにします。 */}
-              <DownloadForm key={album.year} year={album.year} scriptReady={scriptReady} scriptFailed={scriptFailed} />
-            </>
+        {/* 年度を切り替えたとき、選ばれた作品名を読み上げで伝えます。 */}
+        <div className="download-album" aria-live="polite">
+          {album.artwork && (
+            <Artwork src={album.artwork} alt={`${album.title}のアルバムジャケット`} sizes="88px" className="download-album-art" />
           )}
-        </VStack>
-      </Card>
+          <div>
+            <Heading level={2}>{album.title}</Heading>
+            <p>{album.discs.length > 1 && `${album.discs.length}枚組 `}全{trackCount}曲</p>
+          </div>
+        </div>
+
+        {!album.downloadEnabled ? (
+          <Banner
+            status={album.unavailableReason === "paused" ? "warning" : "info"}
+            title={album.unavailableReason === "paused" ? "一時停止中" : "Coming Soon"}
+            description={
+              album.unavailableReason === "paused"
+                ? "ZIPの修正版を準備しています。しばらくお待ちください。"
+                : "ダウンロードは準備中です"
+            }
+            collapsible={false}
+          />
+        ) : (
+          <>
+            {!configured && (
+              <Banner status="info" title="ただいまダウンロードの受付準備中です。" description="しばらくお待ちください。" collapsible={false} />
+            )}
+            {/* 年度ごとに入力欄と認証チェックを作り直し、別の年度のコードが残らないようにします。 */}
+            <DownloadForm key={album.year} year={album.year} scriptReady={scriptReady} scriptFailed={scriptFailed} />
+          </>
+        )}
+      </div>
     </>
   );
 }

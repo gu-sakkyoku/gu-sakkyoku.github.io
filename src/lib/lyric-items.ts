@@ -7,9 +7,11 @@ export type LyricItem = {
   title: string;
   /** 作者などの表記。データに書かれた文字列をそのまま使います。 */
   credit?: string;
-  /** 「Disc 1・5曲目」のような、アルバム内での位置。 */
+  /** 「Disc 1の5曲目」のような、アルバム内での位置。1枚だけの作品では「1曲目」。 */
   position: string;
 };
+
+const position = (discs: unknown[], disc: string, index: number) => `${discs.length > 1 ? `${disc}の` : ""}${index + 1}曲目`;
 
 /** その年度で歌詞を掲載している曲を、収録順に並べて返します。前後の歌詞への移動に使います。 */
 export function lyricItemsOfYear(year: number): LyricItem[] {
@@ -21,7 +23,7 @@ export function lyricItemsOfYear(year: number): LyricItem[] {
               href: `${album2026.detailPath}${track.lyricSlug}/`,
               title: track.title,
               credit: track.artist,
-              position: `${disc.name}・${index + 1}曲目`,
+              position: position(album2026.discs, disc.name, index),
             }]
           : [],
       ),
@@ -36,7 +38,7 @@ export function lyricItemsOfYear(year: number): LyricItem[] {
             href: track.lyricPath,
             title: track.title,
             credit: track.credits?.[0],
-            position: `${disc.name}・${index + 1}曲目`,
+            position: position(archive.discs, disc.name, index),
           }]
         : [],
     ),

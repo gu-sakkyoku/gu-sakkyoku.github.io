@@ -99,22 +99,22 @@
     --font-size-4xl: 3.0625rem;
     --font-size-5xl: 3.8125rem;
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: var(--font-weight-normal);
+    --text-heading-1-weight: var(--font-weight-bold);
     --text-heading-1-leading: 1.4194;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: var(--font-weight-normal);
+    --text-heading-2-weight: var(--font-weight-bold);
     --text-heading-2-leading: 1.44;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: var(--font-weight-normal);
+    --text-heading-3-weight: var(--font-weight-bold);
     --text-heading-3-leading: 1.4;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: var(--font-weight-normal);
+    --text-heading-4-weight: var(--font-weight-bold);
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: var(--font-weight-normal);
+    --text-heading-5-weight: var(--font-weight-bold);
     --text-heading-5-leading: 1.5385;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: var(--font-weight-normal);
+    --text-heading-6-weight: var(--font-weight-bold);
     --text-heading-6-leading: 1.6;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -159,9 +159,9 @@
     --_astryx-pre-tempo-duration-slow: 700ms;
     --_astryx-pre-tempo-duration-slow-max: 935ms;
     --_astryx-motion-tempo: 1;
-    --font-family-body: var(--font-album-rounded), "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
-    --font-family-heading: var(--font-display-slant), var(--font-display-pop), var(--font-album-rounded), sans-serif;
-    --font-family-code: var(--font-display-slant), var(--font-geist-mono), ui-monospace, monospace;
+    --font-family-body: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    --font-family-heading: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    --font-family-code: ui-monospace, monospace;
     --color-syntax-keyword: light-dark(#6b187c, #efa8ff);
     --color-syntax-string: light-dark(#0b5615, #a4d6a3);
     --color-syntax-comment: light-dark(#525252, #b9b9b9);
@@ -181,21 +181,21 @@
     --color-syntax-diff-header: transparent;
     --color-syntax-added-marker: var(--color-syntax-punctuation);
     --color-syntax-removed-marker: var(--color-syntax-punctuation);
-    --color-background-surface: #ffffff;
-    --color-background-body: #fffdf7;
-    --color-background-card: #ffffff;
-    --color-background-popover: #ffffff;
-    --color-background-muted: #f1efff;
-    --color-accent: #7436c9;
-    --color-accent-muted: #ece6ff;
-    --color-neutral: light-dark(#1E1A231A, #E7E0ED33);
-    --color-overlay: light-dark(#1E1A2366, #1E1A2399);
-    --color-overlay-hover: light-dark(#1E1A230D, #FFFFFF0D);
-    --color-overlay-pressed: light-dark(#1E1A231A, #FFFFFF1A);
-    --color-text-primary: #2f2438;
-    --color-text-secondary: #655872;
-    --color-text-disabled: light-dark(#968D9E, #635B6B);
-    --color-text-accent: #6a2fbd;
+    --color-background-surface: #dfdbf5;
+    --color-background-body: #dfdbf5;
+    --color-background-card: #ebe8fa;
+    --color-background-popover: #f1effb;
+    --color-background-muted: #d2ccee;
+    --color-accent: #4b2f86;
+    --color-accent-muted: #cbc3ec;
+    --color-neutral: light-dark(#1D1A211A, #E5E1EA33);
+    --color-overlay: light-dark(#1D1A2166, #1D1A2199);
+    --color-overlay-hover: light-dark(#1D1A210D, #FFFFFF0D);
+    --color-overlay-pressed: light-dark(#1D1A211A, #FFFFFF1A);
+    --color-text-primary: #271b43;
+    --color-text-secondary: #4f4270;
+    --color-text-disabled: light-dark(#948E9C, #625C69);
+    --color-text-accent: #4b2f86;
     --color-on-dark: #ffffff;
     --color-on-light: #111111;
     --color-on-accent: #ffffff;
@@ -213,19 +213,19 @@
     --color-on-success-muted: light-dark(#00490b, #90ca90);
     --color-on-warning-muted: light-dark(#4b3900, #eec448);
     --color-on-error-muted: light-dark(#76000c, #ffaea7);
-    --color-icon-accent: #7436c9;
-    --color-icon-primary: #2f2438;
-    --color-icon-secondary: #655872;
-    --color-icon-disabled: light-dark(#968D9E, #635B6B);
+    --color-icon-accent: #4b2f86;
+    --color-icon-primary: #271b43;
+    --color-icon-secondary: #4f4270;
+    --color-icon-disabled: light-dark(#948E9C, #625C69);
     --color-success: light-dark(#198100, #64af4c);
     --color-warning: #ffce2f;
     --color-error: light-dark(#c9303a, #ff705d);
     --color-success-muted: light-dark(#bce0bb, #90ca903D);
     --color-error-muted: light-dark(#ffc4be, #ff98903D);
     --color-warning-muted: light-dark(#fae19e, #e2b6233D);
-    --color-border: #d9d3f5;
-    --color-border-emphasized: #8a86d6;
-    --color-skeleton: light-dark(#B1A8B9, #4B4452);
+    --color-border: #c5bee3;
+    --color-border-emphasized: #81759f;
+    --color-skeleton: light-dark(#AFA9B7, #4A4551);
     --color-shadow: light-dark(#0000001A, #0000004D);
     --color-tint-hover: light-dark(black, white);
     --color-background-red: light-dark(#ffc4be, #5b2b28);
@@ -240,7 +240,7 @@
     --color-border-yellow: light-dark(#e3c36c, #c29900);
     --color-icon-yellow: light-dark(#4b3900, #e2b623);
     --color-text-yellow: light-dark(#4b3900, #eec448);
-    --color-background-green: #e3fbe4;
+    --color-background-green: light-dark(#bce0bb, #2b422b);
     --color-border-green: light-dark(#aad4a9, #6ab26b);
     --color-icon-green: light-dark(#00490b, #90ca90);
     --color-text-green: light-dark(#00490b, #90ca90);
@@ -260,34 +260,31 @@
     --color-border-purple: light-dark(#f3bfff, #d885eb);
     --color-icon-purple: light-dark(#5c0e6c, #e496f6);
     --color-text-purple: light-dark(#5c0e6c, #eaacf8);
-    --color-background-pink: #ffe3ee;
-    --color-border-pink: #ff9cc2;
-    --color-icon-pink: #e0569a;
-    --color-text-pink: #b02a6b;
+    --color-background-pink: light-dark(#ffc0d7, #572b3d);
+    --color-border-pink: light-dark(#ffc0d7, #fc78b1);
+    --color-icon-pink: light-dark(#70003f, #fd92bd);
+    --color-text-pink: light-dark(#70003f, #ffa9ca);
     --color-background-gray: light-dark(#e2e2e2, #303030);
     --color-border-gray: light-dark(#d4d4d4, #262626);
     --color-icon-gray: light-dark(#474747, #9e9e9e);
     --color-text-gray: light-dark(#1b1b1b, #d4d4d4);
     --radius-none: 0px;
-    --radius-inner: 6px;
+    --radius-inner: 0.375rem;
     --radius-element: 10px;
-    --radius-container: 14px;
-    --radius-page: 20px;
+    --radius-container: 16px;
+    --radius-page: 16px;
     --radius-full: 9999px;
-    --shadow-low: 2px 2px 0 #a9b1ff;
-    --shadow-med: 4px 4px 0 #a9b1ff;
-    --shadow-high: 7px 7px 0 #a9b1ff;
+    --shadow-low: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%));
+    --shadow-med: 0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%));
+    --shadow-high: 0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%));
     --shadow-inset-hover: inset 0px 0px 0px 2px #0074e24D;
     --shadow-inset-selected: inset 0px 0px 0px 2px #0074e280;
     --shadow-inset-success: inset 0px 0px 0px 2px #2f7d334D;
     --shadow-inset-warning: inset 0px 0px 0px 2px #f8d36a4D;
     --shadow-inset-error: inset 0px 0px 0px 2px #de47454D;
-    --color-background-inverted: light-dark(#1E1A23, #FEFBFF);
-    --color-track: light-dark(#B1A8B9, #4B4452);
-    --radius-chat: 42px;
-    --ease-entrance: cubic-bezier(0.24, 1, 0.4, 1);
-    --ease-move: cubic-bezier(0.24, 1, 0.4, 1);
-    --focus-outline-color: #2f2438;
+    --color-background-inverted: light-dark(#1D1A21, #FEFBFF);
+    --color-track: light-dark(#AFA9B7, #4A4551);
+    --focus-outline-color: #4b2f86;
     --color-icon-info: var(--color-text-info);
     --color-icon-success: var(--color-text-success);
     --color-icon-warning: var(--color-text-warning);
@@ -364,18 +361,6 @@
     line-height: var(--text-display-3-leading);
   }
 
-  .astryx-heading[data-type="album-title"] {
-    font-family: var(--font-display-slant), var(--font-display-pop);
-    font-size: clamp(4rem, 17vw, 10rem);
-    line-height: 1.05;
-    letter-spacing: 0.02em;
-    background-image: linear-gradient(95deg, #ff5fa2 0%, #12b3a0 22%, #8a4dff 45%, #2f8fff 64%, #ffa81f 84%, #ff5fa2 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0.02em 0 0 #ffffff) drop-shadow(-0.02em 0 0 #ffffff) drop-shadow(0 0.02em 0 #ffffff) drop-shadow(0 -0.02em 0 #ffffff) drop-shadow(0.055em 0.055em 0 #2f2438);
-  }
-
   .astryx-text[data-type="body"] {
     font-family: var(--font-family-body);
     font-size: var(--text-body-size);
@@ -424,32 +409,6 @@
     line-height: var(--text-display-3-leading);
   }
 
-  .astryx-text[data-type="eyebrow"] {
-    display: inline-block;
-    padding-block: 0.25rem;
-    padding-inline: 0.75rem;
-    border-width: 2px;
-    border-style: solid;
-    border-color: #2f2438;
-    background-color: #ffffff;
-    color: #2f2438;
-    box-shadow: 3px 3px 0 #2f2438;
-    font-family: var(--font-display-slant);
-    font-size: 0.875rem;
-    letter-spacing: 0.04em;
-  }
-
-  .astryx-text[data-type="track-number"] {
-    display: inline-block;
-    min-width: 2.25ch;
-    flex-shrink: 0;
-    font-family: var(--font-display-slant);
-    font-size: 1.75rem;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: #2f2438;
-  }
-
   .astryx-item[data-selected="selected"] {
     --color-text-secondary: light-dark(#474747, #c6c6c6);
   }
@@ -472,16 +431,10 @@
   }
 
   .astryx-button {
-    font-weight: var(--font-weight-bold);
-    border-width: 2px;
-    border-style: solid;
-    border-color: #2f2438;
-    box-shadow: 3px 3px 0 #a9b1ff;
-  }
-
-  .astryx-button[data-variant="secondary"] {
-    background-color: #ffffff;
-    color: #2f2438;
+    border-radius: 999px;
+    min-height: 44px;
+    font-weight: 600;
+    --_button-radius: 999px;
   }
 
   .astryx-badge[data-variant="neutral"] {
@@ -572,46 +525,8 @@
     --astryx-card-padding: var(--spacing-3);
   }
 
-  .astryx-card[data-variant="jacket"] {
-    background-color: #ffffff;
-    border-width: 3px;
-    border-style: solid;
-    border-color: #2f2438;
-    border-radius: 4px;
-    box-shadow: 12px 12px 0 #2f2438;
-    --_card-radius: 4px;
-  }
-
   .astryx-section {
     --astryx-section-padding: var(--spacing-3);
-  }
-
-  .astryx-section[data-variant="stage"] {
-    background-color: #a9b1ff;
-    background-image: linear-gradient(115deg, transparent 0 62%, #dffbe0 62% 100%), linear-gradient(200deg, #ffc9dd 0 30%, transparent 30% 100%);
-    border-bottom-width: 3px;
-    border-bottom-style: solid;
-    border-bottom-color: #2f2438;
-    border-radius: 0px;
-  }
-
-  .astryx-section[data-variant="band"] {
-    background-color: #eceaff;
-    background-image: linear-gradient(rgb(143 140 255 / 0.18) 1px, transparent 1px), linear-gradient(90deg, rgb(143 140 255 / 0.18) 1px, transparent 1px);
-    background-size: 24px 24px;
-    border-block-width: 3px;
-    border-block-style: solid;
-    border-block-color: #2f2438;
-    border-radius: 0px;
-  }
-
-  .astryx-section[data-variant="panel"] {
-    background-color: #ffffff;
-    border-width: 3px;
-    border-style: solid;
-    border-color: #2f2438;
-    border-radius: 14px;
-    box-shadow: 8px 8px 0 #a9b1ff;
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }
@@ -687,22 +602,22 @@
     --font-size-4xl: 2.25rem;
     --font-size-5xl: 2.625rem;
     --text-heading-1-size: var(--font-size-2xl);
-    --text-heading-1-weight: var(--font-weight-normal);
+    --text-heading-1-weight: var(--font-weight-bold);
     --text-heading-1-leading: 1.3846;
     --text-heading-2-size: var(--font-size-xl);
-    --text-heading-2-weight: var(--font-weight-normal);
+    --text-heading-2-weight: var(--font-weight-bold);
     --text-heading-2-leading: 1.4545;
     --text-heading-3-size: var(--font-size-lg);
-    --text-heading-3-weight: var(--font-weight-normal);
+    --text-heading-3-weight: var(--font-weight-bold);
     --text-heading-3-leading: 1.4737;
     --text-heading-4-size: var(--font-size-base);
-    --text-heading-4-weight: var(--font-weight-normal);
+    --text-heading-4-weight: var(--font-weight-bold);
     --text-heading-4-leading: 1.5;
     --text-heading-5-size: var(--font-size-sm);
-    --text-heading-5-weight: var(--font-weight-normal);
+    --text-heading-5-weight: var(--font-weight-bold);
     --text-heading-5-leading: 1.4286;
     --text-heading-6-size: var(--font-size-xs);
-    --text-heading-6-weight: var(--font-weight-normal);
+    --text-heading-6-weight: var(--font-weight-bold);
     --text-heading-6-leading: 1.6667;
     --text-body-size: var(--font-size-base);
     --text-body-weight: var(--font-weight-normal);
@@ -728,19 +643,9 @@
     --text-display-3-size: var(--font-size-3xl);
     --text-display-3-weight: var(--font-weight-normal);
     --text-display-3-leading: 1.4667;
-    --font-family-body: var(--font-album-rounded), "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif;
-    --font-family-heading: var(--font-display-slant), var(--font-display-pop), var(--font-album-rounded), sans-serif;
-    --font-family-code: var(--font-display-slant), var(--font-geist-mono), ui-monospace, monospace;
-  }
-  }
-}
-
-@media (pointer: coarse) {
-  @scope ([data-astryx-theme="nijiiro"]) to ([data-astryx-theme]) {
-    :scope {
-    --size-element-sm: 44px;
-    --size-element-md: 44px;
-    --size-element-lg: 48px;
+    --font-family-body: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    --font-family-heading: system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+    --font-family-code: ui-monospace, monospace;
   }
   }
 }

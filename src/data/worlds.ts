@@ -14,3 +14,14 @@ const worldByYear: Record<number, WorldSlug> = {
 export function worldOfYear(year: number): WorldSlug {
   return worldByYear[year] ?? "tansan";
 }
+
+/** ページを包む世界。年度の作品のほかに、トップと特設ページの「クリスマス」があります。 */
+export type WorldName = WorldSlug | "christmas";
+
+/** 世界ごとの配色の明暗。OSのライト／ダーク設定に関係なく固定します。 */
+export const worldMode: Record<WorldName, "light" | "dark"> = {
+  tansan: "light",
+  horoscope: "dark",
+  nijiiro: "light",
+  christmas: "dark",
+};

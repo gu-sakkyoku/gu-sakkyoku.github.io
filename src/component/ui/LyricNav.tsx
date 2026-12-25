@@ -2,13 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ClickableCard } from "@astryxdesign/core/ClickableCard";
-import { HStack } from "@astryxdesign/core/HStack";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
+import { ChevronRight } from "lucide-react";
 import type { LyricItem } from "../../lib/lyric-items";
-import AppIcon from "./AppIcon";
+import TrackTitle from "./TrackTitle";
 
 const normalize = (value: string) => (value.endsWith("/") ? value : `${value}/`);
 const useCurrentIndex = (items: LyricItem[]) => {
@@ -16,11 +13,11 @@ const useCurrentIndex = (items: LyricItem[]) => {
   return items.findIndex((item) => normalize(item.href) === pathname);
 };
 
-/** いま開いている歌詞が、アルバムの何曲目かを表示します（例：Disc 1・5曲目）。 */
+/** いま開いている歌詞が、アルバムの何曲目かを表示します（例：Disc 1の5曲目）。 */
 export function LyricPosition({ items }: { items: LyricItem[] }) {
   const index = useCurrentIndex(items);
   if (index < 0) return null;
-  return <Text type="supporting">{items[index].position}</Text>;
+  return <p className="lyric-position">{items[index].position}</p>;
 }
 
 /**
@@ -30,34 +27,22 @@ export function LyricPosition({ items }: { items: LyricItem[] }) {
 export function LyricPager({ items }: { items: LyricItem[] }) {
   const index = useCurrentIndex(items);
   if (index < 0 || items.length < 2) return null;
-  const previous = items[index - 1];
-  const next = items[index + 1];
+  const rows = [
+    { label: "次の歌詞", item: items[index + 1] },
+    { label: "前の歌詞", item: items[index - 1] },
+  ];
   return (
     <nav aria-label="前後の歌詞" className="lyric-pager">
-      {next && (
-        <ClickableCard label={`次の歌詞：${next.title}`} href={next.href} padding={4} elevation="low">
-          <HStack gap={4} vAlign="center" hAlign="between" minHeight={72}>
-            <VStack>
-              <Text type="supporting" display="block">次の歌詞・{next.position}</Text>
-              <Text weight="bold" display="block">{next.title}</Text>
-              {next.credit && <Text type="supporting" display="block">{next.credit}</Text>}
-            </VStack>
-            <AppIcon name="arrowRight" color="accent" />
-          </HStack>
-        </ClickableCard>
-      )}
-      {previous && (
-        <ClickableCard label={`前の歌詞：${previous.title}`} href={previous.href} padding={4} elevation="low">
-          <HStack gap={4} vAlign="center" minHeight={72}>
-            <AppIcon name="arrowLeft" color="accent" />
-            <VStack>
-              <Text type="supporting" display="block">前の歌詞・{previous.position}</Text>
-              <Text weight="bold" display="block">{previous.title}</Text>
-              {previous.credit && <Text type="supporting" display="block">{previous.credit}</Text>}
-            </VStack>
-          </HStack>
-        </ClickableCard>
-      )}
+      {rows.map(({ label, item }) => item && (
+        <a key={label} href={item.href}>
+          <span className="lyric-pager-label">{label}</span>
+          <span className="track-name">
+            <span className="track-title"><TrackTitle>{item.title}</TrackTitle></span>
+            {item.credit && <span className="track-credit">{item.credit}</span>}
+          </span>
+          <ChevronRight size={18} aria-hidden="true" />
+        </a>
+      ))}
     </nav>
   );
 }

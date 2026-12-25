@@ -32,22 +32,22 @@ export const tansanTheme = {
     "--font-size-4xl": "3.0625rem",
     "--font-size-5xl": "3.8125rem",
     "--text-heading-1-size": "var(--font-size-2xl)",
-    "--text-heading-1-weight": "var(--font-weight-normal)",
+    "--text-heading-1-weight": "var(--font-weight-bold)",
     "--text-heading-1-leading": "1.4194",
     "--text-heading-2-size": "var(--font-size-xl)",
-    "--text-heading-2-weight": "var(--font-weight-normal)",
+    "--text-heading-2-weight": "var(--font-weight-bold)",
     "--text-heading-2-leading": "1.44",
     "--text-heading-3-size": "var(--font-size-lg)",
-    "--text-heading-3-weight": "var(--font-weight-normal)",
+    "--text-heading-3-weight": "var(--font-weight-bold)",
     "--text-heading-3-leading": "1.4",
     "--text-heading-4-size": "var(--font-size-base)",
-    "--text-heading-4-weight": "var(--font-weight-normal)",
+    "--text-heading-4-weight": "var(--font-weight-bold)",
     "--text-heading-4-leading": "1.5",
     "--text-heading-5-size": "var(--font-size-sm)",
-    "--text-heading-5-weight": "var(--font-weight-normal)",
+    "--text-heading-5-weight": "var(--font-weight-bold)",
     "--text-heading-5-leading": "1.5385",
     "--text-heading-6-size": "var(--font-size-xs)",
-    "--text-heading-6-weight": "var(--font-weight-normal)",
+    "--text-heading-6-weight": "var(--font-weight-bold)",
     "--text-heading-6-leading": "1.6",
     "--text-body-size": "var(--font-size-base)",
     "--text-body-weight": "var(--font-weight-normal)",
@@ -92,9 +92,9 @@ export const tansanTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "var(--font-album-rounded), \"Hiragino Maru Gothic ProN\", \"Yu Gothic\", system-ui, sans-serif",
-    "--font-family-heading": "var(--font-display-pop), var(--font-album-rounded), \"Hiragino Maru Gothic ProN\", sans-serif",
-    "--font-family-code": "var(--font-geist-mono), ui-monospace, monospace",
+    "--font-family-body": "system-ui, \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+    "--font-family-heading": "system-ui, \"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+    "--font-family-code": "ui-monospace, monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
     "--color-syntax-comment": "light-dark(#525252, #b9b9b9)",
@@ -114,24 +114,24 @@ export const tansanTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "#ffffff",
-    "--color-background-body": "#eef7ff",
-    "--color-background-card": "#ffffff",
-    "--color-background-popover": "#ffffff",
-    "--color-background-muted": "#e3f1fd",
-    "--color-accent": "#0f6fc6",
-    "--color-accent-muted": "#dcedfb",
-    "--color-neutral": "light-dark(#191B221A, #DFE2EC33)",
+    "--color-background-surface": "light-dark(#ffffff, #0b4688)",
+    "--color-background-body": "light-dark(#ffffff, #0b4688)",
+    "--color-background-card": "light-dark(#f2f6fa, #14559b)",
+    "--color-background-popover": "light-dark(#ffffff, #0e4c91)",
+    "--color-background-muted": "light-dark(#e9f0f7, #1a5da6)",
+    "--color-accent": "light-dark(#0a62b5, #ffffff)",
+    "--color-accent-muted": "light-dark(#e4f0fb, #2a72b8)",
+    "--color-neutral": "light-dark(#191B221A, #E0E2EC33)",
     "--color-overlay": "light-dark(#191B2266, #191B2299)",
     "--color-overlay-hover": "light-dark(#191B220D, #FFFFFF0D)",
     "--color-overlay-pressed": "light-dark(#191B221A, #FFFFFF1A)",
-    "--color-text-primary": "#22304a",
-    "--color-text-secondary": "#4f6079",
+    "--color-text-primary": "light-dark(#0c1f35, #ffffff)",
+    "--color-text-secondary": "light-dark(#54667a, #d6e8fa)",
     "--color-text-disabled": "light-dark(#8C909E, #5A5E6B)",
-    "--color-text-accent": "#0b62b3",
+    "--color-text-accent": "light-dark(#0a62b5, #ffffff)",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
-    "--color-on-accent": "#ffffff",
+    "--color-on-accent": "light-dark(#ffffff, #0b437d)",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",
@@ -146,9 +146,9 @@ export const tansanTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "#0f6fc6",
-    "--color-icon-primary": "#22304a",
-    "--color-icon-secondary": "#4f6079",
+    "--color-icon-accent": "light-dark(#0a62b5, #ffffff)",
+    "--color-icon-primary": "light-dark(#0c1f35, #ffffff)",
+    "--color-icon-secondary": "light-dark(#54667a, #d6e8fa)",
     "--color-icon-disabled": "light-dark(#8C909E, #5A5E6B)",
     "--color-success": "light-dark(#198100, #64af4c)",
     "--color-warning": "#ffce2f",
@@ -156,9 +156,9 @@ export const tansanTheme = {
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "#c5dff3",
-    "--color-border-emphasized": "#5a93c4",
-    "--color-skeleton": "light-dark(#A6ABB9, #424753)",
+    "--color-border": "light-dark(#dbe4ed, #3a7cbf)",
+    "--color-border-emphasized": "light-dark(#7b8da0, #a9cdf0)",
+    "--color-skeleton": "light-dark(#A7ABB9, #434653)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(black, white)",
     "--color-background-red": "light-dark(#ffc4be, #5b2b28)",
@@ -189,38 +189,35 @@ export const tansanTheme = {
     "--color-border-blue": "light-dark(#a1caff, #5aa0f8)",
     "--color-icon-blue": "light-dark(#003978, #88bcff)",
     "--color-text-blue": "light-dark(#003978, #a1caff)",
-    "--color-background-purple": "#ece8ff",
-    "--color-border-purple": "#b7a8f5",
-    "--color-icon-purple": "#7a66d6",
-    "--color-text-purple": "#5a45b0",
-    "--color-background-pink": "#ffe6f1",
-    "--color-border-pink": "#f5a9cb",
-    "--color-icon-pink": "#d9558f",
-    "--color-text-pink": "#a82f68",
+    "--color-background-purple": "light-dark(#f7d5ff, #4a2f51)",
+    "--color-border-purple": "light-dark(#f3bfff, #d885eb)",
+    "--color-icon-purple": "light-dark(#5c0e6c, #e496f6)",
+    "--color-text-purple": "light-dark(#5c0e6c, #eaacf8)",
+    "--color-background-pink": "light-dark(#ffc0d7, #572b3d)",
+    "--color-border-pink": "light-dark(#ffc0d7, #fc78b1)",
+    "--color-icon-pink": "light-dark(#70003f, #fd92bd)",
+    "--color-text-pink": "light-dark(#70003f, #ffa9ca)",
     "--color-background-gray": "light-dark(#e2e2e2, #303030)",
     "--color-border-gray": "light-dark(#d4d4d4, #262626)",
     "--color-icon-gray": "light-dark(#474747, #9e9e9e)",
     "--color-text-gray": "light-dark(#1b1b1b, #d4d4d4)",
     "--radius-none": "0px",
-    "--radius-inner": "8px",
-    "--radius-element": "14px",
-    "--radius-container": "20px",
-    "--radius-page": "28px",
+    "--radius-inner": "0.375rem",
+    "--radius-element": "10px",
+    "--radius-container": "16px",
+    "--radius-page": "16px",
     "--radius-full": "9999px",
-    "--shadow-low": "0 1px 2px rgb(31 86 140 / 0.12)",
-    "--shadow-med": "0 8px 24px rgb(31 86 140 / 0.16)",
-    "--shadow-high": "0 20px 48px rgb(31 86 140 / 0.22)",
+    "--shadow-low": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 25%)), 0 4px 8px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 40%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 8%))",
+    "--shadow-med": "0 2px 4px light-dark(oklch(0 0 0 / 5%), oklch(0 0 0 / 35%)), 0 4px 12px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 12%))",
+    "--shadow-high": "0 4px 6px light-dark(oklch(0 0 0 / 10%), oklch(0 0 0 / 50%)), 0 12px 24px light-dark(oklch(0 0 0 / 15%), oklch(0 0 0 / 70%)), inset 0 0 0 1px light-dark(transparent, oklch(1 0 0 / 15%))",
     "--shadow-inset-hover": "inset 0px 0px 0px 2px #0074e24D",
     "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
     "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--color-background-inverted": "light-dark(#191B22, #FAFCFF)",
-    "--color-track": "light-dark(#A6ABB9, #424753)",
-    "--radius-chat": "84px",
-    "--ease-entrance": "cubic-bezier(0.3, 1.2, 0.5, 1)",
-    "--ease-move": "cubic-bezier(0.3, 1.2, 0.5, 1)",
-    "--focus-outline-color": "#0b62b3"
+    "--color-background-inverted": "light-dark(#191B22, #FBFCFF)",
+    "--color-track": "light-dark(#A7ABB9, #434653)",
+    "--focus-outline-color": "light-dark(#0a62b5, #ffffff)"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
@@ -281,16 +278,6 @@ export const tansanTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
-      },
-      "type:album-title": {
-        "fontSize": "clamp(4rem, 16vw, 10.5rem)",
-        "lineHeight": "1.02",
-        "letterSpacing": "0.02em",
-        "backgroundImage": "linear-gradient(165deg, #fffbe2 8%, #ffd0e2 46%, #e4dcff 74%, #c9f0ff 100%)",
-        "backgroundClip": "text",
-        "WebkitBackgroundClip": "text",
-        "WebkitTextFillColor": "transparent",
-        "filter": "drop-shadow(0.045em 0.05em 0 #5953b6)"
       }
     },
     "text": {
@@ -333,26 +320,6 @@ export const tansanTheme = {
         "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
         "lineHeight": "var(--text-display-3-leading)"
-      },
-      "type:eyebrow": {
-        "fontSize": "1rem",
-        "fontWeight": "var(--font-weight-bold)",
-        "letterSpacing": "0.06em",
-        "lineHeight": "1.6"
-      },
-      "type:track-number": {
-        "display": "inline-grid",
-        "placeItems": "center",
-        "width": "2.5rem",
-        "height": "2.5rem",
-        "flexShrink": "0",
-        "borderRadius": "50%",
-        "backgroundImage": "radial-gradient(circle at 32% 28%, #ffffff 0 18%, #cfe9ff 42%, #8cc8f6 100%)",
-        "boxShadow": "inset 0 0 0 1.5px #ffffff, 0 4px 10px rgb(31 86 140 / 0.18)",
-        "color": "#0b4f94",
-        "fontFamily": "var(--font-display-pop)",
-        "fontSize": "0.875rem",
-        "fontVariantNumeric": "tabular-nums"
       }
     },
     "item": {
@@ -381,15 +348,9 @@ export const tansanTheme = {
         "color": "var(--color-on-error-muted)"
       },
       "base": {
-        "borderRadius": "var(--radius-full)",
-        "fontWeight": "var(--font-weight-bold)"
-      },
-      "variant:secondary": {
-        "backgroundColor": "#ffffff",
-        "color": "#0b62b3",
-        "borderWidth": "1.5px",
-        "borderStyle": "solid",
-        "borderColor": "#5a93c4"
+        "borderRadius": "999px",
+        "minHeight": "44px",
+        "fontWeight": "600"
       }
     },
     "badge": {
@@ -470,31 +431,11 @@ export const tansanTheme = {
     "card": {
       "base": {
         "padding": "var(--spacing-3)"
-      },
-      "variant:jacket": {
-        "backgroundColor": "#ffffff",
-        "borderRadius": "10px",
-        "boxShadow": "0 32px 64px rgb(15 60 120 / 0.30), 0 6px 14px rgb(15 60 120 / 0.14)"
       }
     },
     "section": {
       "base": {
         "padding": "var(--spacing-3)"
-      },
-      "variant:stage": {
-        "backgroundColor": "#4fa6ee",
-        "backgroundImage": "radial-gradient(ellipse 60% 40% at 50% 0%, rgb(255 255 255 / 0.28), transparent 70%), linear-gradient(180deg, #1568c0 0%, #2a7fd6 28%, #4fa6ee 52%, #a9d9fb 80%, #eef7ff 100%)",
-        "borderRadius": "0px"
-      },
-      "variant:band": {
-        "backgroundColor": "#1568c0",
-        "backgroundImage": "linear-gradient(165deg, #0f5aad 0%, #1568c0 55%, #1d6fc4 100%)",
-        "borderRadius": "0px"
-      },
-      "variant:panel": {
-        "backgroundColor": "#ffffff",
-        "borderRadius": "var(--radius-page)",
-        "boxShadow": "var(--shadow-med)"
       }
     }
   },
@@ -503,19 +444,7 @@ export const tansanTheme = {
       "color-scheme": "dark",
       "--color-text-primary": "var(--color-on-dark)",
       "--color-icon-primary": "var(--color-on-dark)",
-      "--color-accent": "#ffffff",
-      "--color-on-accent": "#0b4f94",
-      "--color-text-accent": "#ffffff",
-      "--focus-outline-color": "#ffffff"
-    },
-    "components": {
-      "button": {
-        "variant:secondary": {
-          "backgroundColor": "transparent",
-          "color": "#ffffff",
-          "borderColor": "rgb(255 255 255 / 0.75)"
-        }
-      }
+      "--color-accent": "var(--color-on-dark)"
     }
   },
   __onLight: {
@@ -550,18 +479,6 @@ export const tansanTheme = {
             }
           }
         }
-      },
-      {
-        "when": {
-          "pointer": "coarse"
-        },
-        "value": {
-          "tokens": {
-            "--size-element-sm": "44px",
-            "--size-element-md": "44px",
-            "--size-element-lg": "48px"
-          }
-        }
       }
     ]
   },
@@ -572,42 +489,28 @@ export const tansanTheme = {
         "ratio": 1.25
       },
       "body": {
-        "family": "var(--font-album-rounded)",
-        "fallbacks": "\"Hiragino Maru Gothic ProN\", \"Yu Gothic\", system-ui, sans-serif"
+        "family": "system-ui",
+        "fallbacks": "\"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif"
       },
       "heading": {
-        "family": "var(--font-display-pop)",
-        "fallbacks": "var(--font-album-rounded), \"Hiragino Maru Gothic ProN\", sans-serif",
-        "weights": {
-          "1": "normal",
-          "2": "normal",
-          "3": "normal",
-          "4": "normal",
-          "5": "normal",
-          "6": "normal"
-        },
-        "weight": "normal"
+        "family": "system-ui",
+        "fallbacks": "\"Hiragino Sans\", \"Yu Gothic UI\", \"Noto Sans JP\", sans-serif",
+        "weight": "bold"
       },
       "code": {
-        "family": "var(--font-geist-mono)",
-        "fallbacks": "ui-monospace, monospace"
+        "family": "ui-monospace",
+        "fallbacks": "monospace"
       }
     },
     "color": {
-      "accent": "#0f6fc6",
+      "accent": "#0a62b5",
       "neutralStyle": "cool"
-    },
-    "radius": {
-      "base": 8,
-      "multiplier": 1.5
     },
     "motion": {
       "fast": 125,
       "medium": 300,
       "slow": 700,
-      "ratio": 0.75,
-      "tempo": 1,
-      "character": "expressive"
+      "ratio": 0.75
     }
   },
   icons: themeIcons,

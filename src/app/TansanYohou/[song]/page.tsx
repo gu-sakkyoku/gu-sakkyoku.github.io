@@ -40,13 +40,12 @@ export default async function LyricPage({ params }: PageProps) {
   const { song } = await params;
   const { track, text } = findSong(song);
   return (
-    <ClientWrapper world="tansan">
+    <ClientWrapper world="tansan" mode="dark">
       <LyricSheet
         album={{ year: album2026.year, title: album2026.title, artwork: album2026.artwork }}
         trackListHref={`${album2026.detailPath}#track-list`}
         items={lyricItemsOfYear(album2026.year)}
         heading={{ title: track.title, artist: track.artist }}
-        backLabel="アルバム・曲リストへ戻る"
       >
         {/* Reactの通常の文字列描画でエスケープ。空行を保ち、長い行は画面幅に合わせます。 */}
         <p className="lyric-body whitespace-pre-wrap">{text}</p>

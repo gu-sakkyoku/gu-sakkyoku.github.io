@@ -1,53 +1,38 @@
 import { Heading } from "@astryxdesign/core/Heading";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
 import { albums } from "../../data/albums";
-import AppIcon from "./AppIcon";
+import { christmas } from "../../data/christmas";
 import Artwork from "./Artwork";
 import JacketHandoff from "./JacketHandoff";
 
 /**
- * 作品の一覧です。リンク全体に作品名を付け、ジャケットと文字のどちらを押しても移動できます。
+ * 作品ページの下に置く「ほかのアルバム」です。いま見ている作品を除いて、ジャケットを大きく並べます。
  * 年度データ（albums.ts）から作るので、新しい年度を追加すれば自動で並びます。
- * exceptYearを指定すると、いま見ている作品を除いた「ほかの作品」になります。
  */
-export default function AlbumShelf({ exceptYear }: { exceptYear?: number }) {
-  const items = [...albums]
-    .sort((a, b) => b.year - a.year)
-    .filter((album) => album.detailPath && album.year !== exceptYear);
+export default function AlbumShelf({ exceptYear }: { exceptYear: number }) {
+  const items = [
+    { href: christmas.path, title: christmas.title, artwork: christmas.artwork, alt: christmas.artworkAlt, note: `全${christmas.tracks.length}曲` },
+    ...[...albums]
+      .sort((a, b) => b.year - a.year)
+      .flatMap((album) =>
+        album.detailPath && album.artwork && album.year !== exceptYear
+          ? [{ href: album.detailPath, title: album.title, artwork: album.artwork, alt: `${album.title}のアルバムジャケット`, note: `${album.year}年` }]
+          : [],
+      ),
+  ];
   return (
-    <ul className="album-shelf" data-count={items.length}>
+    <ul className="album-shelf">
       <JacketHandoff />
-      {items.map((album) => {
-        const tracks = album.discs.reduce((total, disc) => total + disc.tracks.length, 0);
-        return (
-          <li key={album.year}>
-            <a
-              className="album-shelf-card"
-              href={album.detailPath}
-              aria-label={`${album.title}の作品・歌詞を見る`}
-            >
-              {album.artwork && (
-                <Artwork
-                  src={album.artwork}
-                  alt={`${album.title}のアルバムジャケット`}
-                  sizes="(max-width: 639px) 34vw, (max-width: 1200px) 33vw, 380px"
-                  className="album-shelf-art"
-                  jacketHref={album.detailPath}
-                />
-              )}
-              <VStack gap={2} hAlign="start">
-                <Text type="supporting">{album.year}年 ・ {album.discs.length}枚組 ・ 全{tracks}曲</Text>
-                <Heading level={3}>{album.title}</Heading>
-                <Text className="album-shelf-link">
-                  作品・歌詞を見る
-                  <AppIcon name="arrowRight" size="sm" color="inherit" />
-                </Text>
-              </VStack>
-            </a>
-          </li>
-        );
-      })}
+      {items.map((item) => (
+        <li key={item.href}>
+          <a className="album-shelf-card" href={item.href}>
+            <Artwork src={item.artwork} alt={item.alt} sizes="(max-width: 47.99rem) 88px, 370px" className="album-shelf-art" jacketHref={item.href} />
+            <span>
+              <Heading level={3}>{item.title}</Heading>
+              <span className="album-shelf-note">{item.note}</span>
+            </span>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

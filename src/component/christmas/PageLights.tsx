@@ -16,10 +16,10 @@ function place(canvas: HTMLCanvasElement) {
   const top = jacket.top - origin.top + 18;
   const bottom = jacket.bottom - origin.top;
   if (box(".xm-words").top >= jacket.bottom) {
-    const beside = (jacket.right + width) / 2;
+    const x = (jacket.right + width) / 2;
     return standTree(isPhone()
-      ? { x: beside + 6, top, bottom: bottom + 4, width: 150, tall: 2.2, tallest: 3.5, blur: 0.115 }
-      : { x: beside, top, bottom: bottom - 4, width: 320, tall: 2.05 });
+      ? { x, top, bottom: bottom + 2, width: Math.min(150, width - jacket.right - 12), tall: 2.2, tallest: 3.1, blur: 0.115 }
+      : { x, top, bottom: bottom - 4, width: 320, tall: 2.05 });
   }
   const title = document.createRange();
   title.selectNodeContents(front.querySelector("h1")!);

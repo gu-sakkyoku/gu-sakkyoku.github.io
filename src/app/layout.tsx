@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 // レイヤー順の宣言は必ず最初に読み込みます（理由はlayers.cssに記載）。
 import "./layers.css";
 // Astryxの部品が正しく表示されるための基本CSS。どちらも専用のレイヤーに入るので、サイト独自のCSSが優先されます。
@@ -7,17 +6,6 @@ import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
 import "./globals.css";
 import { site } from "../data/site";
-import { siteFontVariables } from "../lib/site-fonts";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -62,10 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        // 書体のCSS変数はここで一度だけ定義し、どの作品のテーマからも参照できるようにします。
-        className={`${geistSans.variable} ${geistMono.variable} ${siteFontVariables} antialiased`}
-      >
+      <body className="antialiased">
         {children}
       </body>
     </html>

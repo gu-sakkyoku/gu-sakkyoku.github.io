@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ClientWrapper from "../../component/ClientWrapper";
 import ArchiveAlbumPage from "../../component/ArchiveAlbumPage";
-import AlbumMotion from "../../component/AlbumMotion";
 import { archiveAlbums } from "../../data/archiveAlbums";
 import { worldOfYear } from "../../data/worlds";
 
@@ -25,10 +24,8 @@ export const metadata: Metadata = {
 
 export default function HoroscopePage() {
   return (
-    <ClientWrapper world={worldOfYear(album.year)} className="archive-album-main">
-      <AlbumMotion>
-        <ArchiveAlbumPage album={album} />
-      </AlbumMotion>
+    <ClientWrapper world={worldOfYear(album.year)} className="album-main">
+      <ArchiveAlbumPage album={album} />
     </ClientWrapper>
   );
 }
