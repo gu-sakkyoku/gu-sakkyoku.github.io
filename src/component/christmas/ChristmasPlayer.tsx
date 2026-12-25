@@ -5,10 +5,13 @@ import { Button } from "@astryxdesign/core/Button";
 import { Heading } from "@astryxdesign/core/Heading";
 import { HStack } from "@astryxdesign/core/HStack";
 import { IconButton } from "@astryxdesign/core/IconButton";
-import { ChevronUp, Pause, Play, Repeat, Repeat1, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { ChevronUp, MessageSquareQuote, Pause, Play, Repeat, Repeat1, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from "lucide-react";
 import type { ChristmasTrack } from "../../data/christmas";
+import { christmasLyrics } from "../../data/christmas-lyrics";
 import { BARS, nextIndex, playableIndices, readSpectrum, timeLabel, type RepeatMode } from "../../lib/album-playback";
 import { onFrame, prefersStill, wake, winter } from "../../lib/winter";
+import Lyrics from "./Lyrics";
 import NowPlaying from "./NowPlaying";
 import PageLights, { type PageTree } from "./PageLights";
 
@@ -46,10 +49,10 @@ const TrackRow = memo(function TrackRow({ track, index, selected, active, onSele
   return (
     <li>
       <button type="button" className="xm-row" aria-current={selected ? "true" : undefined}
-        aria-label={`${index + 1}曲目 ${fullTitle(track)}　${track.artist}を${active ? "一時停止" : "再生"}`}
+        aria-label={`${index + 1}曲目 ${fullTitle(track)}　${track.artist}を${active ? "一時停止" : "再生"}${christmasLyrics[track.id] ? "（歌詞あり）" : ""}`}
         onClick={() => onSelect(index)}>
         {info}
-        <span className="xm-row-time">{timeLabel(track.audio.seconds)}</span>
+        <span className="xm-row-time">{christmasLyrics[track.id] && <span className="xm-row-lyrics">歌詞</span>}{timeLabel(track.audio.seconds)}</span>
       </button>
     </li>
   );
@@ -79,6 +82,8 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
   const [status, setStatus] = useState<Status>("paused");
   const [opened, setOpened] = useState(false);
   const [isNow, setNow] = useState(false);
+  /** 歌詞を出すかどうか。歌詞のない曲へ移っても覚えていて、次に歌詞のある曲でまた開きます。 */
+  const [wantsLyrics, setWantsLyrics] = useState(false);
   const [mode, setMode] = useState<RepeatMode>("off");
   const [muted, setMuted] = useState(false);
   const [position, setPosition] = useState(0);
@@ -90,6 +95,12 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
   const tree = useRef<PageTree>(null);
   const isAway = useRef(false);
   const track = tracks[index];
+  const lyrics = christmasLyrics[track.id];
+  const isReading = wantsLyrics && Boolean(lyrics);
+  // 歌詞のない曲へ移ったときは、消え終わるまで前の歌詞を残します。
+  const [sheet, setSheet] = useState("");
+  if (lyrics && sheet !== track.id) setSheet(track.id);
+  const words = christmasLyrics[sheet];
   const active = status === "playing" || status === "loading";
   const duration = measured || track.audio?.seconds || 0;
   const live = useRef({ opened, index, duration });
@@ -152,6 +163,18 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
     setPosition(time);
     wake();
   }, [duration]);
+
+  const hear = useCallback(() => {
+    const player = audio.current;
+    const isPlaying = Boolean(player && !player.paused && !player.ended && player.readyState > 2) && scrub.current === null;
+    return { time: scrub.current ?? player?.currentTime ?? 0, isPlaying };
+  }, []);
+
+  /** 押した歌詞の行から聴きます。止めていたら、再生も始めます。 */
+  const sing = useCallback((seconds: number) => {
+    seek(seconds);
+    if (audio.current?.paused) play(index);
+  }, [seek, play, index]);
 
   const grab = (event: PointerEvent<HTMLElement>) => {
     const { left, width } = event.currentTarget.getBoundingClientRect();
@@ -304,7 +327,17 @@ export default function ChristmasPlayer({ title, titleEn, artist, tracks, cover,
         {!isNow && failure}
       </section>
 
-      <NowPlaying isOpen={isNow} onClose={close} tree={tree} isAway={isAway}>
+      <NowPlaying isOpen={isNow} onClose={close} tree={tree} isAway={isAway} isPlaying={status === "playing"} isReading={isReading}
+        reader={lyrics && (
+          <ToggleButton className="xm-reader" label="歌詞" isPressed={isReading} onPressedChange={setWantsLyrics}
+            icon={<MessageSquareQuote size={20} />} />
+        )}
+        lyrics={words && <Lyrics key={sheet} source={words} isShown={isNow && isReading} isPlaying={status === "playing"} hear={hear} onSing={sing} />}
+        head={<>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 静的書き出しのため、用意した軽い画像をそのまま使います。 */}
+          <img src={cover} alt="" width={480} height={480} loading="lazy" className="xm-thumb" />
+          {song}
+        </>}>
         {song}
         {isNow && failure}
         {/* 指やマウスは線のどこに触れても動き、離したときに1度だけ音を移します。つまんでいる間は灯りだけが付いてきます。 */}
