@@ -903,12 +903,12 @@
   pointer-events: none;
 }
 
-/* 雪の代わりに、夜空の青を下まで広げます。 */
+/* 雪の代わりに、夜空の青を下まで広げます。iPhoneはこの端の色で時計やバーの後ろを塗ることがあるので、端は夜の色にします。 */
 .site-world--christmas .xm-now .xm-stage::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(#0f1320, #1d2643 48%, #141a2e);
+  background: linear-gradient(var(--night), #0f1320 2rem, #1d2643 48%, #141a2e calc(100% - 2rem), var(--night));
   opacity: 0;
   transition: opacity 700ms;
 }
@@ -1062,6 +1062,12 @@
   --xm-sung: 1;
   --xm-unsung: var(--coming);
   scale: 1;
+}
+
+/* iPhoneは、動きの止まった行のぼかしに枠の外のごみを混ぜて、紫の線を描くことがあります。
+   Safariでは行を1枚ずつの層に分け、止まったあとも、線の出ない動いている間のぼかし方を続けます。 */
+@supports (font: -apple-system-body) {
+  .site-world--christmas .xm-roll:not([data-free]) .xm-verse > button { will-change: filter; }
 }
 
 /* 自分で歌詞を動かしている間と、歌い終えたあとは、全部の行を読めるようにします。 */
